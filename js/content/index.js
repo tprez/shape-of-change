@@ -33,7 +33,6 @@ import './ltest-calc2b.v2.js';
 import './ltest-calc3a.v2.js';
 import './ltest-calc3b.v2.js';
 import './film-limits.js';
-import './film-limits.wild.js';   // alternate "Wild" narration track (test)
 import './film-01.js';
 import './film-02.js';
 import './film-03.js';

@@ -179,7 +179,7 @@ export const filmLength = film => pace(retime(film)).realLen;
 App.filmLength = filmLength;   // the lesson page reads film lengths through App, so app.js need not import the player
 
 /* =============== Player =============== */
-function Player(host, film, L, opts = {}) {
+function Player(host, film, L) {
   film = retime(film);
   const U = CJ.unit(L.unit) || {};
   const UC = U.hex || '#4fe3b8';
@@ -240,7 +240,6 @@ function Player(host, film, L, opts = {}) {
       <button class="fb-btn fb-tog fb-tr" title="Transcript">${Icon('book', { size: 16 })}</button>
       <span class="fb-setwrap"><button class="fb-btn fb-set" title="Settings" aria-expanded="false">${Icon('gear', { size: 16 })}</button>
         <div class="fb-setmenu" hidden><div class="fsm-head"><span class="kicker">Settings</span><span class="fb-time">0:00 / ${fmt(PACE.realLen)}</span></div>
-        ${opts.tracks && opts.tracks.length ? `<div class="fc-row fsm-track"><span>Narration</span><div class="fc-seg">${[{ id: '', name: 'Standard' }, ...opts.tracks].map(t => `<button data-t="${t.id}" class="${(film.track || '') === t.id ? 'on' : ''}" title="${esc(t.blurb || 'The original narration')}">${esc(t.name)}</button>`).join('')}</div></div>` : ''}
       <button class="fb-btn fb-tog fb-step" title="Step mode: each beat waits for Space or a click, like a slideshow (s)">${Icon('arrow', { size: 15 })}<span>Step</span></button>
       <span class="fb-ccwrap"><button class="fb-btn fb-tog fb-cc" title="Captions (c)">CC</button>
         <div class="fb-ccmenu" hidden><div class="kicker">Captions</div>
@@ -840,7 +839,6 @@ function Player(host, film, L, opts = {}) {
   const setMenu = $('.fb-setmenu', bar), setBtn = $('.fb-set', bar);
   setBtn.onclick = e => { e.stopPropagation(); setMenu.hidden = !setMenu.hidden; setBtn.classList.toggle('on', !setMenu.hidden); setBtn.setAttribute('aria-expanded', String(!setMenu.hidden)); if (setMenu.hidden) vmenu.hidden = true; };
   setMenu.addEventListener('click', e => { e.stopPropagation(); if (!e.target.closest('.fb-vmenu, .fb-vset')) vmenu.hidden = true; });
-  setMenu.querySelectorAll('.fsm-track button').forEach(b => b.onclick = () => { if (b.classList.contains('on')) return; opts.onTrack && opts.onTrack(b.dataset.t); });
   const closeMenu = () => { vmenu.hidden = true; setMenu.hidden = true; setBtn.classList.remove('on'); setBtn.setAttribute('aria-expanded', 'false'); };
   document.addEventListener('click', closeMenu);
   { const n = caps.filter(c => clipFor(speakable(c.html, c.say))).length;
@@ -895,10 +893,7 @@ export { Player as FilmPlayer };
 App.addPage('watch', {
   title: p => ((CJ.lesson(p[0]) || {}).title || 'Lesson') + ' · Film',
   render(el, params) {
-    const L = CJ.lesson(params[0]);
-    // alternate narration track, remembered per film
-    const TKEY = 'shapeofchange.film.tracks', trackPrefs = (() => { try { return JSON.parse(localStorage.getItem(TKEY) || '{}'); } catch (e) { return {}; } })();
-    const F = L && CJ.filmWithTrack(L.id, trackPrefs[L.id]);
+    const L = CJ.lesson(params[0]), F = L && CJ.films[L.id];
     if (!L || !F) { el.innerHTML = `<div class="wrap"><h2>Film not found</h2><p class="muted">This lesson doesn't have a film yet.</p><a href="#/map">Back to the course</a></div>`; return; }
     const U = CJ.unit(L.unit) || {};
     el.style.setProperty('--uc', U.color);
@@ -913,8 +908,7 @@ App.addPage('watch', {
     el.appendChild(w);
     { const b = $('.film-ctlbtn', w), k = $('.film-keys', w);
       b.onclick = () => { k.hidden = !k.hidden; b.setAttribute('aria-expanded', String(!k.hidden)); b.classList.toggle('on', !k.hidden); }; }
-    const player = Player($('.film-host', w), F, L, { tracks: CJ.filmTracks[L.id] || [],
-      onTrack: id => { trackPrefs[L.id] = id; try { localStorage.setItem(TKEY, JSON.stringify(trackPrefs)); } catch (e) { } dispatchEvent(new HashChangeEvent('hashchange')); } });
+    const player = Player($('.film-host', w), F, L);
     window.__film = player;   // handy for debugging from the console
     return () => player.destroy();
   },

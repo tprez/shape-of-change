@@ -53,12 +53,7 @@ const { speakable, clipKey } = await load('js/speech.js');
 /* ---- collect every caption line ---- */
 const only = args.only ? new Set(String(args.only).split(',')) : null;
 const lines = [];
-const variants = [];
 for (const [lessonId, film] of Object.entries(CJ.films)) {
-  variants.push([lessonId, film]);
-  for (const t of CJ.filmTracks[lessonId] || []) variants.push([lessonId, CJ.filmWithTrack(lessonId, t.id)]);   // alternate narration tracks
-}
-for (const [lessonId, film] of variants) {
   if (only && !only.has(lessonId)) continue;
   film.scenes.forEach((s, si) => {
     const caps = (s.captions || []).map(([, html, say]) => speakable(html, say));
