@@ -190,6 +190,39 @@ function lessonRow(L, i, u) {
     </a>`;
 }
 
+/* ---------- every test attempt, newest first ---------- */
+function testHistory() {
+  const rows = [];
+  for (const [key, t] of Object.entries(Progress.state.tests || {})) {
+    const isL = key.startsWith('lesson:'), L = isL ? CJ.lesson(key.slice(7)) : null, U = isL ? (L && CJ.unit(L.unit)) : CJ.unit(key);
+    if (!U) continue;
+    const name = isL ? `${L.title} · Lesson test` : `${U.title} · Unit test`, href = isL ? `#/test/lesson/${L.id}` : `#/test/${key}`;
+    const hist = t.history && t.history.length ? t.history : (t.last ? [{ ...t.last, missed: null }] : []);
+    hist.forEach((h, n) => rows.push({ name, href, U, h, n: (t.attempts || hist.length) - (hist.length - 1 - n), isL }));
+  }
+  rows.sort((a, b) => (b.h.date || 0) - (a.h.date || 0));
+  const fmtDate = d => d ? new Date(d).toLocaleDateString(undefined, { month: 'short', day: 'numeric' }) + ' · ' + new Date(d).toLocaleTimeString(undefined, { hour: 'numeric', minute: '2-digit' }) : '';
+  const missedHtml = r => {
+    if (!r.h.missed) { const weak = Object.entries(r.h.details || {}).filter(([, v]) => v[0] < v[1]).map(([k]) => r.isL ? k : (CJ.lesson(k) || { title: k }).title); return weak.length ? weak.map(w => `<em>${esc(w)}</em>`).join('') : ''; }
+    if (!r.h.missed.length) return `<em class="ok">Nothing missed</em>`;
+    const names = [...new Set(r.h.missed.map(m => m.topic || (CJ.lesson(m.lesson) || { title: m.lesson }).title))];
+    return names.map(w => `<em>${esc(w)}</em>`).join('');
+  };
+  const row = (r, i) => { const p = Math.round(r.h.score / r.h.total * 100), c = p >= 85 ? 'var(--lime)' : p >= 60 ? 'var(--amber)' : 'var(--red)';
+    return `<a class="prog-th-row${i >= 8 ? ' more' : ''}" href="${r.href}" style="--tc:${r.U.color}">
+      <div class="prog-th-name"><b>${esc(r.name)}</b><small>Attempt ${r.n} · ${fmtDate(r.h.date)}${r.h.mins ? ` · ${r.h.mins} min` : ''}</small></div>
+      <div class="prog-th-score"><span style="color:${c}">${p}%</span><small>${r.h.score}/${r.h.total}</small><i><s style="width:${p}%;background:${c}"></s></i></div>
+      <div class="prog-th-missed">${missedHtml(r)}</div></a>`; };
+  return `<section class="prog-th ${R}" style="--i:8">
+    <div class="prog-sec-head">
+      <div><div class="prog-kicker">04 — Test attempts</div><h2 class="prog-h2">Your tests</h2></div>
+      <div class="prog-mono prog-ach-count"><b>${rows.length}</b> attempt${rows.length === 1 ? '' : 's'}</div>
+    </div>
+    ${rows.length ? `<div class="prog-th-list">${rows.map(row).join('')}</div>${rows.length > 8 ? `<button class="prog-btn ghost prog-th-all">Show all ${rows.length} attempts</button>` : ''}`
+    : `<p class="prog-gl-empty">Lesson tests and unit tests you take show up here, with your score and the topics you missed each time.</p>`}
+  </section>`;
+}
+
 /* ---------- unit column ---------- */
 function unitPanel(u, idx) {
   const ls = CJ.lessons.filter(l => l.unit === u.id);
@@ -318,13 +351,15 @@ function build(el, animate) {
         <div class="prog-badges">${bd.html}</div>
       </section>
 
+      ${testHistory()}
+
       ${(() => {
       const S = (Progress.terms && Progress.terms()) || {}, G = GLOSSARY || [];
       const mine = G.filter(t => S[t.key]).sort((a, b) => (S[b.key].last || 0) - (S[a.key].last || 0));
       const lessonOf = id => CJ.lessons.find(l => l.id === id) || {};
       return `<section class="prog-gl ${R}" style="--i:8">
         <div class="prog-sec-head">
-          <div><div class="prog-kicker">04 — Words you've looked up</div><h2 class="prog-h2">Your glossary</h2></div>
+          <div><div class="prog-kicker">05 — Words you've looked up</div><h2 class="prog-h2">Your glossary</h2></div>
           <div class="prog-mono prog-ach-count"><b>${mine.length}</b> / ${G.length} terms · <a href="#/glossary">Full glossary →</a></div>
         </div>
         ${mine.length ? `<div class="prog-gl-list">${mine.map(t => { const L = lessonOf(t.lesson), U = CJ.unit(L.unit) || {};
@@ -401,6 +436,7 @@ App.addPage('progress', {
     let pending = 0, nextAnimate = false;
     build(el, true);
     const onClick = e => {
+      const all = e.target.closest('.prog-th-all'); if (all) { all.closest('.prog-th').classList.add('show-all'); all.remove(); return; }
       const b = e.target.closest('[data-act]'); if (!b) return;
       const ctl = el.querySelector('.prog-reset-ctl');
       if (b.dataset.act === 'reset1') { ctl.dataset.stage = '1'; ctl.querySelector('[data-act=reset2]').focus(); }

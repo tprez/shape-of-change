@@ -9,6 +9,7 @@ import { MathParse } from './mathparse.js';
 import { PC, Plot2D } from './plot2d.js';
 import { Portrait } from './portraits.js';
 import { Progress } from './progress.js';
+import { reviewPlan } from './review-plan.js';
 import { Terms } from './terms.js';
 import { VIZ, VU } from './viz-ui.js';
 export { App };
@@ -246,6 +247,7 @@ App.addPage('lesson', {
     App.renderMath(main);
     if (Terms) Terms.highlight(main, { lesson: L.id });
     mountVizLazily(main);
+    if (params[1]) setTimeout(() => { const t = $('#j-' + params[1], main); if (t) { t.scrollIntoView({ behavior: 'smooth', block: 'start' }); t.classList.add('flash'); setTimeout(() => t.classList.remove('flash'), 2400); } }, 350);
     const onScroll = () => { const h = document.documentElement; bar.style.width = (h.scrollTop / Math.max(1, h.scrollHeight - h.clientHeight) * 100) + '%'; };
     addEventListener('scroll', onScroll, { passive: true });
     return () => { unsub(); unsub2(); removeEventListener('scroll', onScroll); };
@@ -595,11 +597,14 @@ App.addPage('test', {
         const auto = results.filter(Boolean).length, selfOk = Object.values(selfMarks).filter(Boolean).length;
         const score = auto + selfOk, total = items.length, pending = selfIdx.length - Object.keys(selfMarks).length;
         const per = {}; T.problems.forEach((p, i) => { const k = groupOf(p); per[k] = per[k] || [0, 0]; per[k][1]++; if (results[i] || selfMarks[i]) per[k][0]++; });
+        const missed = T.problems.map((p, i) => ({ p, i })).filter(({ p, i }) => p.type === 'self' ? selfMarks[i] === false : !results[i]);
         res.innerHTML = `<div class="kicker">Your result · ${Math.round((Date.now() - t0) / 60000)} min</div><div class="big" style="color:${U.color}">${Math.round(score / total * 100)}%</div><div class="muted">${score} of ${total} correct${pending ? ` · <b style="color:var(--amber)">${pending} on-paper problem${pending > 1 ? 's' : ''} still to self-grade</b> (scroll down, reveal, and mark)` : ''}</div>
             <div class="tr-breakdown">${Object.entries(per).map(([k, v]) => `<div><a href="${groupHref(k)}">${esc(groupName(k))}</a><b style="color:${v[0] === v[1] ? 'var(--lime)' : v[0] ? 'var(--amber)' : 'var(--red)'}">${v[0]}/${v[1]}</b></div>`).join('')}</div>
+            ${pending ? '' : reviewPlan(missed, p => isLesson ? L.id : p.lesson, { retake: true })}
             <div style="margin-top:16px;display:flex;gap:10px;flex-wrap:wrap">${isLesson ? `<a class="btn" href="#/lesson/${L.id}">Back to the lesson</a>${nextLessonBtn()}` : `<a class="btn" href="#/map">Back to the course</a>`}<button class="btn primary" id="retake">Retake test</button></div>`;
         $('#retake', res).onclick = () => route();
-        if (!pending && !saved) { saved = true; Progress.testResult(key, score, total, per); App.toast(`Test saved: ${Math.round(score / total * 100)}%`, 3200, 'cap'); }
+        res.querySelectorAll('.rp-qn').forEach(b => b.onclick = () => { const it = items[+b.dataset.q]; if (it) { it.el.scrollIntoView({ behavior: 'smooth', block: 'center' }); it.el.classList.add('flash'); setTimeout(() => it.el.classList.remove('flash'), 2000); } });
+        if (!pending && !saved) { saved = true; Progress.testResult(key, score, total, per, { mins: Math.max(1, Math.round((Date.now() - t0) / 60000)), missed: missed.map(({ p, i }) => ({ i, lesson: isLesson ? L.id : p.lesson, topic: p.topic || null })) }); App.toast(`Test saved: ${Math.round(score / total * 100)}%`, 3200, 'cap'); }
       };
       selfIdx.forEach(i => { const P = items[i]; P.el.addEventListener('click', e => { const b = e.target.closest('.ctl-btn'); if (!b) return; if (b.textContent.includes('got it')) { selfMarks[i] = true; draw(); } if (b.textContent.includes('Not quite')) { selfMarks[i] = false; draw(); } }); });
       draw();

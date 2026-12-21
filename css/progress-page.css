@@ -258,3 +258,23 @@ a:hover > .arr { transform: translateX(4px); }
 .prog-gl-term span { color: var(--text-2); font-size: 13.5px; line-height: 1.6; display: -webkit-box; -webkit-line-clamp: 2; -webkit-box-orient: vertical; overflow: hidden; }
 .prog-gl-term small { font: 500 10.5px var(--font-mono); letter-spacing: .1em; text-transform: uppercase; color: var(--tc); }
 .prog-gl-empty { color: var(--text-3); font-size: 15px; line-height: 1.7; max-width: 620px; margin: 16px 0 0; }
+
+/* ---------- 04 test attempts ---------- */
+.prog-th { margin-top: 72px; }
+.prog-th-list { display: flex; flex-direction: column; border-top: 1px solid var(--line); }
+.prog-th-row { display: grid; grid-template-columns: minmax(200px, 1.3fr) 150px 1.6fr; gap: 22px; align-items: center; padding: 14px 4px 14px 14px; border-bottom: 1px solid var(--line); text-decoration: none; color: inherit; position: relative; transition: background .2s; }
+.prog-th-row::before { content: ''; position: absolute; left: 0; top: 14px; bottom: 14px; width: 2px; background: var(--tc); border-radius: 2px; opacity: .8; }
+.prog-th-row:hover { background: rgba(255,255,255,.025); }
+.prog-th-row.more { display: none; }
+.prog-th.show-all .prog-th-row.more { display: grid; }
+.prog-th-name b { display: block; font: 500 15px var(--font-head); color: var(--text); }
+.prog-th-name small, .prog-th-score small { font: 11px var(--font-mono); color: var(--text-3); letter-spacing: .04em; }
+.prog-th-score { display: grid; grid-template-columns: auto 1fr; column-gap: 8px; align-items: baseline; }
+.prog-th-score span { font: 600 22px var(--font-display); }
+.prog-th-score i { grid-column: 1 / -1; height: 3px; background: var(--line); border-radius: 2px; overflow: hidden; margin-top: 6px; }
+.prog-th-score s { display: block; height: 100%; text-decoration: none; }
+.prog-th-missed { display: flex; flex-wrap: wrap; gap: 6px; }
+.prog-th-missed em { font-style: normal; font-size: 12.5px; color: var(--text-2); border: 1px solid var(--line-2); border-radius: 999px; padding: 3px 10px; }
+.prog-th-missed em.ok { color: var(--lime); border-color: color-mix(in srgb, var(--lime) 40%, transparent); }
+.prog-th-all { margin-top: 14px; }
+@media (max-width: 760px) { .prog-th-row { grid-template-columns: 1fr auto; } .prog-th-missed { grid-column: 1 / -1; } }

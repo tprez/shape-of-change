@@ -41,9 +41,12 @@ const P = {
   visit(lessonId) { if (!S.visited[lessonId]) S.visited[lessonId] = Date.now(); S.last = lessonId; bumpStreak(); save(); },
   originRead(lessonId) { if (!S.origins[lessonId]) { S.origins[lessonId] = Date.now(); save(); } },
   quiz(lessonId, correct) { if (S.quizzes[lessonId] === true) return 0; S.quizzes[lessonId] = !!correct; if (correct) S.xp += 5; save(); checkBadges(); return correct ? 5 : 0; },
-  testResult(unitId, score, total, details) {
+  testResult(unitId, score, total, details, extra = {}) {
     const t = S.tests[unitId] || { best: 0, attempts: 0 };
+    // every attempt, newest last. Saves from before this only kept the latest attempt: carry that one over.
+    if (!t.history) t.history = t.last ? [{ score: t.last.score, total: t.last.total, date: t.last.date, mins: null, missed: null, details: t.last.details }] : [];
     t.attempts++; t.last = { score, total, date: Date.now(), details }; t.best = Math.max(t.best, score / total);
+    t.history = t.history.concat({ score, total, date: Date.now(), mins: extra.mins || null, missed: extra.missed || [], details }).slice(-40);
     S.tests[unitId] = t; S.xp += Math.round(score * 3); save(); checkBadges();
   },
   /* key terms whose definition card was opened: key → { first, last, n } */
