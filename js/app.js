@@ -450,6 +450,7 @@ function Problem(p, o = {}) {
       fb.className = 'p-feedback bad'; fb.textContent = p.type === 'mc' ? 'Not quite — think it through, or get help.' : 'Not quite. Check your work, or get a hint.';
       el.classList.remove('shake'); void el.offsetWidth; el.classList.add('shake');
       if (p.type === 'mc') area.querySelectorAll('.p-choice').forEach(x => x.classList.toggle('wrong', +x.dataset.i === sel));
+      if (o.key) Progress.attempt(o.key);
       if (o.onResult && o.noHelp) { o.onResult(false); }
     }
   }
@@ -517,7 +518,7 @@ function Problem(p, o = {}) {
     const marks = mk('div', 'p-actions', `<span class="muted" style="font-size:14px">How did you do?</span>`);
     const ok = mk('button', 'ctl-btn good', Icon('check', { size: 15 }) + 'I got it'), no = mk('button', 'ctl-btn', Icon('cross', { size: 15 }) + 'Not quite');
     ok.onclick = () => { selfMark = true; ok.classList.add('primary'); no.classList.remove('primary'); if (!o.test) succeed(); if (o.onSelf) o.onSelf(true); };
-    no.onclick = () => { selfMark = false; no.classList.add('primary'); ok.classList.remove('primary'); fb.className = 'p-feedback'; fb.textContent = 'No problem — walk through the guided solution.'; if (o.onSelf) o.onSelf(false); };
+    no.onclick = () => { selfMark = false; no.classList.add('primary'); ok.classList.remove('primary'); fb.className = 'p-feedback'; fb.textContent = 'No problem — walk through the guided solution.'; if (o.key && !o.test) Progress.attempt(o.key); if (o.onSelf) o.onSelf(false); };
     marks.append(ok, no);
     r.appendChild(marks);
     extra.appendChild(r);

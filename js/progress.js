@@ -3,7 +3,7 @@ import { App } from './app-registry.js';
 import { CJ } from './core.js';
 
 const KEY = 'shapeofchange.v1';
-const blank = () => ({ v: 1, visited: {}, solved: {}, origins: {}, quizzes: {}, tests: {}, films: {}, terms: {}, xp: 0, last: null, streak: { day: null, count: 0 }, badges: {} });
+const blank = () => ({ v: 1, visited: {}, solved: {}, attempted: {}, origins: {}, quizzes: {}, tests: {}, films: {}, terms: {}, xp: 0, last: null, streak: { day: null, count: 0 }, badges: {} });
 let S;
 try { S = Object.assign(blank(), JSON.parse(localStorage.getItem(KEY) || '{}')); } catch (e) { S = blank(); }
 const listeners = new Set();
@@ -30,6 +30,13 @@ const P = {
     const xp = how === 'ok' ? (prev ? 6 : 10) : 4;
     S.xp += xp; bumpStreak(); save(); checkBadges();
     return xp;
+  },
+  /* a problem answered wrong: counts as an attempt (correct answers go through record) */
+  attempt(key) { S.attempted = S.attempted || {}; if (S.solved[key] || S.attempted[key]) return; S.attempted[key] = Date.now(); save(); },
+  /* true once any problem in the lesson (checkpoint, exercise set or lesson test) has been answered */
+  lessonStarted(lessonId) {
+    const pre = lessonId + ':', has = o => Object.keys(o || {}).some(k => k.startsWith(pre));
+    return has(S.solved) || has(S.attempted) || !!S.tests['lesson:' + lessonId];
   },
   visit(lessonId) { if (!S.visited[lessonId]) S.visited[lessonId] = Date.now(); S.last = lessonId; bumpStreak(); save(); },
   originRead(lessonId) { if (!S.origins[lessonId]) { S.origins[lessonId] = Date.now(); save(); } },
@@ -60,12 +67,12 @@ const P = {
   },
   lessonTest(lessonId) { return S.tests['lesson:' + lessonId] || null; },
   setStats(lessonId, set, n) { let ok = 0, assist = 0; for (let i = 0; i < n; i++) { const r = S.solved[`${lessonId}:${set}:${i}`]; if (r === 'ok') ok++; else if (r === 'assist') assist++; } return { ok, assist, done: ok + assist, total: n }; },
-  /* 'complete' when every Checkpoint problem is solved; 'progress' once visited; else 'new' */
+  /* 'complete' when every Checkpoint problem is solved; 'progress' once any problem is attempted; else 'new' */
   lessonStatus(lessonId) {
     const L = CJ.lesson(lessonId); if (!L) return 'new';
     const st = P.setStats(lessonId, 'Checkpoint', L.checkpoints.length);
     if (L.checkpoints.length && st.done === L.checkpoints.length) return 'complete';
-    return S.visited[lessonId] ? 'progress' : 'new';
+    return P.lessonStarted(lessonId) ? 'progress' : 'new';
   },
   unitStats(unitId) {
     const ls = CJ.lessons.filter(l => l.unit === unitId);
