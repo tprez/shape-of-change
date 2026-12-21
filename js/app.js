@@ -152,7 +152,7 @@ App.addPage('home', {
         </div>
         <div class="world-caption"></div>
         <div class="world-dots"></div>
-        <div class="home-hint">Move the cursor · click for a shockwave · ← → to switch scenes</div>
+        <div class="home-hint">Move the cursor · ← → to switch scenes</div>
       </section>`;
     World.attach($('.world-caption', el), $('.world-dots', el));
     const key = e => { if (e.key === 'ArrowRight') World.next(); if (e.key === 'ArrowLeft') World.prev(); };

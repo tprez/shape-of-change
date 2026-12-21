@@ -1,6 +1,6 @@
 /* Persistent background "world": a particle system that morphs between 3D surfaces, curves,
    attractors and point-cloud portraits of mathematicians. Full intensity on the landing page,
-   dim ambient drift everywhere else. Cursor tilts the camera and pushes particles; click sends a shockwave. */
+   dim ambient drift everywhere else. Cursor tilts the camera and pushes particles. */
 import katex from 'katex';
 import { cmap } from './plot3d.js';
 
@@ -133,7 +133,6 @@ let mode = 'home';         // 'home' | 'ambient'
 let si = 0, cur = scenes[0], sceneStart = 0, morphStart = 0, morphFrom = null;
 const HOLD = 7.5, MORPH = 2.2;
 let mouse = { x: -1e4, y: -1e4, nx: 0, ny: 0, sx: 0, sy: 0, inside: false };
-let shock = null;
 let axesAlpha = 1, worldAlpha = 1, camDist = 1, camDistT = 1;
 let caption = null, dots = null;
 
@@ -168,7 +167,6 @@ function resize() { dpr = Math.min(devicePixelRatio || 1, 1.75); W = innerWidth;
 addEventListener('resize', resize); resize();
 addEventListener('pointermove', e => { mouse.x = e.clientX; mouse.y = e.clientY; mouse.nx = e.clientX / W * 2 - 1; mouse.ny = e.clientY / H * 2 - 1; mouse.inside = true; }, { passive: true });
 document.addEventListener('pointerleave', () => { mouse.inside = false; mouse.x = mouse.y = -1e4; });
-cv.addEventListener('pointerdown', e => { shock = { x: e.clientX, y: e.clientY, t: 0 }; });
 
 let yaw = 0, pitch = 0.32;
 function project(x, y, z, out, cyw, syw, cp, sp, s, D, cx, cy) {
@@ -238,7 +236,6 @@ function frame(nowMs) {
   ctx.globalCompositeOperation = 'lighter';
   const mt = now - morphStart;
   const pullR = 110, pullR2 = pullR * pullR;
-  if (shock) shock.t += fdt;
   const ease = x => x < 0 ? 0 : x > 1 ? 1 : x * x * (3 - 2 * x);
   // portraits on the landing page get bigger, brighter points so the faces read clearly; everything else is unchanged
   const portraitBoost = !!cur.portrait && mode === 'home';
@@ -257,7 +254,6 @@ function frame(nowMs) {
     const i2 = i * 2;
     const dx = px + Off[i2] - mouse.x, dy = py + Off[i2 + 1] - mouse.y, d2 = dx * dx + dy * dy;
     if (d2 < pullR2 && mode === 'home') { const d = Math.sqrt(d2) + 0.01, f = (1 - d / pullR) * 900 * fdt; OffV[i2] += dx / d * f; OffV[i2 + 1] += dy / d * f; }
-    if (shock) { const sx = px - shock.x, sy = py - shock.y, d = Math.hypot(sx, sy) + 0.01, wave = shock.t * 900; if (Math.abs(d - wave) < 40) { const f = (1 - Math.abs(d - wave) / 40) * 260 * fdt * Math.max(0, 1 - shock.t); OffV[i2] += sx / d * f * 8; OffV[i2 + 1] += sy / d * f * 8; } }
     OffV[i2] += -Off[i2] * 8 * fdt; OffV[i2 + 1] += -Off[i2 + 1] * 8 * fdt;
     OffV[i2] *= 0.9; OffV[i2 + 1] *= 0.9;
     Off[i2] += OffV[i2] * fdt * 10; Off[i2 + 1] += OffV[i2 + 1] * fdt * 10;
@@ -268,7 +264,6 @@ function frame(nowMs) {
     ctx.fillStyle = `rgba(${Col[i3] | 0},${Col[i3 + 1] | 0},${Col[i3 + 2] | 0},${a.toFixed(2)})`;
     ctx.fillRect(px - sz / 2, py - sz / 2, sz, sz);
   }
-  if (shock && shock.t > 1.2) shock = null;
 }
 requestAnimationFrame(frame);
 
