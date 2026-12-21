@@ -1,0 +1,174 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Type options — The Shape of Change</title>
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Manrope:wght@300;400;500;600&family=Inter:wght@400;500;600&family=Newsreader:ital,opsz,wght@0,6..72,300;0,6..72,400;0,6..72,500;1,6..72,400&family=Space+Grotesk:wght@300;400;500;600&family=EB+Garamond:ital,wght@0,400;0,500;1,400&family=Source+Sans+3:wght@400;500;600&family=JetBrains+Mono:wght@500&display=swap" rel="stylesheet">
+<style>
+  * { box-sizing: border-box; }
+  body { margin: 0; background: #06080f; color: #e6e9f5; font-family: Inter, sans-serif; }
+  header { padding: 56px 7vw 24px; }
+  header h1 { font: 500 15px 'JetBrains Mono', monospace; letter-spacing: .18em; text-transform: uppercase; color: #7d86a8; margin: 0 0 10px; }
+  header p { color: #9aa3c4; max-width: 720px; margin: 0; line-height: 1.6; }
+  .opt { position: relative; padding: 72px 7vw 84px; overflow: hidden; }
+  .opt + .opt { border-top: 1px solid rgba(160, 175, 230, .08); }
+  .glow { position: absolute; width: 760px; height: 760px; border-radius: 50%; filter: blur(120px); opacity: .22; right: -180px; top: -260px; pointer-events: none; }
+  .tag { font: 500 12px 'JetBrains Mono', monospace; letter-spacing: .16em; text-transform: uppercase; color: #7d86a8; display: flex; gap: 16px; align-items: center; }
+  .tag b { color: #e6e9f5; font-weight: 500; }
+  .tag i { font-style: normal; padding: 3px 10px; border-radius: 99px; border: 1px solid rgba(160, 175, 230, .2); }
+  .grid { display: grid; grid-template-columns: minmax(0, 1.25fr) minmax(0, 1fr); gap: 7vw; margin-top: 36px; position: relative; }
+  @media (max-width: 900px) { .grid { grid-template-columns: 1fr; } }
+  .kick { font-size: 13px; letter-spacing: .14em; text-transform: uppercase; margin-bottom: 14px; }
+  h2 { margin: 0; font-weight: 400; line-height: 1.02; letter-spacing: -.03em; font-size: clamp(46px, 6vw, 84px); }
+  .sub { margin-top: 14px; font-size: 22px; opacity: .75; }
+  .body p { font-size: 17.5px; line-height: 1.72; color: #c9cfe6; margin: 0 0 18px; max-width: 34em; }
+  .formula { margin: 26px 0; padding-left: 22px; font: italic 400 26px 'Times New Roman', serif; color: #f2f4ff; position: relative; }
+  .formula::before { content: ''; position: absolute; left: 0; top: 4px; bottom: 4px; width: 2px; border-radius: 2px; }
+  .formula small { display: block; font: 500 11px 'JetBrains Mono', monospace; letter-spacing: .14em; text-transform: uppercase; font-style: normal; color: #7d86a8; margin-bottom: 6px; }
+  .row { display: flex; gap: 12px; align-items: center; margin-top: 30px; flex-wrap: wrap; }
+  .btn { padding: 12px 22px; border-radius: 99px; font-weight: 500; font-size: 15px; }
+  .btn.p { color: #06080f; }
+  .btn.s { border: 1px solid rgba(160, 175, 230, .25); color: #e6e9f5; }
+  .link { font-size: 15px; text-decoration: underline; text-underline-offset: 4px; text-decoration-color: rgba(160, 175, 230, .35); color: #c9cfe6; }
+  .note { border-left: 1px solid rgba(160, 175, 230, .18); padding-left: 24px; }
+  .note .who { font-size: 26px; margin: 6px 0 4px; }
+  .note .yrs { font: 500 12px 'JetBrains Mono', monospace; color: #7d86a8; letter-spacing: .08em; }
+  .note p { font-size: 15.5px; line-height: 1.7; color: #aeb6d4; margin: 12px 0 0; }
+  .steps { margin-top: 34px; }
+  .step { display: grid; grid-template-columns: 34px 1fr; gap: 14px; padding: 12px 0; border-top: 1px solid rgba(160, 175, 230, .08); font-size: 15.5px; color: #c9cfe6; }
+  .step span { font: 500 12px 'JetBrains Mono', monospace; color: #7d86a8; padding-top: 3px; }
+  .icon { width: 22px; height: 22px; vertical-align: -5px; margin-right: 8px; }
+</style>
+</head>
+<body>
+<header>
+  <h1>The Shape of Change · type directions</h1>
+  <p>Four options, each shown on the same lesson excerpt in the new open layout: no boxes or cards around the prose, generous whitespace, one soft glow per unit color instead of rainbow gradients. Math stays in KaTeX’s classic serif in every option.</p>
+</header>
+
+<!-- Option 1: Modern geometric -->
+<section class="opt" style="--a:#5cc8ff">
+  <div class="glow" style="background:#3aa8ff"></div>
+  <div class="tag"><b>1 · Modern geometric</b><i>Manrope</i><i>Inter</i></div>
+  <div class="grid">
+    <div style="font-family:Inter">
+      <div class="kick" style="color:#5cc8ff;font-family:Manrope;font-weight:600">Calculus I · Lesson 4</div>
+      <h2 style="font-family:Manrope;font-weight:300">The Derivative</h2>
+      <div class="sub" style="font-family:Manrope;font-weight:400">Speed at a single instant</div>
+      <div class="body" style="margin-top:34px">
+        <p>Average speed is easy: distance over time. But your speedometer shows something stranger — how fast you are going <em>right now</em>, over no time at all.</p>
+        <div class="formula" style="--c:#5cc8ff"><small>Definition</small>f′(a) = lim<sub>h→0</sub> [f(a+h) − f(a)] / h</div>
+        <style>.opt:nth-of-type(1) .formula::before{background:#5cc8ff;box-shadow:0 0 14px #5cc8ff}</style>
+        <p>Shrink the interval and the secant line swings into the tangent. Its slope is the derivative.</p>
+      </div>
+      <div class="row" style="font-family:Manrope">
+        <span class="btn p" style="background:#5cc8ff">Begin the lesson →</span><span class="btn s">Open the Lab</span><span class="link">Origin story</span>
+      </div>
+    </div>
+    <div style="font-family:Inter">
+      <div class="note"><div class="yrs">1646 – 1716</div><div class="who" style="font-family:Manrope;font-weight:400">Gottfried Wilhelm Leibniz</div><p>Invented the notation dy/dx — a symbol so well designed that it still does half the work of the chain rule for you.</p></div>
+      <div class="steps" style="font-family:Inter">
+        <div class="kick" style="color:#7d86a8;font-family:Manrope;font-weight:600"><svg class="icon" viewBox="0 0 24 24" fill="none" stroke="#5cc8ff" stroke-width="1.5"><circle cx="12" cy="12" r="9"/><path d="M15.5 8.5l-2 5-5 2 2-5z"/></svg>Help me solve this</div>
+        <div class="step"><span>01</span>Plugging in gives 0/0 — simplify first.</div>
+        <div class="step"><span>02</span>Factor the numerator and cancel (x − 2).</div>
+        <div class="step"><span>03</span>Evaluate the limit: 4.</div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- Option 2: Editorial serif -->
+<section class="opt">
+  <div class="glow" style="background:#6a8cff"></div>
+  <div class="tag"><b>2 · Editorial serif</b><i>Newsreader</i><i>Inter</i></div>
+  <div class="grid">
+    <div style="font-family:Inter">
+      <div class="kick" style="color:#8fa6ff;font-family:Inter;font-weight:600;font-size:12px">Calculus I · Lesson 4</div>
+      <h2 style="font-family:Newsreader;font-weight:400">The Derivative</h2>
+      <div class="sub" style="font-family:Newsreader;font-style:italic">Speed at a single instant</div>
+      <div class="body" style="margin-top:34px">
+        <p>Average speed is easy: distance over time. But your speedometer shows something stranger — how fast you are going <em>right now</em>, over no time at all.</p>
+        <div class="formula"><small>Definition</small>f′(a) = lim<sub>h→0</sub> [f(a+h) − f(a)] / h</div>
+        <style>.opt:nth-of-type(2) .formula::before{background:#8fa6ff;box-shadow:0 0 14px #8fa6ff}</style>
+        <p>Shrink the interval and the secant line swings into the tangent. Its slope is the derivative.</p>
+      </div>
+      <div class="row">
+        <span class="btn p" style="background:#dfe5ff">Begin the lesson →</span><span class="btn s">Open the Lab</span><span class="link">Origin story</span>
+      </div>
+    </div>
+    <div>
+      <div class="note"><div class="yrs">1646 – 1716</div><div class="who" style="font-family:Newsreader;font-style:italic">Gottfried Wilhelm Leibniz</div><p>Invented the notation dy/dx — a symbol so well designed that it still does half the work of the chain rule for you.</p></div>
+      <div class="steps">
+        <div class="kick" style="color:#7d86a8;font-weight:600;font-size:12px"><svg class="icon" viewBox="0 0 24 24" fill="none" stroke="#8fa6ff" stroke-width="1.5"><circle cx="12" cy="12" r="9"/><path d="M15.5 8.5l-2 5-5 2 2-5z"/></svg>Help me solve this</div>
+        <div class="step"><span>01</span>Plugging in gives 0/0 — simplify first.</div>
+        <div class="step"><span>02</span>Factor the numerator and cancel (x − 2).</div>
+        <div class="step"><span>03</span>Evaluate the limit: 4.</div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- Option 3: Technical Swiss -->
+<section class="opt">
+  <div class="glow" style="background:#34e0b0"></div>
+  <div class="tag"><b>3 · Technical Swiss</b><i>Space Grotesk</i><i>Inter</i><i>JetBrains Mono</i></div>
+  <div class="grid">
+    <div style="font-family:Inter">
+      <div class="kick" style="color:#4fe3b8;font-family:'JetBrains Mono';font-size:12px">01.04 — Calculus I</div>
+      <h2 style="font-family:'Space Grotesk';font-weight:400;letter-spacing:-.045em">The Derivative</h2>
+      <div class="sub" style="font-family:'Space Grotesk';font-weight:300">Speed at a single instant</div>
+      <div class="body" style="margin-top:34px">
+        <p>Average speed is easy: distance over time. But your speedometer shows something stranger — how fast you are going <em>right now</em>, over no time at all.</p>
+        <div class="formula"><small>Definition</small>f′(a) = lim<sub>h→0</sub> [f(a+h) − f(a)] / h</div>
+        <style>.opt:nth-of-type(3) .formula::before{background:#4fe3b8;box-shadow:0 0 14px #4fe3b8}</style>
+        <p>Shrink the interval and the secant line swings into the tangent. Its slope is the derivative.</p>
+      </div>
+      <div class="row" style="font-family:'Space Grotesk'">
+        <span class="btn p" style="background:#4fe3b8;border-radius:6px">Begin the lesson →</span><span class="btn s" style="border-radius:6px">Open the Lab</span><span class="link">Origin story</span>
+      </div>
+    </div>
+    <div>
+      <div class="note"><div class="yrs">1646 – 1716</div><div class="who" style="font-family:'Space Grotesk';font-weight:400">Gottfried Wilhelm Leibniz</div><p>Invented the notation dy/dx — a symbol so well designed that it still does half the work of the chain rule for you.</p></div>
+      <div class="steps">
+        <div class="kick" style="color:#7d86a8;font-family:'JetBrains Mono';font-size:12px"><svg class="icon" viewBox="0 0 24 24" fill="none" stroke="#4fe3b8" stroke-width="1.5"><circle cx="12" cy="12" r="9"/><path d="M15.5 8.5l-2 5-5 2 2-5z"/></svg>Help me solve this</div>
+        <div class="step"><span>01</span>Plugging in gives 0/0 — simplify first.</div>
+        <div class="step"><span>02</span>Factor the numerator and cancel (x − 2).</div>
+        <div class="step"><span>03</span>Evaluate the limit: 4.</div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- Option 4: Classic textbook -->
+<section class="opt">
+  <div class="glow" style="background:#e0a85a"></div>
+  <div class="tag"><b>4 · Classic textbook</b><i>EB Garamond</i><i>Source Sans 3</i></div>
+  <div class="grid">
+    <div style="font-family:'Source Sans 3'">
+      <div class="kick" style="color:#e9b872;font-family:'Source Sans 3';font-weight:600">Calculus I · Lesson IV</div>
+      <h2 style="font-family:'EB Garamond';font-weight:400;letter-spacing:-.02em">The Derivative</h2>
+      <div class="sub" style="font-family:'EB Garamond';font-style:italic">Speed at a single instant</div>
+      <div class="body" style="margin-top:34px">
+        <p style="font-size:18.5px">Average speed is easy: distance over time. But your speedometer shows something stranger — how fast you are going <em>right now</em>, over no time at all.</p>
+        <div class="formula"><small>Definition</small>f′(a) = lim<sub>h→0</sub> [f(a+h) − f(a)] / h</div>
+        <style>.opt:nth-of-type(4) .formula::before{background:#e9b872;box-shadow:0 0 14px #e9b872}</style>
+        <p style="font-size:18.5px">Shrink the interval and the secant line swings into the tangent. Its slope is the derivative.</p>
+      </div>
+      <div class="row" style="font-family:'Source Sans 3'">
+        <span class="btn p" style="background:#e9b872">Begin the lesson →</span><span class="btn s">Open the Lab</span><span class="link">Origin story</span>
+      </div>
+    </div>
+    <div style="font-family:'Source Sans 3'">
+      <div class="note"><div class="yrs">1646 – 1716</div><div class="who" style="font-family:'EB Garamond';font-style:italic">Gottfried Wilhelm Leibniz</div><p>Invented the notation dy/dx — a symbol so well designed that it still does half the work of the chain rule for you.</p></div>
+      <div class="steps">
+        <div class="kick" style="color:#7d86a8;font-weight:600"><svg class="icon" viewBox="0 0 24 24" fill="none" stroke="#e9b872" stroke-width="1.5"><circle cx="12" cy="12" r="9"/><path d="M15.5 8.5l-2 5-5 2 2-5z"/></svg>Help me solve this</div>
+        <div class="step"><span>01</span>Plugging in gives 0/0 — simplify first.</div>
+        <div class="step"><span>02</span>Factor the numerator and cancel (x − 2).</div>
+        <div class="step"><span>03</span>Evaluate the limit: 4.</div>
+      </div>
+    </div>
+  </div>
+</section>
+</body>
+</html>

@@ -1,0 +1,906 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>The Shape of Change — Brand Guide</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@300..600&family=Inter:wght@400..600&family=JetBrains+Mono:wght@500&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="../css/tokens.css">
+<style>
+/* ================= Guide shell — open, editorial ================= */
+* { box-sizing: border-box; }
+html { scroll-behavior: smooth; }
+body { margin: 0; color: var(--text); font-family: var(--font-body); font-size: 16px; line-height: 1.7; -webkit-font-smoothing: antialiased; font-feature-settings: 'cv11', 'ss01';
+  background: radial-gradient(900px 620px at 78% 4%, rgba(79,227,184,.09), transparent 65%), var(--bg); }
+h1, h2, h3, h4 { font-family: var(--font-display); font-weight: 400; letter-spacing: -.03em; line-height: 1.08; margin: 0; }
+p { margin: 0; }
+code { font-family: var(--font-mono); font-size: .84em; color: var(--amber); }
+.kicker { font: 500 11.5px var(--font-mono); letter-spacing: .16em; text-transform: uppercase; color: var(--text-3); }
+.ic { display: inline-block; vertical-align: -0.2em; flex-shrink: 0; }
+.g-page { max-width: 1240px; margin: 0 auto; padding: 0 40px 120px; }
+
+/* top rail */
+.g-rail { display: flex; align-items: center; gap: 18px; height: 64px; border-bottom: 1px solid var(--line); }
+.brand { display: flex; align-items: center; gap: 12px; color: var(--text); font: 500 16px var(--font-display); letter-spacing: -.02em; white-space: nowrap; }
+.brand-mark { width: 28px; height: 28px; border-radius: var(--r-sm); display: grid; place-items: center; border: 1px solid var(--u1); color: var(--u1); font: 400 17px var(--font-display); box-shadow: var(--glow-cyan); }
+.g-rail nav { margin-left: auto; display: flex; gap: 4px; }
+.g-rail nav a { color: var(--text-3); padding: 6px 10px; font: 500 11px var(--font-mono); letter-spacing: .12em; text-transform: uppercase; text-decoration: none; }
+.g-rail nav a:hover { color: var(--text); }
+
+/* cover */
+.g-cover { position: relative; min-height: 700px; padding: 120px 0 60px; border-bottom: 1px solid var(--line); overflow: hidden; }
+.g-cover svg.surf { position: absolute; right: -80px; top: 30px; width: 820px; height: 600px; pointer-events: none; }
+.g-cover .display { position: relative; font-size: 128px; font-weight: 300; letter-spacing: -.055em; line-height: .92; margin-top: 26px; }
+.g-cover .display em { font-style: normal; color: var(--u1); text-shadow: 0 0 40px rgba(79,227,184,.35); }
+.g-cover .lede { position: relative; font: 300 26px var(--font-display); letter-spacing: -.025em; color: var(--text-2); max-width: 560px; margin-top: 30px; line-height: 1.3; }
+.g-facts { position: relative; display: grid; grid-template-columns: repeat(4, 1fr); gap: 40px; margin-top: 110px; padding-top: 22px; border-top: 1px solid var(--line); max-width: 860px; }
+.g-facts div { font: 500 10.5px var(--font-mono); letter-spacing: .16em; text-transform: uppercase; color: var(--text-3); }
+.g-facts b { display: block; font: 300 28px var(--font-display); color: var(--text); letter-spacing: -.04em; text-transform: none; margin-bottom: 4px; }
+
+/* sections */
+.g-sec { padding-top: 130px; }
+.g-head { display: grid; grid-template-columns: 1fr 360px; gap: 40px; align-items: end; padding-bottom: 26px; border-bottom: 1px solid var(--line-2); margin-bottom: 56px; }
+.g-head h2 { font-size: 72px; font-weight: 300; letter-spacing: -.05em; margin-top: 16px; }
+.g-head h2 span { color: var(--text-3); }
+.g-head p { color: var(--text-2); font-size: 15px; }
+.g-sub { display: grid; grid-template-columns: 220px 1fr; gap: 40px; padding: 34px 0; border-bottom: 1px solid var(--line); }
+.g-sub:last-child { border-bottom: 0; }
+.g-sub > .lbl { font: 500 10.5px var(--font-mono); letter-spacing: .16em; text-transform: uppercase; color: var(--text-3); }
+.g-sub > .lbl small { display: block; margin-top: 10px; font: 400 13px var(--font-body); letter-spacing: 0; text-transform: none; color: var(--text-3); line-height: 1.55; }
+.spec { font: 500 11px/1.75 var(--font-mono); color: var(--text-3); letter-spacing: .02em; margin-top: 14px; }
+.spec b { color: var(--text-2); font-weight: 500; }
+
+/* ================= Palette ================= */
+.g-units { display: grid; grid-template-columns: repeat(3, 1fr); gap: 0; }
+.g-unit { position: relative; padding: 0 32px 0 0; }
+.g-unit + .g-unit { padding-left: 32px; border-left: 1px solid var(--line); }
+.g-unit .num { font: 300 120px/0.8 var(--font-display); letter-spacing: -.06em; color: var(--c); text-shadow: 0 0 50px color-mix(in srgb, var(--c) 45%, transparent); }
+.g-unit .orb { height: 150px; margin: 30px 0 24px; border-radius: var(--r-lg); background: var(--c); box-shadow: 0 30px 80px -30px var(--c); }
+.g-unit h3 { font-size: 30px; font-weight: 400; }
+.g-unit .th { font: 500 11.5px var(--font-mono); letter-spacing: .16em; text-transform: uppercase; color: var(--c); margin-top: 8px; }
+.g-unit .hx { font: 500 12px var(--font-mono); color: var(--text-2); margin-top: 18px; padding-top: 12px; border-top: 1px solid var(--line); display: flex; justify-content: space-between; }
+.g-unit .hx span { color: var(--text-3); }
+.g-sw-row { display: grid; grid-template-columns: repeat(5, 1fr); gap: 28px; }
+.g-sw .c { height: 84px; border-radius: var(--r); }
+.g-sw b { display: block; font: 400 17px var(--font-display); letter-spacing: -.02em; margin-top: 14px; }
+.g-sw .hx { font: 500 11px var(--font-mono); color: var(--text-2); }
+.g-sw .role { font-size: 13px; color: var(--text-3); margin-top: 4px; line-height: 1.45; }
+.g-sw.dot .c { width: 84px; border-radius: 50%; }
+.g-hair { display: grid; gap: 26px; }
+.g-hair div { display: grid; grid-template-columns: 180px 1fr; align-items: center; gap: 20px; font: 500 11px var(--font-mono); color: var(--text-2); }
+.g-hair i { display: block; height: 1px; }
+.g-ramp { height: 64px; border-radius: var(--r); background: linear-gradient(90deg, rgb(16,24,64), rgb(40,80,190) 30%, rgb(50,150,190) 55%, rgb(79,227,184) 80%, rgb(222,250,240)); }
+.g-ramp-stops { display: flex; justify-content: space-between; margin-top: 10px; font: 500 10.5px var(--font-mono); color: var(--text-3); letter-spacing: .06em; }
+.g-glows { display: flex; gap: 70px; align-items: center; padding: 20px 0 6px 20px; }
+.g-glows div { display: flex; flex-direction: column; align-items: center; gap: 16px; font: 500 10.5px var(--font-mono); color: var(--text-3); letter-spacing: .12em; }
+.g-glows i { width: 2px; height: 70px; border-radius: 2px; }
+.g-no { display: flex; gap: 28px; align-items: center; margin-top: 26px; color: var(--text-3); font-size: 14px; }
+.g-no s { display: block; width: 160px; height: 10px; border-radius: 2px; background: linear-gradient(90deg, #4fd1ff, #a78bfa, #ff5fa2, #ffc857); opacity: .35; position: relative; text-decoration: none; }
+.g-no s::after { content: ''; position: absolute; left: -6px; right: -6px; top: 4px; height: 1.5px; background: var(--red); transform: rotate(-4deg); }
+
+/* ================= Type ================= */
+.g-specimen { font: 300 200px/0.86 var(--font-display); letter-spacing: -.065em; }
+.g-specimen em { font-style: normal; color: var(--u1); text-shadow: 0 0 60px rgba(79,227,184,.35); }
+.g-fam { display: grid; grid-template-columns: repeat(3, 1fr); gap: 0; margin-top: 50px; border-top: 1px solid var(--line-2); }
+.g-fam > div { padding: 24px 28px 0 0; }
+.g-fam > div + div { padding-left: 28px; border-left: 1px solid var(--line); }
+.g-fam .n { font-size: 26px; letter-spacing: -.03em; }
+.g-fam .w { font: 500 10.5px var(--font-mono); color: var(--text-3); letter-spacing: .12em; text-transform: uppercase; margin-top: 6px; }
+.g-fam .a { font-size: 34px; color: var(--text-2); margin-top: 22px; line-height: 1.2; word-break: break-all; }
+.g-fam p { font-size: 14px; color: var(--text-3); margin-top: 14px; }
+.g-scale > div { display: grid; grid-template-columns: 220px 1fr; gap: 40px; align-items: baseline; padding: 22px 0; border-bottom: 1px solid var(--line); }
+.g-scale > div:last-child { border-bottom: 0; }
+.g-scale .s { font: 500 10.5px/1.7 var(--font-mono); color: var(--text-3); letter-spacing: .08em; text-transform: uppercase; }
+.g-scale .s b { display: block; color: var(--u1); font-weight: 500; }
+
+/* ================= Components (copied from css/style.css) ================= */
+.btn { display: inline-flex; align-items: center; gap: 10px; padding: 12px 20px; border-radius: var(--r); border: 1px solid var(--line-2); background: rgba(6,8,15,.35); color: var(--text); font: 500 14.5px var(--font-display); letter-spacing: -.01em; cursor: pointer; transition: .25s var(--ease); text-decoration: none; }
+.btn:hover { border-color: var(--text-3); transform: translateY(-1px); }
+.btn.primary { background: var(--uc, var(--u1)); color: #06080f; border-color: transparent; box-shadow: 0 8px 30px -10px var(--uc, var(--u1)); }
+.btn.primary:hover { box-shadow: 0 10px 40px -8px var(--uc, var(--u1)); }
+.btn .ic { transition: transform .25s var(--ease); }
+.btn:hover .ic { transform: translateX(3px); }
+.chip { display: inline-flex; align-items: center; gap: 7px; padding: 5px 11px; border-radius: var(--r); border: 1px solid var(--line); background: transparent; color: var(--text-2); font: 500 12px var(--font-mono); letter-spacing: .04em; cursor: pointer; transition: .2s; }
+.chip:hover { border-color: var(--line-2); color: var(--text); }
+.chip.on { border-color: var(--uc, var(--u1)); color: var(--text); box-shadow: inset 0 0 0 1px var(--uc, var(--u1)); }
+.status { display: inline-flex; align-items: center; gap: 7px; font: 500 10.5px var(--font-mono); letter-spacing: .1em; text-transform: uppercase; color: var(--text-3); }
+.status i { width: 7px; height: 7px; border-radius: 50%; border: 1px solid var(--text-3); flex-shrink: 0; }
+.status.progress { color: var(--amber); } .status.progress i { border-color: var(--amber); background: linear-gradient(90deg, var(--amber) 50%, transparent 50%); }
+.status.complete { color: var(--good); } .status.complete i { border-color: var(--good); background: var(--good); box-shadow: 0 0 8px var(--good); }
+.unit-head { display: grid; grid-template-columns: auto 1fr auto; gap: 8px 28px; align-items: end; padding-bottom: 18px; border-bottom: 1px solid var(--line-2); position: relative; }
+.unit-head::after { content: ''; position: absolute; left: 0; bottom: -1px; height: 1px; width: var(--pct, 0%); background: var(--uc); box-shadow: 0 0 10px var(--uc); }
+.unit-num { font: 300 76px/0.8 var(--font-display); letter-spacing: -.06em; color: var(--uc); text-shadow: 0 0 40px color-mix(in srgb, var(--uc) 45%, transparent); }
+.unit-head h2 { font-size: 34px; font-weight: 400; }
+.unit-head .theme { font: 500 11.5px var(--font-mono); letter-spacing: .16em; text-transform: uppercase; color: var(--uc); margin-top: 6px; }
+.unit-pct { font: 500 12px var(--font-mono); color: var(--text-3); letter-spacing: .08em; }
+.lesson-list { display: grid; grid-template-columns: repeat(auto-fill, minmax(330px, 1fr)); column-gap: 48px; }
+.lrow { position: relative; display: grid; grid-template-columns: 48px 1fr auto; gap: 4px 12px; align-items: baseline; padding: 20px 0 18px; border-bottom: 1px solid var(--line); color: var(--text); text-decoration: none; transition: .3s var(--ease); }
+.lrow::before { content: ''; position: absolute; left: -16px; top: 20px; bottom: 20px; width: 1px; background: var(--uc); opacity: 0; transition: .3s var(--ease); box-shadow: 0 0 8px var(--uc); }
+.lrow:hover, .lrow.hov { padding-left: 6px; }
+.lrow:hover::before, .lrow.hov::before { opacity: 1; }
+.lrow .lnum { font: 500 12px var(--font-mono); color: var(--text-3); letter-spacing: .06em; }
+.lrow h3 { font-size: 21px; font-weight: 400; letter-spacing: -.025em; }
+.lrow .tag { grid-column: 2; color: var(--text-3); font-size: 14.5px; }
+.lrow .lmeta { grid-column: 2 / 4; display: flex; gap: 16px; align-items: center; margin-top: 6px; font: 500 11px var(--font-mono); color: var(--text-3); letter-spacing: .06em; }
+.lrow .st { grid-row: 1; grid-column: 3; }
+.test-row { display: flex; align-items: center; gap: 18px; padding: 26px 0; margin-top: 10px; border-bottom: 1px solid var(--line); color: var(--text); transition: .3s var(--ease); }
+.test-row:hover { padding-left: 6px; }
+.test-row .ic { color: var(--uc); }
+.test-row b { font: 400 22px var(--font-display); letter-spacing: -.025em; font-weight: 400; }
+.test-row .score { margin-left: auto; font: 500 12px var(--font-mono); color: var(--uc); letter-spacing: .06em; }
+.formula { position: relative; margin: 0; padding: 4px 0 4px 26px; }
+.formula::before { content: ''; position: absolute; left: 0; top: 4px; bottom: 4px; width: 2px; border-radius: 2px; background: var(--uc); box-shadow: 0 0 14px var(--uc); }
+.formula .flabel { font: 500 10.5px var(--font-mono); letter-spacing: .14em; text-transform: uppercase; color: var(--text-3); display: flex; align-items: center; gap: 8px; }
+.formula.key .flabel::after { content: 'KEY'; color: var(--uc); border: 1px solid color-mix(in srgb, var(--uc) 50%, transparent); padding: 0 5px; border-radius: 3px; font-size: 9.5px; }
+.fx { font: 400 26px 'Times New Roman', serif; font-style: italic; margin: 12px 0 2px; letter-spacing: 0; }
+.fx .up { display: inline-flex; flex-direction: column; vertical-align: middle; text-align: center; font-size: .82em; line-height: 1.15; margin: 0 4px; }
+.fx .up span:first-child { border-bottom: 1px solid currentColor; padding: 0 4px; }
+.fx sub { font-size: .55em; font-style: normal; }
+.fx .rm { font-style: normal; }
+.callout { margin: 0; padding: 2px 0 2px 22px; border-left: 1px solid var(--cc); }
+.callout .ct { font: 500 10.5px var(--font-mono); letter-spacing: .14em; text-transform: uppercase; color: var(--cc); margin-bottom: 6px; display: flex; gap: 8px; align-items: center; }
+.callout > div:last-child { color: #cfd4e8; }
+.callout.insight { --cc: var(--violet); } .callout.tip { --cc: var(--good); } .callout.warn { --cc: var(--red); }
+.history-note { display: grid; grid-template-columns: 48px 1fr; gap: 18px; margin: 0; }
+.avatar { width: 48px; height: 48px; border-radius: 50%; display: grid; place-items: center; font: 400 17px var(--font-display); letter-spacing: -.02em; color: var(--amber); border: 1px solid color-mix(in srgb, var(--amber) 55%, transparent); box-shadow: 0 0 20px -6px var(--amber); cursor: pointer; transition: .3s; background: rgba(6,8,15,.6); }
+.avatar:hover { transform: scale(1.06); box-shadow: 0 0 26px -4px var(--amber); }
+.history-note .hn-name { font: 400 19px var(--font-display); letter-spacing: -.02em; }
+.history-note .hn-years { font: 500 11px var(--font-mono); color: var(--text-3); margin-left: 10px; letter-spacing: .06em; }
+.history-note p { margin: 6px 0 0; font-size: 15.5px; color: var(--text-2); }
+.example .ex-head { display: flex; gap: 14px; align-items: baseline; padding-bottom: 10px; border-bottom: 1px solid var(--line); }
+.example .ex-head .kicker { color: var(--uc); }
+.example .ex-head b { font: 400 19px var(--font-display); letter-spacing: -.02em; }
+.example .ex-problem { margin: 16px 0 6px; font-size: 17px; }
+.example .ex-steps { counter-reset: st; }
+.example .ex-step { position: relative; display: grid; grid-template-columns: 40px 1fr; padding: 12px 0; border-bottom: 1px solid var(--line); opacity: .18; filter: blur(2px); }
+.example .ex-step::before { counter-increment: st; content: counter(st, decimal-leading-zero); font: 500 11px var(--font-mono); color: var(--text-3); padding-top: 5px; }
+.example .ex-step.shown { opacity: 1; filter: none; }
+.example .ex-step.shown::before { color: var(--uc); }
+.example .ex-answer { margin-top: 14px; padding-left: 16px; border-left: 2px solid var(--good); }
+.example .ex-answer .lbl { font: 500 10.5px var(--font-mono); letter-spacing: .14em; color: var(--good); margin-right: 8px; }
+.example .ex-ctl { display: flex; gap: 8px; margin-top: 16px; }
+.ex-tabs { display: flex; gap: 6px; flex-wrap: wrap; margin: 12px 0 0; }
+.set-tabs { display: flex; gap: 32px; flex-wrap: wrap; border-bottom: 1px solid var(--line); }
+.set-tab { position: relative; padding: 0 0 14px; border: 0; background: none; color: var(--text-3); cursor: pointer; text-align: left; font-family: var(--font-body); }
+.set-tab.on { color: var(--text); }
+.set-tab.on::after { content: ''; position: absolute; left: 0; right: 0; bottom: -1px; height: 1px; background: var(--uc); box-shadow: 0 0 10px var(--uc); }
+.set-tab .sn { font: 400 20px var(--font-display); letter-spacing: -.02em; display: inline; }
+.set-tab .sc { font: 500 11px var(--font-mono); margin-left: 8px; color: var(--text-3); }
+.set-tab .sb { display: block; font-size: 12.5px; color: var(--text-3); margin-top: 2px; }
+.set-tab .sp { display: block; height: 1px; background: var(--line-2); margin-top: 10px; width: 100%; }
+.set-tab .sp i { display: block; height: 100%; background: var(--good); }
+.problem { position: relative; padding: 0 0 28px; border-bottom: 1px solid var(--line); }
+.p-head { display: flex; align-items: center; gap: 14px; margin-bottom: 10px; }
+.p-num { font: 500 12px var(--font-mono); color: var(--text-3); letter-spacing: .06em; min-width: 22px; }
+.problem.assist .p-num { color: var(--amber); }
+.p-type { font: 500 10.5px var(--font-mono); letter-spacing: .14em; text-transform: uppercase; color: var(--text-3); }
+.p-state { display: inline-flex; color: var(--good); }
+.problem.assist .p-state { color: var(--amber); }
+.p-lesson { margin-left: auto; font: 500 11px var(--font-mono); color: var(--text-3); }
+.p-q { font-size: 17px; }
+.p-input { display: flex; gap: 10px; align-items: center; margin-top: 18px; flex-wrap: wrap; }
+.p-input input[type=text] { flex: 1 1 260px; padding: 10px 2px; border: 0; border-bottom: 1px solid var(--line-2); background: transparent; color: var(--text); font: 500 15px var(--font-mono); outline: none; }
+.p-input input[type=text]:focus { border-color: var(--uc, var(--u1)); box-shadow: 0 1px 0 0 var(--uc, var(--u1)); }
+.p-preview { width: 100%; min-height: 20px; font: 500 12px var(--font-mono); color: var(--text-3); }
+.p-actions { display: flex; gap: 8px; margin-top: 18px; flex-wrap: wrap; align-items: center; }
+.p-feedback { font-size: 14px; margin-left: 6px; display: inline-flex; gap: 6px; align-items: center; }
+.p-feedback.bad { color: var(--red); }
+.help-btn { color: var(--amber) !important; border-color: color-mix(in srgb, var(--amber) 40%, transparent) !important; }
+.solver { margin-top: 22px; padding-left: 20px; border-left: 1px solid var(--amber); }
+.solver-head { display: flex; align-items: center; gap: 10px; font: 500 10.5px var(--font-mono); letter-spacing: .14em; text-transform: uppercase; color: var(--amber); }
+.solver-head .sp { margin-left: auto; display: flex; gap: 3px; }
+.solver-head .sp i { width: 16px; height: 2px; background: color-mix(in srgb, var(--amber) 22%, transparent); }
+.solver-head .sp i.on { background: var(--amber); box-shadow: 0 0 6px var(--amber); }
+.solver-step { display: grid; grid-template-columns: 56px 1fr; padding: 14px 0; border-bottom: 1px solid var(--line); }
+.solver-step:last-child { border-bottom: 0; }
+.solver-step .stn { font: 500 11px var(--font-mono); color: var(--amber); padding-top: 4px; letter-spacing: .06em; }
+.solver-step .stt { font: 500 16px var(--font-display); letter-spacing: -.015em; margin-bottom: 4px; }
+.solver-step div div:last-child { color: var(--text-2); font-size: 15px; }
+.solver-foot { display: flex; gap: 8px; padding-top: 10px; flex-wrap: wrap; }
+.ctl-btn { display: inline-flex; align-items: center; gap: 7px; padding: 7px 14px; border-radius: var(--r); border: 1px solid var(--line-2); background: transparent; color: var(--text); font: 500 13px var(--font-display); cursor: pointer; transition: .2s var(--ease); white-space: nowrap; }
+.ctl-btn:hover { border-color: var(--text-3); }
+.ctl-btn.primary { background: var(--uc, var(--u1)); color: #06080f; border-color: transparent; }
+.ctl-btn.ghost { border-color: transparent; color: var(--text-3); }
+.ctl-btn.good { border-color: color-mix(in srgb, var(--good) 50%, transparent); color: var(--good); }
+.viz { margin: 0; border-radius: var(--r-lg); background: var(--bg-2); border: 1px solid var(--line); overflow: hidden; }
+.viz-stage { position: relative; height: 320px; }
+.viz-stage svg { position: absolute; inset: 0; width: 100%; height: 100%; }
+.viz-hud { position: absolute; top: 12px; left: 12px; padding: 8px 12px; border-radius: var(--r); background: rgba(6,8,15,.8); border: 1px solid var(--line); backdrop-filter: blur(8px); font-size: 13.5px; z-index: 2; }
+.hud-grid { display: grid; grid-template-columns: auto auto; gap: 1px 14px; margin-top: 5px; font-size: 12.5px; }
+.hud-grid span { color: var(--text-3); }
+.hud-grid b { font: 500 12.5px var(--font-mono); text-align: right; font-weight: 500; }
+.hud-grid b.good { color: var(--good); }
+.viz-badge { position: absolute; bottom: 10px; right: 12px; font: 500 10px var(--font-mono); letter-spacing: .12em; text-transform: uppercase; color: var(--text-3); z-index: 2; }
+.viz-controls { padding: 14px 16px 16px; display: flex; flex-direction: column; gap: 12px; border-top: 1px solid var(--line); }
+.ctl-row { display: flex; flex-wrap: wrap; gap: 12px 22px; align-items: end; }
+.ctl-slider { flex: 1 1 170px; display: flex; flex-direction: column; gap: 2px; }
+.ctl-top { display: flex; justify-content: space-between; font-size: 12px; }
+.ctl-name { color: var(--text-3); font: 500 11px var(--font-mono); letter-spacing: .06em; }
+.ctl-val { font: 500 11.5px var(--font-mono); color: var(--uc, var(--u1)); }
+input[type=range] { -webkit-appearance: none; appearance: none; width: 100%; height: 22px; background: transparent; cursor: pointer; margin: 0; }
+input[type=range]::-webkit-slider-runnable-track { height: 2px; background: linear-gradient(90deg, var(--uc, var(--u1)) var(--pct), rgba(160,175,230,.18) var(--pct)); }
+input[type=range]::-moz-range-track { height: 2px; background: linear-gradient(90deg, var(--uc, var(--u1)) var(--pct), rgba(160,175,230,.18) var(--pct)); }
+input[type=range]::-webkit-slider-thumb { -webkit-appearance: none; width: 12px; height: 12px; margin-top: -5px; border-radius: 2px; background: #fff; box-shadow: 0 0 12px var(--uc, var(--u1)); }
+input[type=range]::-moz-range-thumb { width: 12px; height: 12px; border: 0; border-radius: 2px; background: #fff; box-shadow: 0 0 12px var(--uc, var(--u1)); }
+.ctl-seg { display: flex; align-items: center; gap: 12px; flex-wrap: wrap; }
+.seg-row { display: flex; flex-wrap: wrap; gap: 0; border-bottom: 1px solid var(--line); }
+.seg-btn { padding: 6px 12px; border: 0; background: transparent; color: var(--text-3); font: 400 13px var(--font-body); cursor: pointer; position: relative; }
+.seg-btn.on { color: var(--text); }
+.seg-btn.on::after { content: ''; position: absolute; left: 8px; right: 8px; bottom: -1px; height: 1px; background: var(--uc, var(--u1)); box-shadow: 0 0 8px var(--uc, var(--u1)); }
+.ctl-toggle { display: inline-flex; align-items: center; gap: 8px; padding: 4px 0; border: 0; background: transparent; color: var(--text-3); font: 400 13px var(--font-body); cursor: pointer; }
+.tg-dot { width: 24px; height: 13px; border-radius: 3px; border: 1px solid var(--line-2); position: relative; }
+.tg-dot::after { content: ''; position: absolute; top: 2px; left: 2px; width: 7px; height: 7px; border-radius: 1px; background: var(--text-3); }
+.ctl-toggle.on { color: var(--text); }
+.ctl-toggle.on .tg-dot { border-color: var(--uc, var(--u1)); }
+.ctl-toggle.on .tg-dot::after { left: 13px; background: var(--uc, var(--u1)); box-shadow: 0 0 6px var(--uc, var(--u1)); }
+
+.g-two { display: grid; grid-template-columns: 1fr 1fr; gap: 64px; }
+.g-row { display: flex; gap: 12px; flex-wrap: wrap; align-items: center; }
+
+/* ================= Icons ================= */
+.g-icons { display: grid; grid-template-columns: repeat(8, 1fr); border-top: 1px solid var(--line); }
+.g-icon { padding: 26px 0 18px; display: flex; flex-direction: column; align-items: center; gap: 14px; border-bottom: 1px solid var(--line); color: var(--text-2); transition: .2s; }
+.g-icon:hover { color: var(--u1); }
+.g-icon span { font: 500 10.5px var(--font-mono); color: var(--text-3); letter-spacing: .04em; }
+.g-icon-uses { display: grid; grid-template-columns: repeat(4, 1fr); gap: 40px; }
+.g-icon-uses > div { display: flex; flex-direction: column; gap: 10px; }
+.g-icon-uses .ex { display: flex; align-items: center; gap: 10px; min-height: 40px; }
+
+/* ================= Wireframes ================= */
+.g-screen { display: grid; grid-template-columns: minmax(0, 1fr) 300px; gap: 48px; padding: 48px 0; border-bottom: 1px solid var(--line); }
+.g-screen:last-child { border-bottom: 0; }
+.g-screen h3 { font-size: 34px; font-weight: 300; letter-spacing: -.04em; margin: 10px 0 6px; }
+.g-screen .route { font: 500 11.5px var(--font-mono); color: var(--amber); }
+.g-legend { list-style: none; padding: 0; margin: 22px 0 0; counter-reset: lg; }
+.g-legend li { display: grid; grid-template-columns: 30px 1fr; padding: 9px 0; border-top: 1px solid var(--line); font-size: 13.5px; color: var(--text-2); line-height: 1.5; }
+.g-legend li::before { counter-increment: lg; content: counter(lg, decimal-leading-zero); font: 500 10.5px var(--font-mono); color: var(--u1); padding-top: 2px; }
+.wf { position: relative; border-radius: var(--r-lg); overflow: hidden; border: 1px solid var(--line); background: #070a14; aspect-ratio: 16 / 10; }
+.wf * { box-sizing: border-box; }
+.wf .nv { position: absolute; left: 0; right: 0; top: 0; height: 7%; display: flex; align-items: center; gap: 10px; padding: 0 3%; border-bottom: 1px solid var(--line); z-index: 3; }
+.wf .nv.clear { border-color: transparent; }
+.wf .nv .bm { width: 12px; height: 12px; border: 1px solid var(--u1); border-radius: 2px; box-shadow: 0 0 6px rgba(79,227,184,.5); }
+.wf .nv .bn { font: 500 9px var(--font-display); color: var(--text); }
+.wf .nv .ln { display: flex; gap: 10px; margin-left: 14px; }
+.wf .nv .ln span { width: 26px; height: 3px; background: rgba(160,175,230,.2); position: relative; }
+.wf .nv .ln span.on { background: rgba(230,233,245,.6); }
+.wf .nv .ln span.on::after { content: ''; position: absolute; left: 0; right: 0; bottom: -5px; height: 1px; background: var(--u1); box-shadow: 0 0 4px var(--u1); }
+.wf .nv .rt { margin-left: auto; display: flex; gap: 8px; align-items: center; }
+.wf .nv .rt i { width: 44px; height: 11px; border: 1px solid var(--line-2); border-radius: 2px; }
+.wf .nv .rt b { width: 13px; height: 13px; border-radius: 50%; border: 1.5px solid var(--u1); border-right-color: rgba(160,175,230,.2); }
+.ab { position: absolute; }
+.t { height: 4px; border-radius: 1px; background: rgba(180,187,214,.22); margin: 4px 0; }
+.t.h { height: 12px; background: rgba(230,233,245,.8); border-radius: 2px; margin: 6px 0; }
+.t.k { height: 3px; width: 30%; background: rgba(125,134,168,.5); }
+.hl { height: 1px; background: var(--line-2); }
+.hl.s { background: var(--line); }
+.mk { position: absolute; z-index: 5; width: 17px; height: 17px; border-radius: 50%; display: grid; place-items: center; font: 500 8.5px var(--font-mono); color: #06080f; background: var(--u1); box-shadow: 0 0 10px rgba(79,227,184,.6); }
+.wtx { font-family: var(--font-display); font-weight: 300; color: var(--text); letter-spacing: -.04em; line-height: .95; }
+.wm { font: 500 7.5px var(--font-mono); color: var(--text-3); letter-spacing: .12em; text-transform: uppercase; }
+.dotst { display: inline-block; width: 6px; height: 6px; border-radius: 50%; border: 1px solid var(--text-3); }
+.dotst.p { border-color: var(--amber); background: linear-gradient(90deg, var(--amber) 50%, transparent 50%); }
+.dotst.c { border-color: var(--good); background: var(--good); box-shadow: 0 0 4px var(--good); }
+
+/* ================= Motion ================= */
+.g-motion { display: grid; grid-template-columns: repeat(3, 1fr); column-gap: 48px; }
+.g-motion > div { padding: 26px 0; border-top: 1px solid var(--line); }
+.g-motion .v { font: 300 40px var(--font-display); letter-spacing: -.05em; color: var(--u1); text-shadow: 0 0 30px rgba(79,227,184,.3); }
+.g-motion h4 { font-size: 20px; margin: 8px 0 6px; letter-spacing: -.02em; }
+.g-motion p { color: var(--text-2); font-size: 14.5px; }
+.g-stagger { display: flex; align-items: flex-end; gap: 10px; height: 90px; margin-top: 10px; }
+.g-stagger i { flex: 1; height: 100%; border-left: 1px solid var(--line-2); position: relative; }
+.g-stagger i::after { content: ''; position: absolute; left: -1px; bottom: 0; width: 1px; height: var(--h); background: var(--u1); box-shadow: 0 0 8px var(--u1); }
+.g-stagger i span { position: absolute; bottom: -20px; left: 4px; font: 500 9.5px var(--font-mono); color: var(--text-3); }
+.g-voice { display: grid; grid-template-columns: 1fr 1fr; gap: 64px; }
+.g-voice .big { font: 300 46px/1.05 var(--font-display); letter-spacing: -.045em; }
+.g-voice .big span { color: var(--violet); }
+.g-voice ol { list-style: none; padding: 0; margin: 0; counter-reset: v; }
+.g-voice li { display: grid; grid-template-columns: 40px 1fr; padding: 16px 0; border-bottom: 1px solid var(--line); }
+.g-voice li::before { counter-increment: v; content: counter(v, decimal-leading-zero); font: 500 11px var(--font-mono); color: var(--violet); padding-top: 4px; }
+.g-voice li b { font: 400 19px var(--font-display); letter-spacing: -.02em; display: block; font-weight: 400; }
+.g-voice li span { color: var(--text-2); font-size: 14.5px; }
+.g-dd { display: grid; grid-template-columns: 1fr 1fr; gap: 40px; margin-top: 40px; }
+.g-foot { margin-top: 120px; padding-top: 22px; border-top: 1px solid var(--line); display: flex; justify-content: space-between; color: var(--text-3); font: 500 11px var(--font-mono); letter-spacing: .1em; text-transform: uppercase; }
+
+@media (max-width: 980px) {
+  .g-head, .g-sub, .g-screen, .g-two, .g-voice, .g-dd { grid-template-columns: 1fr; }
+  .g-units, .g-fam, .g-motion { grid-template-columns: 1fr; }
+  .g-unit + .g-unit, .g-fam > div + div { padding-left: 0; border-left: 0; margin-top: 40px; }
+  .g-sw-row, .g-icon-uses { grid-template-columns: repeat(2, 1fr); }
+  .g-icons { grid-template-columns: repeat(4, 1fr); }
+  .g-cover .display { font-size: 72px; } .g-specimen { font-size: 110px; }
+}
+@media (prefers-reduced-motion: reduce) { *, *::before, *::after { animation-duration: .01ms !important; transition-duration: .01ms !important; } }
+</style>
+</head>
+<body>
+<div class="g-page">
+
+<div class="g-rail">
+  <div class="brand"><span class="brand-mark">∂</span>The Shape of Change</div>
+  <nav><a href="#palette">Palette</a><a href="#type">Type</a><a href="#components">Components</a><a href="#icons">Icons</a><a href="#screens">Screens</a><a href="#motion">Motion</a></nav>
+</div>
+
+<!-- ======================= COVER ======================= -->
+<header class="g-cover">
+  <svg class="surf" id="surf" viewBox="0 0 820 600" aria-hidden="true"></svg>
+  <div class="kicker" style="position:relative">Brand &amp; interface guide — v2 · Technical Swiss</div>
+  <h1 class="display">The shape<br>of <em>change</em></h1>
+  <p class="lede">Calculus I–III, from first limit to Stokes' theorem.</p>
+  <div class="g-facts">
+    <div><b>Space Grotesk</b>Headings</div>
+    <div><b>Hairlines</b>Not boxes</div>
+    <div><b>One hue</b>Per unit</div>
+    <div><b>Zero emoji</b>Line icons</div>
+  </div>
+</header>
+
+<!-- ======================= PALETTE ======================= -->
+<section class="g-sec" id="palette">
+  <div class="g-head"><div><div class="kicker">01 — Palette</div><h2>Night, hairline, <span>one light at a time.</span></h2></div>
+    <p>Each unit owns one soft accent. Everything else is near-black ink, cool greys and 1px rules. Never more than one accent in view at a time.</p></div>
+
+  <div class="g-units">
+    <div class="g-unit" style="--c:var(--u1)"><div class="num">I</div><div class="orb"></div><h3>Calculus I</h3><div class="th">Change</div><div class="hx">#4FE3B8 <span>--u1 · mint</span></div></div>
+    <div class="g-unit" style="--c:var(--u2)"><div class="num">II</div><div class="orb"></div><h3>Calculus II</h3><div class="th">Accumulation &amp; Infinity</div><div class="hx">#7AA2FF <span>--u2 · periwinkle</span></div></div>
+    <div class="g-unit" style="--c:var(--u3)"><div class="num">III</div><div class="orb"></div><h3>Calculus III</h3><div class="th">Space</div><div class="hx">#F0B45A <span>--u3 · amber</span></div></div>
+  </div>
+
+  <div class="g-sub" style="margin-top:70px;border-top:1px solid var(--line)">
+    <div class="lbl">Ink &amp; text<small>The page is transparent over a live particle canvas on --bg.</small></div>
+    <div class="g-sw-row">
+      <div class="g-sw"><div class="c" style="background:#06080f;box-shadow:inset 0 0 0 1px var(--line-2)"></div><b>Background</b><span class="hx">#06080F · --bg</span><div class="role">Page, behind the particle world</div></div>
+      <div class="g-sw"><div class="c" style="background:#0a0e1a;box-shadow:inset 0 0 0 1px var(--line)"></div><b>Canvas</b><span class="hx">#0A0E1A · --bg-2</span><div class="role">Plots and the viz frame</div></div>
+      <div class="g-sw"><div class="c" style="background:#e6e9f5"></div><b>Text</b><span class="hx">#E6E9F5 · --text</span><div class="role">Headings, primary copy</div></div>
+      <div class="g-sw"><div class="c" style="background:#b4bbd6"></div><b>Text 2</b><span class="hx">#B4BBD6 · --text-2</span><div class="role">Ledes, secondary copy</div></div>
+      <div class="g-sw"><div class="c" style="background:#7d86a8"></div><b>Text 3</b><span class="hx">#7D86A8 · --text-3</span><div class="role">Labels, meta, numbers</div></div>
+    </div>
+  </div>
+
+  <div class="g-sub">
+    <div class="lbl">Signals<small>Meaning, never decoration.</small></div>
+    <div class="g-sw-row" style="grid-template-columns:repeat(3,1fr)">
+      <div class="g-sw dot"><div class="c" style="background:var(--good);box-shadow:0 0 40px -6px var(--good)"></div><b>Good</b><span class="hx">#7EE28F · --good</span><div class="role">Correct answers, complete, revealed answers</div></div>
+      <div class="g-sw dot"><div class="c" style="background:var(--violet);box-shadow:0 0 40px -6px var(--violet)"></div><b>Insight</b><span class="hx">#A99BFF · --violet</span><div class="role">Insight callouts, voice principles</div></div>
+      <div class="g-sw dot"><div class="c" style="background:var(--red);box-shadow:0 0 40px -6px var(--red)"></div><b>Warn</b><span class="hx">#FF7A7A · --red</span><div class="role">Common mistakes, wrong answers, a method’s limits</div></div>
+    </div>
+  </div>
+
+  <div class="g-sub">
+    <div class="lbl">Hairlines<small>Structure comes from 1px rules and whitespace.</small></div>
+    <div class="g-hair">
+      <div>--line · .10<i style="background:var(--line)"></i></div>
+      <div>--line-2 · .20<i style="background:var(--line-2)"></i></div>
+      <div style="color:var(--u1)">accent rule + glow<i style="background:var(--u1);box-shadow:0 0 10px var(--u1)"></i></div>
+    </div>
+  </div>
+
+  <div class="g-sub">
+    <div class="lbl">Glow<small>Single hue, soft: box-shadow or a large blurred radial. Never a gradient between two accents.</small></div>
+    <div class="g-glows">
+      <div><i style="background:var(--u1);box-shadow:0 0 18px var(--u1)"></i>I</div>
+      <div><i style="background:var(--u2);box-shadow:0 0 18px var(--u2)"></i>II</div>
+      <div><i style="background:var(--u3);box-shadow:0 0 18px var(--u3)"></i>III</div>
+      <div><span class="btn primary" style="pointer-events:none">Solid primary</span>button glow</div>
+    </div>
+  </div>
+
+  <div class="g-sub">
+    <div class="lbl">Plot colormap<small>The only gradient in the system, used for surface height.</small></div>
+    <div>
+      <div class="g-ramp"></div>
+      <div class="g-ramp-stops"><span>0 · deep navy</span><span>.30 · blue</span><span>.55 · teal</span><span>.80 · mint</span><span>1 · pale</span></div>
+      <div class="g-no"><s></s>No rainbow or multi-accent gradients: not on text, not on buttons, not on bars.</div>
+    </div>
+  </div>
+</section>
+
+<!-- ======================= TYPE ======================= -->
+<section class="g-sec" id="type">
+  <div class="g-head"><div><div class="kicker">02 — Typography</div><h2>Light, tight, <span>no italics.</span></h2></div>
+    <p>Space Grotesk carries the voice at 300–400 with tight tracking. Inter does the explaining. JetBrains Mono labels and counts.</p></div>
+
+  <div class="g-specimen">∫ the <em>whole</em></div>
+
+  <div class="g-fam">
+    <div><div class="n" style="font-family:var(--font-display);font-weight:400">Space Grotesk</div><div class="w">Display · 300 / 400 / 500</div><div class="a" style="font-family:var(--font-display);font-weight:300;letter-spacing:-.03em">Aa Bb Cc 0123</div><p>Tracking −0.03 to −0.055em. Accent words in the unit color with a soft glow, never italic.</p></div>
+    <div><div class="n" style="font-family:var(--font-body)">Inter</div><div class="w">Body · 400 / 500 / 600</div><div class="a" style="font-family:var(--font-body);font-size:30px">Aa Bb Cc 0123</div><p>16.5px / 1.7 body, 17px prose in #cfd4e8, 18px ledes in --text-2.</p></div>
+    <div><div class="n" style="font-family:var(--font-mono);font-size:22px">JetBrains Mono</div><div class="w">Labels · 500</div><div class="a" style="font-family:var(--font-mono);font-size:24px;letter-spacing:.08em">01.04 — CALC I</div><p>10.5–12px uppercase, tracking .12–.16em. Numbers, kickers, values.</p></div>
+  </div>
+
+  <div class="g-scale" style="margin-top:60px;border-top:1px solid var(--line-2)">
+    <div><div class="s"><b>Display</b>52–108px · 300 · −.055em</div><div style="font:300 92px/.95 var(--font-display);letter-spacing:-.055em">Rates of <span style="color:var(--u1);text-shadow:0 0 40px rgba(79,227,184,.35)">change</span></div></div>
+    <div><div class="s"><b>Page H1</b>44–78px · 300 · −.05em</div><div style="font:300 60px var(--font-display);letter-spacing:-.05em">The derivative</div></div>
+    <div><div class="s"><b>Section H2</b>34px · 400 · numbered rule</div><div><div style="font:500 11px var(--font-mono);letter-spacing:.14em;color:var(--u1);border-top:1px solid var(--line);padding-top:14px">02.3</div><div style="font:400 34px var(--font-display);letter-spacing:-.035em;margin-top:6px">From secant to tangent</div></div></div>
+    <div><div class="s"><b>Row title</b>21px · 400</div><div style="font:400 21px var(--font-display);letter-spacing:-.025em">Limits &amp; continuity</div></div>
+    <div><div class="s"><b>Tagline</b>22px · 300 · --text-2</div><div style="font:300 22px var(--font-display);letter-spacing:-.02em;color:var(--text-2)">How fast is it changing, right now?</div></div>
+    <div><div class="s"><b>Prose</b>Inter 17px / 1.7</div><p style="font-size:17px;color:#cfd4e8;max-width:640px">Zoom in far enough on any smooth curve and it starts to look like a straight line. The slope of that line is the <b style="color:var(--text);font-weight:600">derivative</b>: the speed of change at a single instant.</p></div>
+    <div><div class="s"><b>Kicker</b>Mono 11.5px · .16em</div><div class="kicker">Lesson 04 · Calculus I · 25 min</div></div>
+  </div>
+</section>
+
+<!-- ======================= COMPONENTS ======================= -->
+<section class="g-sec" id="components">
+  <div class="g-head"><div><div class="kicker">03 — Components</div><h2>Rules, not cards.</h2></div>
+    <p>Rendered with the rules copied from <code>css/style.css</code>. The visualization frame is the only bordered object; it's an instrument.</p></div>
+
+  <div class="g-sub" style="padding-top:0">
+    <div class="lbl">Buttons &amp; chips<small>6px radius. Solid unit accent for primary, hairline for everything else.</small></div>
+    <div>
+      <div class="g-row">
+        <a class="btn primary">Start learning <svg-i data-i="arrow" data-s="16"></svg-i></a>
+        <a class="btn">Browse the map</a>
+        <span style="--uc:var(--u2)"><a class="btn primary">Calc II primary</a></span>
+        <button class="ctl-btn primary">Check</button>
+        <button class="ctl-btn">Reset</button>
+        <button class="ctl-btn ghost">Skip</button>
+        <button class="ctl-btn good"><svg-i data-i="check" data-s="14"></svg-i>Solved</button>
+      </div>
+      <div class="g-row" style="margin-top:22px">
+        <span class="chip on">Intuition</span><span class="chip">Formal</span><span class="chip">Examples</span>
+        <span style="width:24px"></span>
+        <span class="status"><i></i>New</span><span class="status progress"><i></i>In progress</span><span class="status complete"><i></i>Complete</span>
+      </div>
+      <p class="spec"><b>.btn</b> 12×20 · Space Grotesk 500 14.5px · <b>.primary</b> bg var(--uc), text #06080F, glow 0 8px 30px −10px accent · <b>.chip</b> mono 12px, inset accent ring when on · <b>.status</b> 7px dot: hollow, half amber, solid good + glow</p>
+    </div>
+  </div>
+
+  <div class="g-sub">
+    <div class="lbl">Course map unit<small>A big light numeral, a hairline that fills with progress, then open lesson rows.</small></div>
+    <div style="--uc:var(--u1)">
+      <div class="unit-head" style="--pct:46%">
+        <div class="unit-num">I</div>
+        <div><h2>Calculus I</h2><div class="theme">Change</div></div>
+        <div class="unit-pct">46% · 6 / 13</div>
+      </div>
+      <div class="lesson-list">
+        <a class="lrow hov"><span class="lnum">01.04</span><h3>The derivative</h3><span class="st status progress"><i></i>In progress</span><span class="tag">Slope at a single instant</span><span class="lmeta"><span>25 min</span><span>3 visuals</span><span>18 problems</span></span></a>
+        <a class="lrow"><span class="lnum">01.05</span><h3>Differentiation rules</h3><span class="st status"><i></i>New</span><span class="tag">Power, product, quotient</span><span class="lmeta"><span>30 min</span><span>24 problems</span></span></a>
+        <a class="lrow"><span class="lnum">01.02</span><h3>Limits</h3><span class="st status complete"><i></i>Complete</span><span class="tag">Sneaking up on a value</span><span class="lmeta"><span>20 min</span><span>16 problems</span></span></a>
+        <a class="lrow"><span class="lnum">01.06</span><h3>The chain rule</h3><span class="st status"><i></i>New</span><span class="tag">Functions inside functions</span><span class="lmeta"><span>25 min</span><span>20 problems</span></span></a>
+      </div>
+      <div class="test-row"><svg-i data-i="target" data-s="22"></svg-i><b>Calculus I · Unit test</b><span class="muted" style="color:var(--text-3);font-size:14px">20 questions · 45 min</span><span class="score">BEST 86%</span></div>
+      <p class="spec"><b>.unit-num</b> 76px light numeral + glow · <b>.unit-head::after</b> progress rule · <b>.lrow</b> hairline row; on hover shifts 6px and an accent rule glows on its left</p>
+    </div>
+  </div>
+
+  <div class="g-sub">
+    <div class="lbl">Formula &amp; callouts<small>Emphasis comes from a glowing left rule, not a fill.</small></div>
+    <div class="g-two" style="--uc:var(--u1)">
+      <div>
+        <div class="formula key">
+          <div class="flabel">Definition of the derivative</div>
+          <div class="fx">f ′(x) = <span class="rm">lim</span><sub>h→0</sub> <span class="up"><span>f(x + h) − f(x)</span><span>h</span></span></div>
+        </div>
+        <p class="spec"><b>.formula</b> 2px accent rule with 14px glow · <b>.key</b> adds a bordered mono “KEY” tag · rendered with KaTeX on the site</p>
+        <div class="history-note" style="margin-top:40px">
+          <div class="avatar">GL</div>
+          <div><span class="hn-name">Gottfried Wilhelm Leibniz</span><span class="hn-years">1646–1716</span>
+            <p>Invented the <i>dx</i> and ∫ notation we still use. He chose symbols that “do the thinking for you,” which is why his notation outlived Newton’s fluxions.</p></div>
+        </div>
+        <p class="spec"><b>.avatar</b> 48px hairline amber ring, monogram in Space Grotesk, soft amber glow · opens the person modal</p>
+      </div>
+      <div style="display:grid;gap:30px;align-content:start">
+        <div class="callout insight"><div class="ct"><svg-i data-i="spark" data-s="14"></svg-i>Insight</div><div>A derivative is a slope you’re allowed to take at a single point, by sneaking up on it.</div></div>
+        <div class="callout tip"><div class="ct"><svg-i data-i="tip" data-s="14"></svg-i>Tip</div><div>Check units: a rate is output per input.</div></div>
+        <div class="callout warn"><div class="ct"><svg-i data-i="alert" data-s="14"></svg-i>Watch out</div><div>(fg)′ ≠ f′g′. Use the product rule.</div></div>
+        <p class="spec" style="margin-top:0"><b>.callout</b> 1px left rule in --violet / --good / --red, mono label with icon, no background</p>
+      </div>
+    </div>
+  </div>
+
+  <div class="g-sub">
+    <div class="lbl">Worked example<small>Numbered hairline steps that unblur one at a time. Variation tabs switch between versions of the formula.</small></div>
+    <div class="example" style="--uc:var(--u1);max-width:760px">
+      <div class="ex-head"><span class="kicker">Example 2</span><b>Power rule with a negative exponent</b></div>
+      <div class="ex-tabs"><span class="chip">Integer n</span><span class="chip on">Negative n</span><span class="chip">Fractional n</span><span class="chip">With a constant</span></div>
+      <div class="ex-problem">Differentiate f(x) = 3 / x².</div>
+      <div class="ex-steps">
+        <div class="ex-step shown"><div>Rewrite with an exponent: f(x) = 3x<sup>−2</sup>.</div></div>
+        <div class="ex-step shown"><div>Bring the power down and subtract one: 3 · (−2) x<sup>−3</sup>.</div></div>
+        <div class="ex-step"><div>Simplify: f ′(x) = −6 / x³.</div></div>
+      </div>
+      <div class="ex-answer"><span class="lbl">ANSWER</span>f ′(x) = −6x<sup>−3</sup></div>
+      <div class="ex-ctl"><button class="ctl-btn primary">Next step</button><button class="ctl-btn ghost">Show all</button></div>
+    </div>
+  </div>
+
+  <div class="g-sub">
+    <div class="lbl">Exercise sets &amp; problem<small>Underline tabs switch sets. Problems are separated by hairlines. The guided solver hangs off an amber rule.</small></div>
+    <div style="--uc:var(--u1);max-width:760px">
+      <div class="set-tabs">
+        <div class="set-tab on"><span class="sn">Checkpoint</span><span class="sc">3/5</span><span class="sb">Quick checks</span><span class="sp"><i style="width:60%"></i></span></div>
+        <div class="set-tab"><span class="sn">Practice</span><span class="sc">0/8</span><span class="sb">Build fluency</span><span class="sp"><i style="width:0"></i></span></div>
+        <div class="set-tab"><span class="sn">Challenge</span><span class="sc">1/4</span><span class="sb">Stretch yourself</span><span class="sp"><i style="width:25%"></i></span></div>
+      </div>
+      <div class="problem assist" style="padding-top:30px">
+        <div class="p-head"><span class="p-num">03</span><span class="p-type">Free response</span><span class="p-state"><svg-i data-i="pen" data-s="14"></svg-i></span><span class="p-lesson">01.06 Chain rule</span></div>
+        <div class="p-q">Differentiate f(x) = sin(x²).</div>
+        <div class="p-input"><input type="text" value="cos(x^2)"><div class="p-preview">→ cos(x²)</div></div>
+        <div class="p-actions"><button class="ctl-btn primary">Check</button><button class="ctl-btn help-btn"><svg-i data-i="compass" data-s="14"></svg-i>Help me solve this</button><span class="p-feedback bad"><svg-i data-i="cross" data-s="14"></svg-i>Close. What about the inside?</span></div>
+        <div class="solver">
+          <div class="solver-head"><svg-i data-i="compass" data-s="14"></svg-i>Guided solve<span class="sp"><i class="on"></i><i class="on"></i><i></i></span></div>
+          <div class="solver-step"><span class="stn">STEP 1</span><div><div class="stt">Spot the layers</div><div>Outside: sin(u). Inside: u = x².</div></div></div>
+          <div class="solver-step"><span class="stn">STEP 2</span><div><div class="stt">Outside′ × inside′</div><div>cos(x²) · 2x</div></div></div>
+          <div class="solver-foot"><button class="ctl-btn">Next step</button><button class="ctl-btn ghost">Show answer</button></div>
+        </div>
+      </div>
+      <p class="spec"><b>.set-tab</b> 20px light title + mono count, a 1px progress rule, and a glowing underline when active · <b>.p-input</b> underline only · <b>.solver</b> 1px amber rule, 2px step pips</p>
+    </div>
+  </div>
+
+  <div class="g-sub">
+    <div class="lbl">Visualization frame<small>The one framed object: canvas #0A0E1A, 10px radius, hairline border. Square slider thumbs, underline segments, square toggles.</small></div>
+    <div style="--uc:var(--u1)">
+      <div class="viz">
+        <div class="viz-stage">
+          <svg id="vizSvg" viewBox="0 0 900 320" preserveAspectRatio="none"></svg>
+          <div class="viz-hud">Secant slope → tangent<div class="hud-grid"><span>h</span><b>0.250</b><span>slope</span><b class="good">1.98</b></div></div>
+          <div class="viz-badge">Drag the point</div>
+        </div>
+        <div class="viz-controls">
+          <div class="ctl-row">
+            <div class="ctl-slider"><div class="ctl-top"><span class="ctl-name">STEP SIZE h</span><span class="ctl-val">0.250</span></div><input type="range" style="--pct:30%" value="30"></div>
+            <div class="ctl-slider"><div class="ctl-top"><span class="ctl-name">POINT x₀</span><span class="ctl-val">1.00</span></div><input type="range" style="--pct:62%" value="62"></div>
+            <div class="ctl-seg"><span class="ctl-name">RULE</span><div class="seg-row"><button class="seg-btn">Left</button><button class="seg-btn on">Midpoint</button><button class="seg-btn">Right</button><button class="seg-btn">Trapezoid</button></div></div>
+            <button class="ctl-toggle on"><span class="tg-dot"></span>Tangent</button>
+            <button class="ctl-toggle"><span class="tg-dot"></span>Grid</button>
+            <button class="ctl-btn"><svg-i data-i="play" data-s="14"></svg-i>Animate</button>
+          </div>
+        </div>
+      </div>
+      <div style="font-size:14px;color:var(--text-3);margin-top:12px;display:flex;gap:10px"><span style="font:500 10.5px var(--font-mono);letter-spacing:.14em;color:var(--u1);padding-top:2px">FIG</span>As h shrinks, the secant line swings into the tangent.</div>
+    </div>
+  </div>
+</section>
+
+<!-- ======================= ICONS ======================= -->
+<section class="g-sec" id="icons">
+  <div class="g-head"><div><div class="kicker">04 — Icons</div><h2>Drawn, <span>not typed.</span></h2></div>
+    <p>A custom 24×24 line set: 1.5px stroke, round caps, stroke = currentColor. <code>Icon('compass', {size: 18})</code> in <code>js/icons.js</code>. There is no emoji anywhere in the product.</p></div>
+  <div class="g-icons" id="iconGrid"></div>
+  <div class="g-sub" style="margin-top:40px;border-top:1px solid var(--line)">
+    <div class="lbl">In context<small>Icons take the color of the text or accent they sit beside.</small></div>
+    <div class="g-icon-uses">
+      <div><span class="kicker">Origin story</span><div class="ex" style="color:var(--amber)"><svg-i data-i="scroll" data-s="26"></svg-i><span style="font:400 19px var(--font-display);color:var(--text);letter-spacing:-.02em">Why did anyone need this?</span></div></div>
+      <div><span class="kicker">Unit test</span><div class="ex" style="color:var(--u2)"><svg-i data-i="target" data-s="24"></svg-i><span style="font:500 15px var(--font-mono)">38:12</span><svg-i data-i="clock" data-s="18"></svg-i></div></div>
+      <div><span class="kicker">Streak &amp; badges</span><div class="ex" style="color:var(--u3)"><svg-i data-i="flame" data-s="24"></svg-i><svg-i data-i="trophy" data-s="24"></svg-i><svg-i data-i="star" data-s="24"></svg-i><span style="font:500 12px var(--font-mono);color:var(--text-3)">7-DAY STREAK</span></div></div>
+      <div><span class="kicker">Lab modes</span><div class="ex" style="color:var(--u1)"><svg-i data-i="chart" data-s="24"></svg-i><svg-i data-i="cube" data-s="24"></svg-i><svg-i data-i="wave" data-s="24"></svg-i><svg-i data-i="nabla" data-s="24"></svg-i></div></div>
+    </div>
+  </div>
+</section>
+
+<!-- ======================= SCREENS ======================= -->
+<section class="g-sec" id="screens">
+  <div class="g-head"><div><div class="kicker">05 — Screen layouts</div><h2>Where things <span>live.</span></h2></div>
+    <p>A 60px nav on every screen. Content max-width 1160px, top padding nav + 40px. Pages cross-fade into each other, never hard-cut.</p></div>
+
+  <!-- Landing -->
+  <div class="g-screen" style="padding-top:0">
+    <div class="wf" style="aspect-ratio:16/9">
+      <div style="position:absolute;inset:0;background:radial-gradient(50% 70% at 66% 48%, rgba(79,227,184,.10), transparent 70%)"></div>
+      <svg id="wfWorld" viewBox="0 0 1000 562" preserveAspectRatio="xMidYMid slice" style="position:absolute;inset:0;width:100%;height:100%"></svg>
+      <div class="nv clear"><span class="bm"></span><span class="bn">The Shape of Change</span><span class="ln"><span></span><span></span><span></span><span></span></span><span class="rt"><i></i><b></b></span></div>
+      <div class="ab" style="left:6%;top:30%;width:40%">
+        <div class="t k"></div>
+        <div class="wtx" style="font-size:46px;margin-top:10px">The shape<br>of <span style="color:var(--u1);text-shadow:0 0 20px rgba(79,227,184,.5)">change</span></div>
+        <div class="t" style="width:78%;margin-top:14px"></div><div class="t" style="width:60%"></div>
+        <div style="display:flex;gap:6px;margin-top:14px"><span style="width:84px;height:18px;border-radius:3px;background:var(--u1);box-shadow:0 4px 14px -4px var(--u1)"></span><span style="width:74px;height:18px;border-radius:3px;border:1px solid var(--line-2)"></span></div>
+        <div class="hl s" style="margin-top:18px;width:86%"></div>
+        <div style="display:flex;gap:22px;margin-top:8px"><div><div class="wtx" style="font-size:17px">3</div><div class="wm">Units</div></div><div><div class="wtx" style="font-size:17px">30+</div><div class="wm">Lessons</div></div><div><div class="wtx" style="font-size:17px">400+</div><div class="wm">Problems</div></div></div>
+      </div>
+      <div class="ab" style="right:5%;bottom:13%;text-align:right"><div class="wm">Scene 2 / 6</div><div class="wtx" style="font-size:19px;margin-top:3px">Leibniz, in 4,000 points</div><div class="t" style="width:120px;margin-left:auto"></div></div>
+      <div class="ab" style="right:5%;bottom:7%;display:flex;gap:4px"><i style="width:24px;height:2px;background:var(--u1);box-shadow:0 0 6px var(--u1)"></i><i style="width:10px;height:2px;background:rgba(180,190,230,.25)"></i><i style="width:10px;height:2px;background:rgba(180,190,230,.25)"></i><i style="width:10px;height:2px;background:rgba(180,190,230,.25)"></i><i style="width:10px;height:2px;background:rgba(180,190,230,.25)"></i></div>
+      <div class="ab wm" style="left:6%;bottom:7%">Scroll to begin</div>
+      <span class="mk" style="left:25%;top:1.4%">1</span><span class="mk" style="left:2.5%;top:30%">2</span><span class="mk" style="left:2.5%;top:60%">3</span><span class="mk" style="left:2.5%;top:73%">4</span><span class="mk" style="left:58%;top:16%">5</span><span class="mk" style="right:2%;bottom:16%">6</span><span class="mk" style="right:2%;bottom:5%">7</span>
+    </div>
+    <div><div class="kicker">Route <span class="route">#/</span></div><h3>Landing</h3><p style="color:var(--text-2);font-size:14.5px">A full-bleed live 3D world. Mathematician portraits drawn as dot clouds morph into animated surfaces every ~8s. The cursor pushes particles away and dragging orbits the camera.</p>
+      <ol class="g-legend"><li>Transparent nav that turns to glass once you leave the landing</li><li>Copy block on the left, vertically centred: kicker and 108px light display</li><li>Lede, then a solid mint primary and a hairline secondary button</li><li>Stats row under a hairline</li><li>Particle world with x/y/z axes, filling the screen and offset to the right</li><li>Scene caption: mono kicker and light title</li><li>Scene dashes: 2px bars, the active one glows</li></ol></div>
+  </div>
+
+  <!-- Map -->
+  <div class="g-screen">
+    <div class="wf" style="aspect-ratio:16/8.4">
+      <div class="nv"><span class="bm"></span><span class="bn">The Shape of Change</span><span class="ln"><span class="on"></span><span></span><span></span><span></span></span><span class="rt"><i></i><b></b></span></div>
+      <div class="ab" style="left:8%;right:8%;top:12%">
+        <div class="t k"></div><div class="wtx" style="font-size:30px;margin-top:6px">The map <span style="color:var(--text-3)">of change</span></div>
+      </div>
+      <div class="ab" style="left:8%;right:8%;top:30%">
+        <div style="display:flex;align-items:flex-end;gap:14px;padding-bottom:6px;border-bottom:1px solid var(--line-2);position:relative">
+          <span class="wtx" style="font-size:34px;color:var(--u1);text-shadow:0 0 16px rgba(79,227,184,.5)">I</span>
+          <div><div style="font:400 12px var(--font-display);color:var(--text)">Calculus I</div><div class="wm" style="color:var(--u1)">Change</div></div>
+          <span class="wm" style="margin-left:auto">46%</span>
+          <i style="position:absolute;left:0;bottom:-1px;width:46%;height:1px;background:var(--u1);box-shadow:0 0 6px var(--u1)"></i>
+        </div>
+        <div style="display:grid;grid-template-columns:1fr 1fr;column-gap:22px">
+          <div style="padding:7px 0;border-bottom:1px solid var(--line);display:flex;gap:8px;align-items:center"><span class="wm">01.01</span><span style="font:400 9.5px var(--font-display);color:var(--text)">Functions</span><span class="dotst c" style="margin-left:auto"></span></div>
+          <div style="padding:7px 0;border-bottom:1px solid var(--line);display:flex;gap:8px;align-items:center"><span class="wm">01.02</span><span style="font:400 9.5px var(--font-display);color:var(--text)">Limits</span><span class="dotst c" style="margin-left:auto"></span></div>
+          <div style="padding:7px 0;border-bottom:1px solid var(--line);display:flex;gap:8px;align-items:center;position:relative"><i style="position:absolute;left:-6px;top:5px;bottom:5px;width:1px;background:var(--u1);box-shadow:0 0 4px var(--u1)"></i><span class="wm">01.03</span><span style="font:400 9.5px var(--font-display);color:var(--text)">Continuity</span><span class="dotst p" style="margin-left:auto"></span></div>
+          <div style="padding:7px 0;border-bottom:1px solid var(--line);display:flex;gap:8px;align-items:center"><span class="wm">01.04</span><span style="font:400 9.5px var(--font-display);color:var(--text)">The derivative</span><span class="dotst" style="margin-left:auto"></span></div>
+        </div>
+        <div style="padding:8px 0;border-bottom:1px solid var(--line);display:flex;gap:8px;align-items:center;color:var(--u1)"><svg-i data-i="target" data-s="11"></svg-i><span style="font:400 10px var(--font-display);color:var(--text)">Calculus I · Unit test</span><span class="wm" style="margin-left:auto;color:var(--u1)">Best 86%</span></div>
+      </div>
+      <div class="ab" style="left:8%;right:8%;top:64%">
+        <div style="display:flex;align-items:flex-end;gap:14px;padding-bottom:6px;border-bottom:1px solid var(--line-2);position:relative">
+          <span class="wtx" style="font-size:34px;color:var(--u2);text-shadow:0 0 16px rgba(122,162,255,.5)">II</span>
+          <div><div style="font:400 12px var(--font-display);color:var(--text)">Calculus II</div><div class="wm" style="color:var(--u2)">Accumulation &amp; Infinity</div></div>
+          <span class="wm" style="margin-left:auto">12%</span>
+          <i style="position:absolute;left:0;bottom:-1px;width:12%;height:1px;background:var(--u2);box-shadow:0 0 6px var(--u2)"></i>
+        </div>
+        <div style="display:grid;grid-template-columns:1fr 1fr;column-gap:22px"><div class="hl s" style="margin-top:18px"></div><div class="hl s" style="margin-top:18px"></div></div>
+      </div>
+      <span class="mk" style="left:3%;top:14%">1</span><span class="mk" style="left:3%;top:32%">2</span><span class="mk" style="left:3%;top:43%">3</span><span class="mk" style="left:3%;top:51.5%">4</span>
+    </div>
+    <div><div class="kicker">Route <span class="route">#/map</span></div><h3>Course map</h3><p style="color:var(--text-2);font-size:14.5px">Three units stacked down the page in their own hue, with no cards anywhere.</p>
+      <ol class="g-legend"><li>Light 76px page title with a muted second half</li><li>Unit head: big glowing numeral, title, mono theme, and a hairline that fills to show progress</li><li>Lesson rows in two columns: number, title, status dot, all on hairlines</li><li>Unit-test row with a target icon and best score</li></ol></div>
+  </div>
+
+  <!-- Lesson -->
+  <div class="g-screen">
+    <div class="wf" style="aspect-ratio:16/11">
+      <div class="nv"><span class="bm"></span><span class="bn">The Shape of Change</span><span class="ln"><span></span><span class="on"></span><span></span><span></span></span><span class="rt"><i></i><b></b></span></div>
+      <i class="ab" style="left:0;top:7%;width:38%;height:1px;background:var(--u1);box-shadow:0 0 6px var(--u1);z-index:4"></i>
+      <div class="ab" style="left:5%;top:12%;width:19%;bottom:5%;border-right:1px solid var(--line);padding-right:10px">
+        <div class="wm" style="color:var(--u1)">Calc I</div>
+        <div style="display:grid;gap:6px;margin-top:6px;font:400 8.5px var(--font-body);color:var(--text-3)">
+          <span style="display:flex;gap:6px;align-items:center"><i class="dotst c"></i>Limits</span><span style="display:flex;gap:6px;align-items:center"><i class="dotst c"></i>Continuity</span><span style="display:flex;gap:6px;align-items:center;color:var(--text)"><i class="dotst p"></i>The derivative</span><span style="display:flex;gap:6px;align-items:center"><i class="dotst"></i>Rules</span><span style="display:flex;gap:6px;align-items:center"><i class="dotst"></i>Chain rule</span><span style="display:flex;gap:6px;align-items:center;color:var(--u1)"><svg-i data-i="target" data-s="9"></svg-i><span style="color:var(--text-3)">Unit test</span></span>
+        </div>
+        <div class="wm" style="color:var(--u2);margin-top:12px">Calc II</div>
+        <div style="display:grid;gap:6px;margin-top:6px;font:400 8.5px var(--font-body);color:var(--text-3)"><span style="display:flex;gap:6px;align-items:center"><i class="dotst"></i>Integrals</span><span style="display:flex;gap:6px;align-items:center"><i class="dotst"></i>FTC</span></div>
+      </div>
+      <div class="ab" style="left:30%;right:12%;top:12%">
+        <div class="wm">01.04 · Calculus I</div>
+        <div class="wtx" style="font-size:30px;margin-top:6px">The derivative</div>
+        <div style="font:300 10px var(--font-display);color:var(--text-2);margin-top:4px">Slope at a single instant</div>
+        <div style="display:flex;gap:4px;margin-top:8px"><span style="width:34px;height:10px;border:1px solid var(--u1);border-radius:2px"></span><span style="width:34px;height:10px;border:1px solid var(--line-2);border-radius:2px"></span><span style="width:34px;height:10px;border:1px solid var(--line-2);border-radius:2px"></span></div>
+        <div class="hl s" style="margin-top:10px"></div>
+        <div style="display:flex;gap:8px;align-items:center;padding:8px 0;border-bottom:1px solid var(--line);color:var(--amber)"><svg-i data-i="scroll" data-s="13"></svg-i><span style="font:400 10px var(--font-display);color:var(--text)">Why did anyone need this?</span><span class="wm" style="margin-left:auto;color:var(--amber)">Open story</span></div>
+        <div class="wm" style="color:var(--u1);margin-top:12px;border-top:1px solid var(--line);padding-top:6px">02.1</div>
+        <div style="font:400 12px var(--font-display);color:var(--text);margin:3px 0 4px">From secant to tangent</div>
+        <div class="t" style="width:100%"></div><div class="t" style="width:92%"></div><div class="t" style="width:70%"></div>
+        <div style="margin:8px 0;padding-left:8px;border-left:2px solid var(--u1);box-shadow:-6px 0 10px -8px var(--u1)"><div class="t" style="width:40%;height:7px;background:rgba(230,233,245,.5)"></div></div>
+        <div style="height:56px;border:1px solid var(--line);border-radius:3px;background:var(--bg-2);margin:8px 0;position:relative"><svg viewBox="0 0 200 56" preserveAspectRatio="none" style="position:absolute;inset:0;width:100%;height:100%"><path d="M0 48 C 60 46, 100 30, 200 6" fill="none" stroke="#4fe3b8" stroke-width="1.2"/><path d="M40 52 L170 14" stroke="#b4bbd6" stroke-width=".6" stroke-dasharray="2 2"/></svg></div>
+        <div style="display:flex;gap:4px;align-items:center;margin-top:8px"><span class="wm" style="color:var(--u1)">Example 2</span><span style="width:28px;height:8px;border:1px solid var(--u1);border-radius:2px"></span><span style="width:28px;height:8px;border:1px solid var(--line-2);border-radius:2px"></span><span style="width:28px;height:8px;border:1px solid var(--line-2);border-radius:2px"></span></div>
+        <div style="border-bottom:1px solid var(--line);padding:4px 0"><span class="wm">01</span></div><div style="border-bottom:1px solid var(--line);padding:4px 0"><span class="wm">02</span></div>
+        <div style="display:flex;gap:16px;margin-top:12px;border-bottom:1px solid var(--line)"><span style="font:400 10px var(--font-display);color:var(--text);padding-bottom:4px;border-bottom:1px solid var(--u1)">Checkpoint</span><span style="font:400 10px var(--font-display);color:var(--text-3)">Practice</span><span style="font:400 10px var(--font-display);color:var(--text-3)">Challenge</span></div>
+        <div style="padding:6px 0;border-bottom:1px solid var(--line)"><div class="t" style="width:60%"></div><div class="hl" style="width:50%;margin-top:6px"></div></div>
+        <div style="display:flex;justify-content:space-between;margin-top:10px;border-top:1px solid var(--line-2);padding-top:5px"><span style="font:400 9px var(--font-display);color:var(--text-2)">← Limits</span><span style="font:400 9px var(--font-display);color:var(--text-2)">Rules →</span></div>
+      </div>
+      <span class="mk" style="left:1.5%;top:12%">1</span><span class="mk" style="left:26%;top:12%">2</span><span class="mk" style="left:26%;top:30%">3</span><span class="mk" style="left:26%;top:39%">4</span><span class="mk" style="left:26%;top:60%">5</span><span class="mk" style="left:26%;top:76%">6</span><span class="mk" style="left:26%;top:93%">7</span>
+    </div>
+    <div><div class="kicker">Route <span class="route">#/lesson/&lt;id&gt;</span></div><h3>Lesson</h3><p style="color:var(--text-2);font-size:14.5px">A 240px outline beside a 760px reading column. A 1px accent reading-progress bar runs under the nav.</p>
+      <ol class="g-legend"><li>Sticky outline split from the column by one hairline, with status dots</li><li>Hero: mono kicker, light 78px title, tagline, jump chips</li><li>Origin story row (scroll icon): era rail, chapters, methods compared</li><li>Open prose with numbered section rules, formulas, callouts, and viz frames</li><li>Worked examples with variation chips and numbered steps</li><li>Exercise sets behind Checkpoint / Practice / Challenge underline tabs</li><li>Previous / next on a hairline</li></ol></div>
+  </div>
+
+  <!-- Test -->
+  <div class="g-screen">
+    <div class="wf" style="aspect-ratio:16/8.6">
+      <div class="nv"><span class="bm"></span><span class="bn">The Shape of Change</span><span class="rt"><i></i><b></b></span></div>
+      <div class="ab" style="left:12%;right:12%;top:13%">
+        <div class="wm">Unit test · Calculus I</div><div class="wtx" style="font-size:30px;margin-top:6px">Show what you know</div>
+        <div style="display:flex;align-items:center;gap:12px;padding:8px 0;margin-top:12px;border-bottom:1px solid var(--line-2);color:var(--u1)"><svg-i data-i="clock" data-s="12"></svg-i><span style="font:500 11px var(--font-mono)">38:12</span><span class="wm">7 / 20 answered</span><span style="margin-left:auto;width:52px;height:15px;border-radius:3px;background:var(--u1)"></span></div>
+        <div style="display:grid;grid-template-columns:1.3fr 1fr;gap:28px;margin-top:6px">
+          <div>
+            <div style="padding:9px 0;border-bottom:1px solid var(--line)"><span class="wm">01</span><div class="t" style="width:80%"></div><div class="hl" style="width:60%;margin-top:7px"></div></div>
+            <div style="padding:9px 0;border-bottom:1px solid var(--line)"><span class="wm" style="color:var(--amber)">02 · Sketch on paper</span><div class="t" style="width:70%"></div><div style="display:flex;gap:4px;margin-top:4px"><span style="flex:1;height:18px;border:1px solid var(--line);border-radius:2px"></span><span style="flex:1;height:18px;border:1px solid var(--u1);border-radius:2px"></span><span style="flex:1;height:18px;border:1px solid var(--line);border-radius:2px"></span></div></div>
+            <div style="padding:9px 0;border-bottom:1px solid var(--line)"><span class="wm">03</span><div class="t" style="width:64%"></div></div>
+          </div>
+          <div>
+            <div class="wm">Result</div>
+            <div class="wtx" style="font-size:44px;margin:4px 0;color:var(--text)">86%</div>
+            <div style="display:flex;justify-content:space-between;padding:5px 0;border-bottom:1px solid var(--line);font:400 9px var(--font-body);color:var(--text-2)">Limits<b style="font:500 8.5px var(--font-mono);color:var(--good)">4/4</b></div>
+            <div style="display:flex;justify-content:space-between;padding:5px 0;border-bottom:1px solid var(--line);font:400 9px var(--font-body);color:var(--text-2)">Derivatives<b style="font:500 8.5px var(--font-mono);color:var(--good)">5/6</b></div>
+            <div style="display:flex;justify-content:space-between;padding:5px 0;border-bottom:1px solid var(--line);font:400 9px var(--font-body);color:var(--text-2)">Applications<b style="font:500 8.5px var(--font-mono);color:var(--amber)">3/5</b></div>
+          </div>
+        </div>
+      </div>
+      <span class="mk" style="left:7%;top:14%">1</span><span class="mk" style="left:7%;top:37%">2</span><span class="mk" style="left:7%;top:51%">3</span><span class="mk" style="right:7%;top:51%">4</span>
+    </div>
+    <div><div class="kicker">Route <span class="route">#/test/&lt;unit&gt;</span></div><h3>Unit test</h3><p style="color:var(--text-2);font-size:14.5px">One per unit (Calc I, II, III). Some prompts ask you to sketch on paper and then pick the matching shape.</p>
+      <ol class="g-legend"><li>Hero: mono kicker and light title</li><li>Sticky bar under the nav: timer, answered count, solid Submit</li><li>Problems on hairlines, numbered in mono</li><li>After submitting: a 96px light score and a per-topic breakdown linking back to lessons</li></ol></div>
+  </div>
+
+  <!-- Lab -->
+  <div class="g-screen">
+    <div class="wf">
+      <div class="nv"><span class="bm"></span><span class="bn">The Shape of Change</span><span class="ln"><span></span><span></span><span class="on"></span><span></span></span><span class="rt"><i></i><b></b></span></div>
+      <div class="ab" style="left:5%;top:12%;display:flex;gap:2px;border-bottom:1px solid var(--line)"><span style="font:400 10px var(--font-body);color:var(--text);padding:3px 9px;border-bottom:1px solid var(--u1);margin-bottom:-1px">2D</span><span style="font:400 10px var(--font-body);color:var(--text-3);padding:3px 9px">3D</span><span style="font:400 10px var(--font-body);color:var(--text-3);padding:3px 9px">Parametric</span></div>
+      <div class="ab" style="left:5%;top:23%;width:25%;bottom:14%">
+        <div style="padding:7px 0;border-bottom:1px solid var(--line);display:flex;gap:6px;align-items:center"><i style="width:8px;height:2px;background:var(--u1);box-shadow:0 0 4px var(--u1)"></i><span style="font:500 8.5px var(--font-mono);color:var(--text)">y = sin(x)/x</span></div>
+        <div style="padding:7px 0;border-bottom:1px solid var(--line);display:flex;gap:6px;align-items:center"><i style="width:8px;height:2px;background:var(--text-2)"></i><span style="font:500 8.5px var(--font-mono);color:var(--text-2)">y = d/dx f</span></div>
+        <div style="padding:7px 0;border-bottom:1px solid var(--line);font:500 8.5px var(--font-mono);color:var(--text-3)">+ add function</div>
+        <div class="wm" style="margin-top:10px">a = 1.40</div><div style="height:1px;background:linear-gradient(90deg,var(--u1) 55%,var(--line-2) 55%);margin-top:6px;position:relative"><i style="position:absolute;left:55%;top:-3px;width:6px;height:6px;background:#fff;border-radius:1px"></i></div>
+      </div>
+      <div class="ab" style="left:34%;right:5%;top:12%;bottom:14%;border:1px solid var(--line);border-radius:5px;background:var(--bg-2);overflow:hidden">
+        <svg viewBox="0 0 200 120" preserveAspectRatio="none" style="position:absolute;inset:0;width:100%;height:100%">
+          <g stroke="rgba(160,175,230,.10)" stroke-width=".4"><path d="M0 30H200M0 90H200M50 0V120M150 0V120"/></g>
+          <g stroke="rgba(160,175,230,.3)" stroke-width=".5"><path d="M0 60H200M100 0V120"/></g>
+          <path d="M0 62 Q 20 56 35 64 T 70 58 Q 90 20 100 20 Q 110 20 130 58 T 165 64 T 200 62" fill="none" stroke="#4fe3b8" stroke-width="1.3"/>
+          <path d="M0 60 Q 50 66 85 50 T 115 70 T 200 60" fill="none" stroke="#b4bbd6" stroke-width=".7" opacity=".7"/>
+        </svg>
+      </div>
+      <div class="ab" style="left:34%;bottom:5%;display:flex;gap:5px;align-items:center"><span class="wm">Presets</span><span style="font:500 7.5px var(--font-mono);color:var(--text);border:1px solid var(--u1);padding:1px 6px;border-radius:2px">Ripple</span><span style="font:500 7.5px var(--font-mono);color:var(--text-3);border:1px solid var(--line-2);padding:1px 6px;border-radius:2px">Saddle</span><span style="font:500 7.5px var(--font-mono);color:var(--text-3);border:1px solid var(--line-2);padding:1px 6px;border-radius:2px">Taylor sin</span><span style="font:500 7.5px var(--font-mono);color:var(--text-3);border:1px solid var(--line-2);padding:1px 6px;border-radius:2px">Helix</span><span style="font:500 7.5px var(--font-mono);color:var(--text-3);border:1px solid var(--line-2);padding:1px 6px;border-radius:2px">Möbius</span></div>
+      <span class="mk" style="left:1.5%;top:12%">1</span><span class="mk" style="left:1.5%;top:24%">2</span><span class="mk" style="right:2%;top:12%">3</span><span class="mk" style="left:30%;bottom:4.5%">4</span>
+    </div>
+    <div><div class="kicker">Route <span class="route">#/lab</span></div><h3>Lab</h3><p style="color:var(--text-2);font-size:14.5px">A free graphing playground. The canvas is the only framed object on the page.</p>
+      <ol class="g-legend"><li>Mode tabs: 2D / 3D / Parametric as underline segments</li><li>Function rows on hairlines with a color tick, plus parameter sliders</li><li>Large canvas: pan and zoom, drag to rotate in 3D</li><li>Preset chips that seed curves and surfaces</li></ol></div>
+  </div>
+
+  <!-- History -->
+  <div class="g-screen">
+    <div class="wf" style="aspect-ratio:16/8">
+      <div class="nv"><span class="bm"></span><span class="bn">The Shape of Change</span><span class="ln"><span></span><span></span><span></span><span class="on"></span></span><span class="rt"><i></i><b></b></span></div>
+      <div class="ab" style="left:6%;right:6%;top:12%">
+        <div class="wm">2,400 years</div><div class="wtx" style="font-size:26px;margin-top:4px">How calculus happened</div>
+        <div style="display:flex;margin-top:12px;border-top:1px solid var(--line-2);position:relative;height:42px">
+          <div style="flex:1.2;border-right:1px solid var(--line);padding:4px 5px"><span class="wm">Ancient</span></div>
+          <div style="flex:.8;border-right:1px solid var(--line);padding:4px 5px"><span class="wm">Medieval</span></div>
+          <div style="flex:1.3;border-right:1px solid var(--line);padding:4px 5px;background:rgba(240,180,90,.05)"><span class="wm" style="color:var(--amber)">Invention</span></div>
+          <div style="flex:1;border-right:1px solid var(--line);padding:4px 5px"><span class="wm">Rigor</span></div>
+          <div style="flex:.7;padding:4px 5px"><span class="wm">Modern</span></div>
+          <i style="position:absolute;left:8%;top:26px;width:6px;height:6px;border-radius:50%;border:1px solid var(--amber)"></i><i style="position:absolute;left:47%;top:26px;width:7px;height:7px;border-radius:50%;background:var(--amber);box-shadow:0 0 6px var(--amber)"></i><i style="position:absolute;left:55%;top:26px;width:6px;height:6px;border-radius:50%;border:1px solid var(--amber)"></i><i style="position:absolute;left:73%;top:26px;width:6px;height:6px;border-radius:50%;border:1px solid var(--amber)"></i>
+        </div>
+        <div style="display:grid;grid-template-columns:1fr 1fr;gap:26px;margin-top:10px">
+          <div>
+            <div style="padding:7px 0;border-top:1px solid var(--line-2)"><span class="wm" style="color:var(--red)">Debate</span><div style="font:400 10px var(--font-display);color:var(--text);margin-top:2px">Newton vs Leibniz</div><div class="t" style="width:80%"></div></div>
+            <div style="padding:7px 0;border-top:1px solid var(--line)"><span class="wm" style="color:var(--red)">Debate</span><div style="font:400 10px var(--font-display);color:var(--text);margin-top:2px">Infinitesimals vs limits</div><div class="t" style="width:70%"></div></div>
+          </div>
+          <div style="border-top:1px solid var(--line-2);padding-top:7px"><span class="wm">People</span>
+            <div style="display:grid;grid-template-columns:repeat(8,1fr);gap:5px;margin-top:5px" id="wfPeople"></div>
+          </div>
+        </div>
+      </div>
+      <div class="ab" style="right:9%;top:46%;width:30%;bottom:8%;border:1px solid var(--line-2);border-radius:5px;background:rgba(10,13,26,.97);box-shadow:0 20px 50px -10px #000;padding:10px;z-index:4">
+        <div style="display:flex;gap:7px;align-items:center"><span style="width:20px;height:20px;border-radius:50%;border:1px solid var(--amber);box-shadow:0 0 8px -2px var(--amber);display:grid;place-items:center;font:400 8px var(--font-display);color:var(--amber)">IN</span><div><div style="font:400 11px var(--font-display);color:var(--text)">Isaac Newton</div><div class="wm">1643–1727</div></div></div>
+        <div class="t" style="width:95%;margin-top:8px"></div><div class="t" style="width:80%"></div><div class="t" style="width:88%"></div>
+        <div style="padding:4px 0;border-bottom:1px solid var(--line);font:400 8px var(--font-body);color:var(--text-2);margin-top:5px">Fluxions</div><div style="padding:4px 0;border-bottom:1px solid var(--line);font:400 8px var(--font-body);color:var(--text-2)">Binomial series</div>
+      </div>
+      <span class="mk" style="left:2%;top:27%">1</span><span class="mk" style="left:2%;top:54%">2</span><span class="mk" style="left:47%;top:54%">3</span><span class="mk" style="right:5%;top:38%">4</span>
+    </div>
+    <div><div class="kicker">Route <span class="route">#/history</span></div><h3>History</h3><p style="color:var(--text-2);font-size:14.5px">Where every method comes from and why it won.</p>
+      <ol class="g-legend"><li>Era-banded timeline split by hairlines, with amber person-dots</li><li>Debate rows weighing rival methods: pros, cons, verdict</li><li>People grid of hairline-ring monograms</li><li>Person modal (a true overlay), opened from any page via <code>App.showPerson(id)</code></li></ol></div>
+  </div>
+</section>
+
+<!-- ======================= MOTION & VOICE ======================= -->
+<section class="g-sec" id="motion">
+  <div class="g-head"><div><div class="kicker">06 — Motion &amp; voice</div><h2>One continuous <span>piece.</span></h2></div>
+    <p>The site should feel like one living app, not a stack of pages. Easing everywhere is <code>cubic-bezier(.2,.8,.2,1)</code>.</p></div>
+  <div class="g-motion">
+    <div><div class="v">0.70s</div><h4>Cross-fade with blur</h4><p>Exit: up 10px and blur 8px over .3s. Enter: rise 18px, blur clears over .7s.</p></div>
+    <div><div class="v">60ms</div><h4>Staggered rise-in</h4><p>Children marked <code>.rise</code> with <code>--i</code> fade up 20px, 60ms apart, after a 100ms beat.</p>
+      <div class="g-stagger"><i style="--h:22%"><span>0</span></i><i style="--h:45%"><span>60</span></i><i style="--h:64%"><span>120</span></i><i style="--h:78%"><span>180</span></i><i style="--h:88%"><span>240</span></i><i style="--h:95%"><span>300</span></i><i style="--h:100%"><span>360</span></i></div></div>
+    <div><div class="v">~8s</div><h4>Particle morphs</h4><p>On the landing, thousands of points glide between a mathematician’s portrait and a moving 3D surface. The cursor parts them like a current.</p></div>
+    <div><div class="v">drag</div><h4>3D views rotate</h4><p>Surfaces auto-rotate gently until touched, then hand control to the learner. Scroll zooms.</p></div>
+    <div><div class="v">.25s</div><h4>Hover = shift + light</h4><p>Rows shift 6px and an accent rule glows on their left edge. Buttons lift 1px.</p></div>
+    <div><div class="v">off</div><h4>Reduced motion</h4><p><code>prefers-reduced-motion</code> collapses animations and stops auto-rotation and particle drift.</p></div>
+  </div>
+
+  <div class="g-voice" style="margin-top:90px">
+    <div><div class="kicker" style="color:var(--violet)">Voice</div><p class="big" style="margin-top:16px">Talk like a great tutor, <span>not a textbook.</span></p></div>
+    <ol>
+      <li><div><b>Intuition first</b><span>Picture, then story, then symbols. The formal definition arrives once the learner already half-believes it.</span></div></li>
+      <li><div><b>Say “you”</b><span>Direct, warm, second person. “You’ve just invented the derivative.”</span></div></li>
+      <li><div><b>Concise</b><span>Short paragraphs, one idea per section. Let the visualization carry the weight.</span></div></li>
+      <li><div><b>Why, not just how</b><span>Every method gets its origin story and the reason it beat the alternatives.</span></div></li>
+    </ol>
+  </div>
+  <div class="g-dd">
+    <div class="callout tip"><div class="ct"><svg-i data-i="check" data-s="14"></svg-i>Do</div><div>“Shrink h and watch the secant swing into the tangent. That limit is the slope.”</div></div>
+    <div class="callout warn"><div class="ct"><svg-i data-i="cross" data-s="14"></svg-i>Don’t</div><div style="color:var(--text-2)">“The derivative is defined as the limit of the difference quotient as h approaches zero.”</div></div>
+  </div>
+</section>
+
+<footer class="g-foot"><span>The Shape of Change — Brand &amp; Interface Guide v2</span><span>Calculus I–III · first limit to Stokes’ theorem</span></footer>
+</div>
+
+<script>
+/* ---- icon set: copy of js/icons.js ---- */
+/* Custom line-icon set (24×24, 1.5 stroke, currentColor). Usage: Icon('compass') or Icon('check', {size: 18, cls: 'x'}) */
+(function () {
+  const P = {
+    compass: '<circle cx="12" cy="12" r="9"/><path d="M15.6 8.4l-2.1 5.1-5.1 2.1 2.1-5.1z"/><circle cx="12" cy="12" r=".6" fill="currentColor"/>',
+    scroll: '<path d="M7 4h10a2 2 0 0 1 2 2v11"/><path d="M7 4a2 2 0 0 0-2 2v12a2 2 0 0 0 2 2h11"/><path d="M19 17a2 2 0 0 1-2 2"/><path d="M9 9h6M9 12.5h6M9 16h3"/>',
+    cap: '<path d="M2.5 9.5L12 5l9.5 4.5L12 14z"/><path d="M6.5 11.5v4.2c1.4 1.4 3.3 2.1 5.5 2.1s4.1-.7 5.5-2.1v-4.2"/><path d="M21.5 9.5v5"/>',
+    spark: '<path d="M12 3v4M12 17v4M3 12h4M17 12h4"/><path d="M12 8.5l1.2 2.3 2.3 1.2-2.3 1.2L12 15.5l-1.2-2.3L8.5 12l2.3-1.2z"/>',
+    tip: '<path d="M4 12h12"/><path d="M12 6l6 6-6 6"/><path d="M20 5v14"/>',
+    alert: '<path d="M12 3.5l9.5 16.5h-19z"/><path d="M12 10v4.5"/><circle cx="12" cy="17.2" r=".7" fill="currentColor"/>',
+    check: '<path d="M4.5 12.5l4.5 4.5L19.5 6.5"/>',
+    cross: '<path d="M6 6l12 12M18 6L6 18"/>',
+    pen: '<path d="M4 20l4.2-1 11-11a2.1 2.1 0 0 0-3-3l-11 11z"/><path d="M14.5 6.5l3 3"/>',
+    target: '<circle cx="12" cy="12" r="8.5"/><circle cx="12" cy="12" r="4.5"/><circle cx="12" cy="12" r="1" fill="currentColor"/>',
+    clock: '<circle cx="12" cy="12" r="8.5"/><path d="M12 7.5V12l3 2"/>',
+    flame: '<path d="M12 21c-3.6 0-6-2.4-6-5.6 0-3.4 2.6-5 3.4-8.4 1.9 1.3 2.6 3.2 2.6 4.6 1-.6 1.6-1.8 1.7-3 2.4 1.9 4.3 4.3 4.3 6.8 0 3.2-2.4 5.6-6 5.6z"/>',
+    trophy: '<path d="M8 4h8v5a4 4 0 0 1-8 0z"/><path d="M8 6H5a3 3 0 0 0 3 4M16 6h3a3 3 0 0 1-3 4"/><path d="M12 13v4M8.5 20h7M10 17h4v3h-4z"/>',
+    star: '<path d="M12 3.5l2.6 5.4 5.9.8-4.3 4.1 1 5.8L12 16.8 6.8 19.6l1-5.8-4.3-4.1 5.9-.8z"/>',
+    bolt: '<path d="M13 3L5 13.5h6L10 21l8-10.5h-6z"/>',
+    lock: '<rect x="5" y="10.5" width="14" height="9.5" rx="1.5"/><path d="M8 10.5V8a4 4 0 0 1 8 0v2.5"/>',
+    book: '<path d="M4 5.5A1.5 1.5 0 0 1 5.5 4H11v16H5.5A1.5 1.5 0 0 1 4 18.5z"/><path d="M20 5.5A1.5 1.5 0 0 0 18.5 4H13v16h5.5a1.5 1.5 0 0 0 1.5-1.5z"/>',
+    flask: '<path d="M9.5 3.5h5M10.5 3.5v6L5 19a1.3 1.3 0 0 0 1.1 2h11.8a1.3 1.3 0 0 0 1.1-2l-5.5-9.5v-6"/><path d="M7.5 15h9"/>',
+    timeline: '<path d="M3 12h18"/><circle cx="6.5" cy="12" r="2"/><circle cx="13" cy="12" r="2"/><circle cx="19" cy="12" r="1.2"/><path d="M6.5 10V5M13 14v5"/>',
+    sigma: '<path d="M17.5 5.5V4H6.5l6 8-6 8h11v-1.5"/>',
+    chart: '<path d="M4 20V4M4 20h16"/><path d="M7.5 16l4-5 3 3 5-7"/>',
+    refresh: '<path d="M19.5 12a7.5 7.5 0 1 1-2.2-5.3"/><path d="M19.5 4.5v4h-4"/>',
+    play: '<path d="M7.5 5.5v13l11-6.5z"/>',
+    pause: '<path d="M8 5.5v13M16 5.5v13"/>',
+    search: '<circle cx="11" cy="11" r="6.5"/><path d="M16 16l4.5 4.5"/>',
+    arrow: '<path d="M5 12h14M13 6l6 6-6 6"/>',
+    arrowLeft: '<path d="M19 12H5M11 6l-6 6 6 6"/>',
+    down: '<path d="M12 5v14M6 13l6 6 6-6"/>',
+    eye: '<path d="M2.5 12s3.5-6.5 9.5-6.5S21.5 12 21.5 12s-3.5 6.5-9.5 6.5S2.5 12 2.5 12z"/><circle cx="12" cy="12" r="2.8"/>',
+    infinity: '<path d="M12 12c-2-2.8-3.7-4-5.5-4a4 4 0 0 0 0 8c1.8 0 3.5-1.2 5.5-4zm0 0c2 2.8 3.7 4 5.5 4a4 4 0 0 0 0-8c-1.8 0-3.5 1.2-5.5 4z"/>',
+    integral: '<path d="M15.5 4.5c-1.5-1.2-3.8-.6-4.2 1.6L9.6 18c-.4 2.2-2.7 2.8-4.1 1.6"/>',
+    partial: '<path d="M8 6.5c1.2-2 4.8-2.6 6.6-.6 2.2 2.4 1.2 8.6-1 11.2-1.7 2-4.7 2.3-6.3.6-1.7-1.8-.9-5 1.3-6.3 1.6-.9 3.8-.6 5.2.8"/>',
+    nabla: '<path d="M4 5h16l-8 14z"/>',
+    limit: '<path d="M3 17c4 0 6-10 9-10s5 6 9 6"/><circle cx="12" cy="7" r="1.8"/>',
+    wave: '<path d="M2.5 12c2.4-6 4.8-6 7.1 0s4.8 6 7.1 0 3.6-3 4.8-1.5"/>',
+    cube: '<path d="M12 3l8 4.5v9L12 21l-8-4.5v-9z"/><path d="M4 7.5l8 4.5 8-4.5M12 12v9"/>',
+    user: '<circle cx="12" cy="8.5" r="3.8"/><path d="M4.5 20c1-3.8 4-5.5 7.5-5.5s6.5 1.7 7.5 5.5"/>',
+    menu: '<path d="M4 7h16M4 12h16M4 17h10"/>',
+    sparkles: '<path d="M10 4l1.4 4.1L15.5 9.5l-4.1 1.4L10 15l-1.4-4.1L4.5 9.5l4.1-1.4z"/><path d="M17.5 14l.8 2.2 2.2.8-2.2.8-.8 2.2-.8-2.2-2.2-.8 2.2-.8z"/>',
+    copy: '<rect x="8" y="8" width="12" height="12" rx="1.5"/><path d="M16 8V5.5A1.5 1.5 0 0 0 14.5 4h-9A1.5 1.5 0 0 0 4 5.5v9A1.5 1.5 0 0 0 5.5 16H8"/>',
+    print: '<path d="M7 8V4h10v4"/><rect x="4" y="8" width="16" height="8" rx="1.5"/><path d="M7 14h10v6H7z"/>',
+    shuffle: '<path d="M4 7h3.5c4.5 0 5.5 10 10 10H20M4 17h3.5c1.7 0 2.8-1.4 3.7-3M15 9.5c.8-1.4 1.6-2.5 3-2.5H20"/><path d="M18 4.5L20.5 7 18 9.5M18 14.5l2.5 2.5-2.5 2.5"/>',
+    hourglass: '<path d="M7 3.5h10M7 20.5h10M8 3.5c0 5 8 5 8 8.5s-8 3.5-8 8.5M16 3.5c0 5-8 5-8 8.5"/>',
+  };
+  window.Icon = function (name, o = {}) {
+    const s = o.size || 20;
+    return `<svg class="ic ${o.cls || ''}" width="${s}" height="${s}" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="${o.stroke || 1.5}" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">${P[name] || P.spark}</svg>`;
+  };
+  window.Icon.names = Object.keys(P);
+})();
+
+</script>
+<script>
+(function () {
+  // icons
+  document.querySelectorAll('svg-i').forEach(el => { el.outerHTML = Icon(el.dataset.i, { size: +el.dataset.s || 18 }); });
+  const grid = document.getElementById('iconGrid');
+  grid.innerHTML = Icon.names.map(n => `<div class="g-icon">${Icon(n, { size: 28 })}<span>${n}</span></div>`).join('');
+  document.getElementById('wfPeople').innerHTML = ['IN','GL','LE','AC','BR','KW','AR','EU','FE','RI','GA','ST','ZE','DE','CA','GR'].map(m =>
+    `<span style="aspect-ratio:1;border-radius:50%;border:1px solid rgba(240,180,90,.55);display:grid;place-items:center;font:400 7.5px var(--font-display);color:var(--amber)">${m}</span>`).join('');
+
+  // dotted surfaces with the new colormap (deep navy -> blue -> teal -> mint -> pale)
+  const STOPS = [[0,[16,24,64]],[.3,[40,80,190]],[.55,[50,150,190]],[.8,[79,227,184]],[1,[222,250,240]]];
+  function cmap(t){ t=Math.max(0,Math.min(1,t)); for(let i=1;i<STOPS.length;i++){ if(t<=STOPS[i][0]){ const [t0,a]=STOPS[i-1],[t1,b]=STOPS[i],u=(t-t0)/(t1-t0); return a.map((v,k)=>Math.round(v+(b[k]-v)*u)); } } return STOPS[STOPS.length-1][1]; }
+  const NS = 'http://www.w3.org/2000/svg';
+  function el(tag, attrs, parent){ const e=document.createElementNS(NS,tag); for(const k in attrs) e.setAttribute(k,attrs[k]); parent.appendChild(e); return e; }
+  function proj(x,y,z,o){ const cY=Math.cos(o.yaw),sY=Math.sin(o.yaw); const X=x*cY-y*sY, Y=x*sY+y*cY; const cP=Math.cos(o.pitch),sP=Math.sin(o.pitch); const Z=z*cP-Y*sP, D=Y*cP+z*sP; const f=6/(6+D); return [o.cx+X*o.s*f, o.cy-Z*o.s*f, D]; }
+  function surface(svg, o){
+    const defs = el('defs',{},svg);
+    const g = el('filter',{id:o.id,x:'-50%',y:'-50%',width:'200%',height:'200%'},defs);
+    el('feGaussianBlur',{stdDeviation:1.3,result:'b'},g); const m=el('feMerge',{},g); el('feMergeNode',{in:'b'},m); el('feMergeNode',{in:'SourceGraphic'},m);
+    const ag = el('g',{},svg);
+    [['x',[o.range*1.4,0,0]],['y',[0,o.range*1.4,0]],['z',[0,0,o.zmax*1.7]]].forEach(([lb,p])=>{
+      const q=proj(...p,o), qn=proj(...p.map(v=>-v*.8),o);
+      el('line',{x1:qn[0],y1:qn[1],x2:q[0],y2:q[1],stroke:'rgba(180,187,214,.35)','stroke-width':.8},ag);
+      const t=el('text',{x:q[0]+6,y:q[1]-4,fill:'#4fe3b8','font-family':'JetBrains Mono, monospace','font-size':12,'font-weight':500},ag); t.textContent=lb;
+    });
+    const n=o.n, pts=[];
+    for(let i=0;i<n;i++) for(let j=0;j<n;j++){ const x=-o.range+2*o.range*i/(n-1), y=-o.range+2*o.range*j/(n-1), z=o.f(x,y); pts.push([proj(x,y,z,o),(z-o.zmin)/(o.zmax-o.zmin)]); }
+    const lg = el('g',{filter:`url(#${o.id})`},svg);
+    for(let i=0;i<n;i+=o.every){ let d=''; for(let j=0;j<n;j++){ const p=pts[i*n+j][0]; d+=(j?'L':'M')+p[0].toFixed(1)+' '+p[1].toFixed(1);} el('path',{d,fill:'none',stroke:'rgba(79,227,184,.18)','stroke-width':.6},lg); }
+    pts.sort((a,b)=>b[0][2]-a[0][2]);
+    for(const [p,t] of pts){ const c=cmap(t); el('circle',{cx:p[0].toFixed(1),cy:p[1].toFixed(1),r:(0.7+t*1.2).toFixed(2),fill:`rgb(${c})`,opacity:(0.35+t*0.65).toFixed(2)},lg); }
+  }
+  surface(document.getElementById('surf'), {id:'f1',cx:430,cy:310,s:98,yaw:-.75,pitch:.42,n:46,range:3,zmin:-.45,zmax:1.1,every:3,f:(x,y)=>{const r=Math.hypot(x,y);return Math.sin(r*2.2)/(1+r*.9)*1.1;}});
+  surface(document.getElementById('wfWorld'), {id:'f2',cx:680,cy:290,s:66,yaw:-.6,pitch:.38,n:38,range:2.4,zmin:-1.7,zmax:1.7,every:4,f:(x,y)=>(x*x-y*y)*.28+Math.sin(x*1.5)*.15});
+
+  // viz frame demo: curve + secant + tangent
+  const v = document.getElementById('vizSvg');
+  const W=900,H=320, X=x=>90+x*170, Y=y=>270-y*55, f=x=>x*x;
+  const gg = el('g',{stroke:'rgba(160,175,230,.08)','stroke-width':1},v);
+  for(let i=0;i<=W;i+=45) el('line',{x1:i,y1:0,x2:i,y2:H},gg);
+  for(let j=0;j<=H;j+=40) el('line',{x1:0,y1:j,x2:W,y2:j},gg);
+  el('line',{x1:0,y1:Y(0),x2:W,y2:Y(0),stroke:'rgba(160,175,230,.3)'},v); el('line',{x1:X(0),y1:0,x2:X(0),y2:H,stroke:'rgba(160,175,230,.3)'},v);
+  let d=''; for(let x=-.5;x<=2.0;x+=.02) d+=(d?'L':'M')+X(x).toFixed(1)+' '+Y(f(x)).toFixed(1);
+  el('path',{d,fill:'none',stroke:'#4fe3b8','stroke-width':2.2,style:'filter:drop-shadow(0 0 6px rgba(79,227,184,.6))'},v);
+  const x0=1,h=.25,m=(f(x0+h)-f(x0))/h;
+  el('line',{x1:X(-.2),y1:Y(f(x0)+m*(-.2-x0)),x2:X(2.4),y2:Y(f(x0)+m*(2.4-x0)),stroke:'#b4bbd6','stroke-width':1.2,'stroke-dasharray':'5 5'},v);
+  el('line',{x1:X(.2),y1:Y(f(x0)+2*(.2-x0)),x2:X(2.1),y2:Y(f(x0)+2*(2.1-x0)),stroke:'#e6e9f5','stroke-width':1.2,opacity:.7},v);
+  [[x0,f(x0)],[x0+h,f(x0+h)]].forEach(([a,b],i)=>el('rect',{x:X(a)-5,y:Y(b)-5,width:10,height:10,rx:2,fill:i?'#06080f':'#fff',stroke:'#4fe3b8','stroke-width':1.5},v));
+})();
+</script>
+</body>
+</html>

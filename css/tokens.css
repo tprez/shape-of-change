@@ -1,0 +1,45 @@
+/* Design tokens — "Technical Swiss" direction.
+   Space Grotesk headings · Inter body · JetBrains Mono labels. Soft single-hue glows, squarer shapes,
+   open editorial layout (hairlines and whitespace instead of boxes). */
+:root {
+  --bg: #06080f;
+  --bg-2: #0a0e1a;            /* plot / canvas background */
+  --panel: rgba(12, 16, 30, 0.6);
+  --panel-solid: #0c1020;
+  --panel-2: rgba(20, 26, 46, 0.5);
+  --line: rgba(160, 175, 230, 0.10);   /* hairlines */
+  --line-2: rgba(160, 175, 230, 0.20);
+  --text: #e6e9f5;
+  --text-2: #b4bbd6;
+  --text-3: #7d86a8;
+
+  /* accents (soft, one hue at a time) */
+  --mint: #4fe3b8;
+  --blue: #7aa2ff;
+  --amber: #f0b45a;
+  --good: #7ee28f;
+  --violet: #a99bff;
+  --red: #ff7a7a;
+  /* legacy names used by modules, mapped to the new palette */
+  --cyan: var(--mint);
+  --pink: var(--blue);
+  --lime: var(--good);
+
+  --u1: #4fe3b8;   /* Calc I  — Change (mint) */
+  --u2: #7aa2ff;   /* Calc II — Accumulation & Infinity (periwinkle) */
+  --u3: #f0b45a;   /* Calc III — Space (amber) */
+
+  --font-display: 'Space Grotesk', 'Inter', system-ui, sans-serif;
+  --font-body: 'Inter', system-ui, sans-serif;
+  --font-mono: 'JetBrains Mono', ui-monospace, monospace;
+
+  --r-sm: 4px;
+  --r: 6px;
+  --r-lg: 10px;
+  --shadow: 0 24px 60px -30px rgba(0, 0, 0, 0.8);
+  --glow-cyan: 0 0 22px rgba(79, 227, 184, 0.28);
+  --ease: cubic-bezier(.2, .8, .2, 1);
+  --blur: blur(14px) saturate(120%);
+  --maxw: 1160px;
+  --nav-h: 60px;
+}

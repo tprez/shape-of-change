@@ -1,0 +1,31 @@
+/* Glossary page */
+.gl-wrap { max-width: 1040px; margin: 0 auto; padding: 48px 28px 120px; }
+.gl-head h1 { font: 600 clamp(40px, 6vw, 68px)/1 var(--font-head); letter-spacing: -.02em; margin: 14px 0 14px; }
+.gl-head .kicker { display: inline-flex; align-items: center; gap: 8px; color: var(--mint); }
+.gl-sub { max-width: 640px; color: var(--text-2); font-size: 16.5px; line-height: 1.7; margin: 0; }
+.gl-bar { position: sticky; top: var(--nav-h); z-index: 5; display: flex; flex-direction: column; gap: 12px; padding: 18px 0 14px; margin: 26px 0 8px; background: linear-gradient(#06080f 82%, transparent); }
+.gl-search { display: flex; align-items: center; gap: 10px; border-bottom: 1px solid var(--line-2); padding: 8px 2px; color: var(--text-3); }
+.gl-search:focus-within { border-color: var(--mint); color: var(--mint); }
+.gl-search input { flex: 1; background: none; border: 0; outline: none; color: var(--text); font: 17px var(--font-body); }
+.gl-chips { display: flex; flex-wrap: wrap; gap: 8px; }
+.gl-chips .chip { cursor: pointer; }
+.gl-mine { margin-left: auto; }
+.gl-mine b { font: 600 11px var(--font-mono); color: var(--text-3); margin-left: 2px; }
+.gl-group { --uc: var(--mint); padding: 26px 0 8px; border-top: 1px solid var(--line); margin-top: 18px; }
+.gl-lesson { display: inline-flex; align-items: baseline; gap: 12px; text-decoration: none; color: var(--text); font: 600 20px var(--font-head); margin-bottom: 14px; }
+.gl-lesson span { font: 600 11px var(--font-mono); letter-spacing: .14em; text-transform: uppercase; color: var(--uc); }
+.gl-lesson:hover { color: var(--uc); }
+.gl-terms { display: grid; grid-template-columns: repeat(auto-fill, minmax(290px, 1fr)); gap: 4px 36px; }
+.gl-term { padding: 12px 0 14px 14px; border-left: 2px solid var(--line); transition: border-color .3s, background .6s; scroll-margin-top: 200px; }
+.gl-term:hover { border-left-color: var(--uc); }
+.gl-term.seen { border-left-color: color-mix(in srgb, var(--uc) 45%, transparent); }
+.gl-term.flash { background: color-mix(in srgb, var(--uc) 10%, transparent); border-left-color: var(--uc); }
+.gl-term h3 { display: flex; align-items: center; gap: 8px; margin: 0 0 6px; font: 600 17px var(--font-head); color: #f2f4fb; }
+.gl-term h3::first-letter { text-transform: uppercase; }
+.gl-seen { color: var(--uc); display: inline-flex; opacity: .85; }
+.gl-term p { margin: 0; color: var(--text-2); font-size: 14.5px; line-height: 1.75; }
+.gl-tex { overflow-x: auto; }
+.gl-tex .katex-display { margin: .55em 0 0; text-align: left; }
+.gl-tex .katex-display > .katex { text-align: left; }
+.gl-empty { padding: 60px 0; color: var(--text-3); text-align: center; font-size: 15.5px; }
+@media (max-width: 640px) { .gl-wrap { padding: 32px 18px 90px; } .gl-mine { margin-left: 0; } }

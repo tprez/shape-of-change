@@ -1,0 +1,18 @@
+{
+  "name": "the-shape-of-change",
+  "private": true,
+  "version": "1.0.0",
+  "type": "module",
+  "scripts": {
+    "dev": "vite",
+    "build": "vite build",
+    "preview": "vite preview",
+    "voiceover": "node scripts/voiceover.mjs"
+  },
+  "dependencies": {
+    "katex": "0.16.11"
+  },
+  "devDependencies": {
+    "vite": "^6.4.6"
+  }
+}

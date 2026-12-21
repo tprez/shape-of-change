@@ -1,0 +1,39 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>The Shape of Change</title>
+  <meta name="description" content="An interactive, visual course through Calculus I, II and III.">
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect x='1' y='1' width='30' height='30' rx='4' fill='%2306080f' stroke='%234fe3b8'/%3E%3Ctext x='16' y='23' font-family='sans-serif' font-size='19' fill='%234fe3b8' text-anchor='middle'%3E%E2%88%82%3C/text%3E%3C/svg%3E">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@300;400;500;600&family=Inter:wght@400;500;600&family=JetBrains+Mono:wght@500&display=swap" rel="stylesheet">
+  <script type="module" src="/js/main.js"></script>
+</head>
+<body class="on-home">
+  <canvas id="world" aria-hidden="true"></canvas>
+
+  <header id="nav">
+    <a class="brand" href="#/"><span class="brand-mark">∂</span><span>The Shape of Change</span></a>
+    <nav class="nav-links">
+      <a href="#/map" data-page="map">Course</a>
+      <a href="#/lab" data-page="lab">Lab</a>
+      <a href="#/history" data-page="history">History</a>
+      <a href="#/formulas" data-page="formulas">Formulas</a>
+      <a href="#/glossary" data-page="glossary">Glossary</a>
+      <a href="#/review" data-page="review">Review</a>
+      <a href="#/progress" data-page="progress">Progress</a>
+    </nav>
+    <div class="nav-right">
+      <button class="nav-search" type="button" aria-label="Search"><span>Jump to…</span><kbd>Ctrl K</kbd></button>
+      <div class="nav-ring" id="navRing" title="Your progress"></div>
+      <button class="nav-burger" type="button" aria-label="Menu"></button>
+    </div>
+  </header>
+
+  <main id="view"></main>
+  <div id="toasts"></div>
+
+</body>
+</html>
