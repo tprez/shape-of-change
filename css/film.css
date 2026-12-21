@@ -108,7 +108,7 @@
 .fb-chapters i { position: absolute; top: 0; height: 4px; background: rgba(160, 175, 230, .16); border-left: 2px solid #070a13; }
 .fb-chapters i:first-child { border-left: 0; }
 .fb-fill { position: absolute; left: 0; top: 15px; height: 4px; background: var(--uc); box-shadow: 0 0 12px -2px var(--uc); pointer-events: none; }
-.fb-knob { position: absolute; top: 11px; width: 12px; height: 12px; margin-left: -6px; border-radius: 50%; background: var(--text); box-shadow: 0 0 0 3px rgba(7, 10, 19, .9); pointer-events: none; }
+.fb-knob { position: absolute; top: 12px; width: 10px; height: 10px; margin-left: -5px; border-radius: 50%; background: var(--text); box-shadow: 0 0 0 3px rgba(7, 10, 19, .9); pointer-events: none; }
 .fb-qmark { position: absolute; top: 7px; width: 2px; height: 6px; margin-left: -1px; background: var(--amber); pointer-events: none; }
 .fb-tip { position: absolute; bottom: 34px; transform: translateX(-50%); white-space: nowrap; background: #0a0e1a; border: 1px solid var(--line-2); border-radius: 4px; padding: 4px 9px; font: 500 10.5px var(--font-mono); color: var(--text-2); pointer-events: none; }
 
