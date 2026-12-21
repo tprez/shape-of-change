@@ -617,9 +617,10 @@ function Player(host, film, L) {
   // Saved ElevenLabs clips (audio/vo/, made by scripts/voiceover.mjs) are preferred; the browser's voice reads any line without one.
   const VO = VO_MANIFEST && VO_MANIFEST.clips ? VO_MANIFEST : null;
   const clipFor = text => { if (!VO) return null; const k = SpeechText.clipKey(text, VO.voice, VO.model); return k in VO.clips ? k : null; };
-  let audio = null, speakSeq = 0;
+  // parked: a clip paused mid-line (term lookup, check-in, tab switch); play() resumes it instead of restarting the line
+  let audio = null, speakSeq = 0, parked = null;
   function stopSpeech() {
-    speakSeq++;
+    parked = null; speakSeq++;
     if (audio) { audio.onended = audio.onerror = null; audio.pause(); audio = null; }
     if ('speechSynthesis' in window) speechSynthesis.cancel();
     speaking = false;
@@ -712,13 +713,20 @@ function Player(host, film, L) {
     playing = true; started = true; bigPlay.hidden = true; shell.classList.add('playing');
     $('.fb-play', bar).innerHTML = Icon('pause', { size: 18 });
     lastNow = performance.now(); if (!raf) raf = requestAnimationFrame(tick);
-    if (prefs.narrate && capIdx > spokenMax) speak(caps[capIdx].html, caps[capIdx].say);
+    if (parked && parked.a === audio && parked.idx === capIdx && prefs.narrate) {   // carry on mid-sentence
+      const a = audio; parked = null; speaking = true;
+      a.playbackRate = Math.min(2, (prefs.rate || 1) * prefs.speed);
+      holdUntil = performance.now() + (((a.duration || 8) - a.currentTime) / a.playbackRate + 4) * 1000;
+      a.play().catch(() => { if (audio === a) { audio = null; speaking = false; } });
+    } else if (prefs.narrate && capIdx > spokenMax) speak(caps[capIdx].html, caps[capIdx].say);
+    else if (parked) stopSpeech();
   }
   function pause() {
     playing = false; shell.classList.remove('playing');
     $('.fb-play', bar).innerHTML = Icon('play', { size: 18 });
     if (raf) cancelAnimationFrame(raf); raf = 0;
-    stopSpeech();
+    if (audio && speaking && !audio.paused && capIdx >= 0) { audio.pause(); parked = { a: audio, idx: capIdx }; speaking = false; }
+    else stopSpeech();
   }
   function seek(t) {
     T = clamp(t, 0, TOTAL - 1e-3); ended = false; endEl.hidden = true; unhold(); stepHeldIdx = -1; spokenMax = -1; started = true; bigPlay.hidden = true;
@@ -884,7 +892,7 @@ function Player(host, film, L) {
   render();
   return {
     seek, play, pause, get time() { return T; }, total: TOTAL, scenes, questions: qs,
-    destroy() { pause(); document.removeEventListener('click', closeMenu); if ('speechSynthesis' in window) speechSynthesis.removeEventListener('voiceschanged', fillVoices); removeEventListener('keydown', onKey); document.removeEventListener('visibilitychange', onVis); if (document.fullscreenElement) document.exitFullscreen().catch(() => { }); Progress.filmProgress(L.id, T / TOTAL); p2.destroy && p2.destroy(); },
+    destroy() { pause(); stopSpeech(); document.removeEventListener('click', closeMenu); if ('speechSynthesis' in window) speechSynthesis.removeEventListener('voiceschanged', fillVoices); removeEventListener('keydown', onKey); document.removeEventListener('visibilitychange', onVis); if (document.fullscreenElement) document.exitFullscreen().catch(() => { }); Progress.filmProgress(L.id, T / TOTAL); p2.destroy && p2.destroy(); },
   };
 }
 export { Player as FilmPlayer };
