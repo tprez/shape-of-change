@@ -198,6 +198,8 @@ class Plot2D {
       const x0 = opts.align === 'center' ? X - w / 2 : opts.align === 'right' ? X - w + 5 : X - 5;
       c.fillStyle = opts.bg; roundRect(c, x0, Y - 14, w, 20, 5); c.fill(); c.fillStyle = color;
     }
+    // dark halo so labels stay readable where they cross curves and grid lines
+    c.save(); c.strokeStyle = 'rgba(6,8,15,0.92)'; c.lineWidth = 4; c.lineJoin = 'round'; c.strokeText(str, this.X(x) + (opts.dx || 0), this.Y(y) + (opts.dy || 0)); c.restore(); 
     c.fillText(str, this.X(x) + (opts.dx || 0), this.Y(y) + (opts.dy || 0));
     c.restore();
   }
@@ -211,6 +213,7 @@ class Plot2D {
       const x0 = opts.align === 'right' ? px - w + 7 : opts.align === 'center' ? px - w / 2 : px - 7;
       c.fillStyle = 'rgba(8,12,28,0.82)'; roundRect(c, x0, py - 15, w, 22, 6); c.fill();
     }
+    c.save(); c.strokeStyle = 'rgba(6,8,15,0.92)'; c.lineWidth = 4; c.lineJoin = 'round'; c.strokeText(str, px, py); c.restore(); 
     c.fillStyle = color; c.fillText(str, px, py); c.restore();
   }
   /* Pointer handling: register draggable handles {get:()=>[x,y], set:(x,y)=>{}, r} */

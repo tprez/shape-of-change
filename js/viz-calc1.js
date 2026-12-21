@@ -30,7 +30,7 @@ VIZ.transform = host => {
     g.fn(f, 'rgba(160,170,230,0.45)', { dash: [5, 5], width: 1.6, glow: false });
     g.fn(T, C.cyan, { width: 3 });
     g.dot(h.value, k.value, C.amber, 5);
-    g.label('(h, k)', g.X(h.value) + 10, g.Y(k.value) - 8, C.amber, { bg: false, font: '600 12px Inter' });
+    g.label('(h, k)', g.X(h.value) + 10, g.Y(k.value) - 8, C.amber, { font: '600 12px Inter' });
     const s = v => (Math.round(v * 100) / 100);
     F.hud.innerHTML = tex(`y = ${s(a.value)}\\,f\\big(${s(b.value)}(x ${h.value >= 0 ? '-' : '+'} ${Math.abs(s(h.value))})\\big) ${k.value >= 0 ? '+' : '-'} ${Math.abs(s(k.value))}`) +
       `<div class="hud-sub">f(x) = ${tex(bases[bi][2])}</div>`;
