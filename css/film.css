@@ -321,8 +321,11 @@
 .fb-setmenu .fb-speed { font-family: var(--font-mono); }
 
 /* ---------- mathematician profile cards (top right, while a line mentions them) ---------- */
-.film-who { position: absolute; right: 14px; top: 12px; z-index: 7; display: flex; flex-direction: column; align-items: flex-end; gap: 8px; pointer-events: none; opacity: 0; transform: translateY(-6px); transition: opacity .45s ease, transform .45s ease; }
-.film-who.on { opacity: 1; transform: none; }
+.film-who { position: absolute; left: 0; top: 0; z-index: 7; display: flex; flex-direction: column; align-items: flex-end; gap: 8px; pointer-events: none; opacity: 0; transform: translate(var(--wx, 0), var(--wy, 0)); transition: opacity .45s ease; }
+.film-who.placed { transition: opacity .45s ease, transform .6s cubic-bezier(.2, .7, .2, 1); }
+.film-who.on { opacity: 1; }
+.film-who.al-left { align-items: flex-start; }
+.film-who:empty { display: none; }
 .film-who.on .fw-card { pointer-events: auto; }
 .fw-card { position: relative; display: flex; align-items: center; gap: 10px; padding: 5px 14px 5px 5px; border-radius: 999px; border: 1px solid color-mix(in srgb, #f0b45a 38%, transparent); background: rgba(7, 10, 19, .82); backdrop-filter: blur(6px); color: inherit; font: inherit; text-align: left; cursor: pointer; transition: border-color .3s, box-shadow .3s; }
 .fw-card:hover, .fw-card:focus-visible { border-color: #f0b45a; box-shadow: 0 0 22px -6px #f0b45a; outline: none; }
@@ -333,6 +336,15 @@
 .fw-id i { font: 500 clamp(9px, .95cqw, 11px) var(--font-mono); font-style: normal; letter-spacing: .06em; color: var(--text-3); margin-top: 2px; }
 .fw-pop { position: absolute; right: 0; top: calc(100% + 8px); width: max-content; max-width: 260px; display: flex; flex-direction: column; gap: 4px; padding: 10px 12px; border-radius: 8px; border: 1px solid color-mix(in srgb, #f0b45a 40%, transparent); background: rgba(7, 10, 19, .94); box-shadow: 0 10px 30px -10px #000; opacity: 0; transform: translateY(-4px); pointer-events: none; transition: opacity .25s, transform .25s; }
 .fw-card:hover .fw-pop, .fw-card:focus-visible .fw-pop { opacity: 1; transform: none; }
+.film-who.al-left .fw-pop { right: auto; left: 0; }
+.film-who.up .fw-pop { top: auto; bottom: calc(100% + 8px); transform: translateY(4px); }
+.film-who.up .fw-card:hover .fw-pop, .film-who.up .fw-card:focus-visible .fw-pop { transform: none; }
+/* tight frames: portrait-only badge, name in the hover card */
+.film-who.mini .fw-card { padding: 4px; gap: 0; }
+.film-who.mini .fw-id { display: none; }
+.fw-pname { display: none; font: 400 15px var(--font-display); color: #f2f4fb; }
+.fw-pname i { white-space: nowrap; font: 500 10.5px var(--font-mono); font-style: normal; color: var(--text-3); margin-left: 6px; letter-spacing: .05em; }
+.film-who.mini .fw-pname { display: block; }
 .fw-title { font-size: 13.5px; color: var(--text-1, #e6e9f2); }
 .fw-place { font: 500 10.5px var(--font-mono); letter-spacing: .05em; color: var(--text-3); }
 .fw-open { display: inline-flex; align-items: center; gap: 5px; margin-top: 3px; font: 600 10.5px var(--font-mono); letter-spacing: .12em; text-transform: uppercase; color: #f0b45a; }

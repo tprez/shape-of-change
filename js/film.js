@@ -351,7 +351,7 @@ function Player(host, film, L) {
     }
     /* what is on screen: canvas ink (1) and overlay text, titles, equations, labels (2), on a coarse grid.
        cost(x, y, w, h) scores how much a box at stage coordinates would cover. */
-    function occGrid(s, tEnd, extra) {
+    function occGrid(s, tEnd, extra, tight) {   // tight: mark each board line's own text rather than the whole board
       const W = stage.clientWidth, H = stage.clientHeight, cw = W / GX, chh = H / GY;
       const occ = new Uint8Array(GX * GY);
       // ink already drawn on the canvas (curves, surfaces, shapes); faint grid lines stay below the threshold
@@ -371,7 +371,9 @@ function Player(host, film, L) {
       for (const o of sceneNodes) {
         const showing = +(o.n.style.opacity || 0) > 0.05;
         const soon = o.kind === 'line' ? o.it.at <= tEnd : o.kind !== 'title' && vis(o.it, tEnd) > 0.05;
-        if (showing || soon || o.kind === 'title') mark((o.kind === 'line' && o.n.closest('.fo-board')) ? o.n.closest('.fo-board').getBoundingClientRect() : o.n.getBoundingClientRect(), 10);
+        if (!(showing || soon || o.kind === 'title')) continue;
+        if (o.kind === 'line' && tight) { const b = o.n.closest('.fo-board'); for (const el of b ? b.children : [o.n]) { const rg = document.createRange(); rg.selectNodeContents(el); const r = rg.getBoundingClientRect(); if (r.width) mark(r, 10); } }
+        else mark((o.kind === 'line' && o.n.closest('.fo-board')) ? o.n.closest('.fo-board').getBoundingClientRect() : o.n.getBoundingClientRect(), 10);
       }
       mark(chapEl.getBoundingClientRect(), 8);
       for (const el of extra) if (el) mark(el.getBoundingClientRect(), 8);
@@ -678,17 +680,18 @@ function Player(host, film, L) {
     const s = curScene; if (!s || !whoKey) return;
     const tEnd = capIdx >= 0 ? caps[capIdx].end - s.start : 0;
     const sp = capEl.firstElementChild, capSpan = prefs.cc && sp && sp.textContent.trim() ? sp : null;
-    const { cost, W, H } = occGrid(s, tEnd, [capSpan]);
+    const { cost, W, H } = occGrid(s, tEnd, [capSpan], true);
     if (!force && whoPos && cost(whoPos.x, whoPos.y, whoPos.w, whoPos.h) === 0) return;
     const sr = stage.getBoundingClientRect(), pad = Math.max(10, W * 0.014), chipB = chapEl.getBoundingClientRect().bottom - sr.top;
     let best = null;
     for (const mini of [false, true]) {
       whoEl.classList.toggle('mini', mini);
       const w = whoEl.offsetWidth, h = whoEl.offsetHeight;
-      const spots = [[W - w - pad, pad], [W - w - pad, H - h - pad], [pad, chipB + 8], [pad, H - h - pad], [W - w - pad, (H - h) / 2], [pad, (H - h) / 2], [(W - w) / 2, pad], [(W - w) / 2, H - h - pad]];
+      const spots = [[W - w - pad, pad], [W - w - pad, H - h - pad], [pad, chipB + 8], [pad, H - h - pad], [W - w - pad, (H - h) / 2], [pad, (H - h) / 2], [(W - w) / 2, pad], [(W - w) / 2, H - h - pad], [W * 0.75 - w / 2, pad], [W * 0.75 - w / 2, H - h - pad], [W * 0.25 - w / 2, chipB + 8], [W * 0.25 - w / 2, H - h - pad]].filter(([x]) => x >= pad - 1 && x + w <= W - pad + 1);
       spots.forEach(([x, y], k) => { const c = cost(x, y, w, h), sc = c * 10 + k * 0.5 + (mini ? 4 : 0); if (!best || sc < best.sc) best = { sc, c, x, y, w, h, mini }; });
-      if (best.c === 0 && !best.mini) break;
+      if (best && best.c === 0 && !best.mini) break;
     }
+    if (!best) return;
     whoEl.classList.toggle('mini', best.mini);
     whoEl.classList.toggle('al-left', best.x + best.w / 2 < W / 2);
     whoEl.classList.toggle('up', best.y + best.h / 2 > H / 2);
