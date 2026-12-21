@@ -111,7 +111,7 @@ import { CJ, R } from '../core.js';
           [11, R`Chop the square into four small squares. On each, build a box as tall as the surface at its center.`],
           [17, R`Four boxes give a volume of $11$. Sixteen thinner boxes give $10.75$.`],
           [22.5, R`Sixty-four boxes give $10.6875$. The sums are settling down toward one number.`],
-          [27.5, R`In the limit, the sum of height times $\Delta A$ becomes the double integral $\iint_R f(x,y)\,dA$.`, "In the limit, the sum of height times delta A becomes the double integral of f over R."],
+          [27.5, R`In the limit, the sum of height times $\Delta A$ becomes the double integral $\iint_R f(x,y)\,dA$.`, "In the limit, the sum of height times delta ay becomes the double integral of f over R."],
           [32, R`Here the exact volume is $\dfrac{32}{3} \approx 10.667$.`],
         ],
         items: [
@@ -137,7 +137,7 @@ import { CJ, R } from '../core.js';
         captions: [
           [0, R`How do we get $\dfrac{32}{3}$ without boxes? Slice the solid like a loaf of bread.`],
           [5, R`Freeze $x$. The slice at that $x$ is a flat region under $z = f(x,y)$, with $y$ running from $0$ to $2$.`],
-          [11, R`Its area is $A(x) = \int_0^2 f(x,y)\,dy$, an ordinary single integral with $x$ held constant.`, "Its area, A of x, is the integral of f in y from 0 to 2: an ordinary single integral with x held constant."],
+          [11, R`Its area is $A(x) = \int_0^2 f(x,y)\,dy$, an ordinary single integral with $x$ held constant.`, "Its area, ay of x, is the integral of f in y from 0 to 2: an ordinary single integral with x held constant."],
           [16.5, R`At $x = 1$, the slice has area $A(1) = \dfrac{17}{3}$.`],
           [21, R`Slice area times thickness, added up across: $V = \int_0^2 A(x)\,dx$.`],
           [26, R`Fubini’s theorem: on a rectangle you may slice either way, $x$ first or $y$ first, and get the same volume.`],
@@ -306,7 +306,7 @@ import { CJ, R } from '../core.js';
         ],
         captions: [
           [0, R`Use spherical coordinates to find the volume of a ball of radius $a$.`],
-          [4.5, R`The ball is $0 \le \rho \le a$, $0 \le \varphi \le \pi$, $0 \le \theta \le 2\pi$: constant limits, like a box.`, "The ball is rho from 0 to a, phi from 0 to pi, theta from 0 to 2 pi: constant limits, like a box."],
+          [4.5, R`The ball is $0 \le \rho \le a$, $0 \le \varphi \le \pi$, $0 \le \theta \le 2\pi$: constant limits, like a box.`, "The ball is rho from 0 to ay, phi from 0 to pi, theta from 0 to 2 pi: constant limits, like a box."],
           [10, R`The limits are constants and the integrand is a product, so the three integrals separate.`],
           [14.5, R`They give $\dfrac{a^3}{3}$, then $2$, then $2\pi$.`],
           [18.5, R`Multiply: $V = \dfrac43\pi a^3$. The formula from geometry class, now derived.`],
