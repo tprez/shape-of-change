@@ -68,6 +68,14 @@ const P = {
     if (f.done && !was) { S.xp += 15; bumpStreak(); }
     save(); return f.done && !was;
   },
+  /* remembered check-in results per film: { questionIndex: 'right' | 'wrong' | 'skipped' } (latest answer wins; a skip never hides an answer) */
+  filmMark(lessonId, i, st) {
+    S.films = S.films || {};
+    const f = S.films[lessonId] || (S.films[lessonId] = { best: 0, done: false });
+    f.marks = f.marks || {};
+    if (st === 'skipped' && f.marks[i]) return;
+    f.marks[i] = st; save();
+  },
   lessonTest(lessonId) { return S.tests['lesson:' + lessonId] || null; },
   setStats(lessonId, set, n) { let ok = 0, assist = 0; for (let i = 0; i < n; i++) { const r = S.solved[`${lessonId}:${set}:${i}`]; if (r === 'ok') ok++; else if (r === 'assist') assist++; } return { ok, assist, done: ok + assist, total: n }; },
   /* 'complete' when every Checkpoint problem is solved; 'progress' once any problem is attempted; else 'new' */

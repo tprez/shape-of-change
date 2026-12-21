@@ -717,7 +717,10 @@ function Player(host, film, L) {
 
   /* ---------- check-in questions ---------- */
   // check-in marks on the timeline show how each one went
-  function syncMarks() { bar.querySelectorAll('.fb-qmark').forEach(m => { const st = qs[+m.dataset.q].state; m.className = 'fb-qmark' + (st ? ' ' + st : ''); }); }
+  const savedMarks = Object.assign({}, (Progress.film(L.id) || {}).marks);
+  function syncMarks() { bar.querySelectorAll('.fb-qmark').forEach(m => { const i = +m.dataset.q, st = qs[i].state || savedMarks[i]; m.className = 'fb-qmark' + (st ? ' ' + st : ''); }); }
+  syncMarks(); // show results remembered from earlier visits
+  function remember(q) { const i = qs.indexOf(q); if (q.state === 'skipped' && savedMarks[i]) return; savedMarks[i] = q.state; Progress.filmMark(L.id, i, q.state); }
   function ask(q) {
     pause();
     const n = qs.indexOf(q) + 1;
@@ -732,7 +735,7 @@ function Player(host, film, L) {
     { const ch = $('.fq-choices', qEl); if (ch && q.choices.every(c => String(c).replace(/<[^>]+>|\$|\\[a-z]+/gi, '').length <= 26)) ch.classList.add('two'); }
     const fb = $('.fq-fb', qEl), go = $('.fq-go', qEl);
     const done = (ok, picked) => {
-      q.state = ok ? 'right' : 'wrong'; syncMarks();
+      q.state = ok ? 'right' : 'wrong'; remember(q); syncMarks();
       fb.hidden = false; fb.className = 'fq-fb ' + (ok ? 'ok' : 'bad');
       const ans = q.type === 'mc' ? q.choices[q.answer] : `$${q.answerTex || q.answer}$`;
       fb.innerHTML = `<b>${ok ? 'Right.' : 'Not quite.'}</b> ${ok ? '' : `The answer is ${ans}. `}${q.explain || ''}`;
@@ -752,7 +755,7 @@ function Player(host, film, L) {
       };
       chk.onclick = check; inp.onkeydown = e => { if (e.key === 'Enter') check(); e.stopPropagation(); };
     }
-    $('.fq-skip', qEl).onclick = () => { q.state = 'skipped'; syncMarks(); closeQ(); play(); };
+    $('.fq-skip', qEl).onclick = () => { q.state = 'skipped'; remember(q); syncMarks(); closeQ(); play(); };
     go.onclick = () => { closeQ(); play(); };
     $('.fq-rewind', qEl).onclick = () => { const s = scenes[q.scene]; closeQ(); q.state = null; syncMarks(); seek(s.start); play(); };
   }
