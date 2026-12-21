@@ -5,6 +5,7 @@ function speakable(html, say) {
   if (say) return say;
   let s = String(html).replace(/<[^>]+>/g, ' ').replace(/&amp;/g, 'and').replace(/&lt;/g, ' less than ').replace(/&gt;/g, ' greater than ').replace(/&nbsp;/g, ' ');
   s = s.replace(/\$\$?([^$]+)\$\$?/g, (m, tex) => ' ' + texSay(tex) + ' ');
+  s = s.replace(/[’‘ʼ]/g, "'").replace(/[“”]/g, '"');   // curly quotes trip the TTS (doesn’t → gibberish)
   s = s.replace(/\bvs\.?/g, 'versus').replace(/\be\.g\./g, 'for example').replace(/\bi\.e\./g, 'that is').replace(/—/g, ', ').replace(/–/g, ' to ');
   return s.replace(/\s+([,.;:?!])/g, '$1').replace(/,+([.;:?!,])/g, '$1').replace(/\s+/g, ' ').trim();
 }
