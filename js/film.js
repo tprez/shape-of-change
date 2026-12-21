@@ -234,10 +234,10 @@ function Player(host, film, L) {
 
   const bar = mk('div', 'film-bar');
   bar.innerHTML = `<button class="fb-btn fb-play" title="Play / pause (space)">${Icon('play', { size: 18 })}</button>
-      <div class="fb-more"><span class="fb-time">0:00 / ${fmt(PACE.realLen)}</span>
+      <div class="fb-more fb-more-l"><span class="fb-time">0:00 / ${fmt(PACE.realLen)}</span></div>
       <div class="fb-track"><div class="fb-chapters">${scenes.map(s => `<i style="left:${s.start / TOTAL * 100}%;width:${s.dur / TOTAL * 100}%" data-title="${esc(s.title || '')}"></i>`).join('')}</div>
         <div class="fb-fill"></div>${qs.map((q, i) => `<b class="fb-qmark" data-q="${i}" style="left:${q.T / TOTAL * 100}%"></b>`).join('')}<div class="fb-knob"></div><div class="fb-tip" hidden></div></div>
-      <button class="fb-btn fb-tog fb-step" title="Step mode: each beat waits for Space or a click, like a slideshow (s)">${Icon('arrow', { size: 15 })}<span>Step</span></button>
+      <div class="fb-more fb-more-r"><button class="fb-btn fb-tog fb-step" title="Step mode: each beat waits for Space or a click, like a slideshow (s)">${Icon('arrow', { size: 15 })}<span>Step</span></button>
       <span class="fb-ccwrap"><button class="fb-btn fb-tog fb-cc" title="Captions (c)">CC</button>
         <div class="fb-ccmenu" hidden><div class="kicker">Captions</div>
           <div class="fc-row"><span>Size</span><div class="fc-seg fc-size">${[[0.85, 'S'], [1, 'M'], [1.2, 'L'], [1.4, 'XL']].map(([v, l]) => `<button data-v="${v}">${l}</button>`).join('')}</div></div>
@@ -250,11 +250,12 @@ function Player(host, film, L) {
       <button class="fb-btn fb-tog fb-tr" title="Transcript">${Icon('book', { size: 16 })}</button>
       <button class="fb-btn fb-fs" title="Full screen (f)">${Icon('expand', { size: 16 })}</button>`;
   // everything but play, check-ins, transcript and full screen hides behind the play button until you reach for it
-  { let t = 0; const open = () => { clearTimeout(t); bar.classList.add('more-open'); },
-      close = () => { clearTimeout(t); t = setTimeout(() => { if (!bar.querySelector('.fb-ccmenu:not([hidden]), .fb-vmenu:not([hidden])') && !bar.matches(':focus-within')) bar.classList.remove('more-open'); }, 1400); };
+  // the timeline always stays; it gives up width while the extras are out
+  { let t = 0, t2 = 0; const open = () => { clearTimeout(t); if (bar.classList.contains('more-open')) return; bar.classList.add('more-open'); clearTimeout(t2); t2 = setTimeout(() => bar.classList.add('more-done'), 420); },
+      close = () => { clearTimeout(t); t = setTimeout(() => { if (!bar.querySelector('.fb-ccmenu:not([hidden]), .fb-vmenu:not([hidden])') && !bar.matches(':focus-within')) { clearTimeout(t2); bar.classList.remove('more-open', 'more-done'); } }, 1400); };
     bar.querySelector('.fb-play').addEventListener('pointerenter', open);
     bar.querySelector('.fb-play').addEventListener('focus', open);
-    bar.querySelector('.fb-more').addEventListener('pointerenter', () => { if (bar.classList.contains('more-open')) open(); });
+    bar.querySelectorAll('.fb-more, .fb-track').forEach(m => m.addEventListener('pointerenter', () => { if (bar.classList.contains('more-open')) clearTimeout(t); }));
     bar.addEventListener('pointerleave', close); bar.addEventListener('focusout', close); }
   const side = mk('aside', 'film-side');
   side.innerHTML = `<div class="fs-head"><span class="kicker">Chapters</span></div><ol class="fs-chapters">${scenes.map(s => `<li data-s="${s.i}"><span class="n">${String(s.i + 1).padStart(2, '0')}</span><span class="t">${esc(s.title || 'Scene ' + (s.i + 1))}</span><span class="d">${fmt(s.dur)}</span></li>`).join('')}</ol>

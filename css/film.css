@@ -291,9 +291,13 @@
 .film-keys { margin: 10px 0 0; animation: fade .3s; }
 .film-keys[hidden] { display: none; }
 
-/* ---------- control bar: extras slide out from behind the play button ---------- */
-.fb-more { flex: 1; min-width: 0; display: flex; align-items: center; gap: 6px; opacity: 0; visibility: hidden; transform: translateX(-18px);
-  transition: opacity .35s ease, transform .35s ease, visibility 0s linear .35s; }
-.film-bar.more-open .fb-more { opacity: 1; visibility: visible; transform: none; transition: opacity .35s ease, transform .35s ease, visibility 0s; }
+/* ---------- control bar: extras slide out from behind the play button; the timeline shrinks to make room ---------- */
+.fb-more { display: flex; align-items: center; gap: 6px; flex: 0 0 auto; max-width: 0; overflow: hidden; opacity: 0; visibility: hidden;
+  transition: max-width .4s cubic-bezier(.3,.7,.2,1), opacity .3s ease, visibility 0s linear .4s; }
+.film-bar.more-open .fb-more { opacity: 1; visibility: visible; transition: max-width .4s cubic-bezier(.3,.7,.2,1), opacity .35s ease .05s, visibility 0s; }
+.film-bar.more-open .fb-more-l { max-width: 110px; }
+.film-bar.more-open .fb-more-r { max-width: 420px; }
+.film-bar.more-done .fb-more { overflow: visible; }   /* menus can pop out once fully open */
 .film-bar .fb-play { position: relative; z-index: 1; }
-@media (hover: none) { .fb-more { opacity: 1; visibility: visible; transform: none; } }
+.film-bar .fb-track { transition: margin .4s; }
+@media (hover: none) { .fb-more { max-width: none; opacity: 1; visibility: visible; overflow: visible; } }
