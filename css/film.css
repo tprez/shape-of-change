@@ -276,3 +276,24 @@
 .fb-qmark.right { background: var(--good); box-shadow: 0 0 6px var(--good); }
 .fb-qmark.wrong { background: var(--red); }
 .fb-qmark.skipped { background: var(--text-3); opacity: .7; }
+
+/* ---------- step mode wait: border first, then a tiny hint ---------- */
+.film-stepring { position: absolute; inset: 0; z-index: 6; pointer-events: none; border-radius: inherit;
+  box-shadow: inset 0 0 0 1px var(--uc), inset 0 0 24px -12px var(--uc); opacity: 0; transition: opacity .9s ease; }
+.film-stage.step-wait .film-stepring { opacity: .75; }
+.film-stephint { gap: 7px; padding: 5px 9px; animation: fade .6s ease; }
+.film-stephint kbd { padding: 0 6px; }
+
+/* ---------- Controls button: keyboard shortcuts on demand ---------- */
+.film-ctlbtn { margin: 14px 0 0; display: inline-flex; align-items: center; gap: 7px; background: none; border: 1px solid var(--line-2); border-radius: 6px;
+  color: var(--text-3); font: 500 10.5px var(--font-mono); letter-spacing: .12em; text-transform: uppercase; padding: 6px 10px; cursor: pointer; transition: color .25s, border-color .25s; }
+.film-ctlbtn:hover, .film-ctlbtn.on { color: var(--text); border-color: var(--uc); }
+.film-keys { margin: 10px 0 0; animation: fade .3s; }
+.film-keys[hidden] { display: none; }
+
+/* ---------- control bar: extras slide out from behind the play button ---------- */
+.fb-more { flex: 1; min-width: 0; display: flex; align-items: center; gap: 6px; opacity: 0; visibility: hidden; transform: translateX(-18px);
+  transition: opacity .35s ease, transform .35s ease, visibility 0s linear .35s; }
+.film-bar.more-open .fb-more { opacity: 1; visibility: visible; transform: none; transition: opacity .35s ease, transform .35s ease, visibility 0s; }
+.film-bar .fb-play { position: relative; z-index: 1; }
+@media (hover: none) { .fb-more { opacity: 1; visibility: visible; transform: none; } }

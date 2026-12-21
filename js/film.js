@@ -225,19 +225,19 @@ function Player(host, film, L) {
   const capEl = mk('div', 'film-cap');
   const chapEl = mk('div', 'film-chip');
   const qEl = mk('div', 'film-q'); qEl.hidden = true;
-  const stepHint = mk('div', 'film-stephint', `<kbd>Space</kbd> or click to continue <span>←  back · →  next</span>`); stepHint.hidden = true;
+  const stepHint = mk('div', 'film-stephint', `<kbd>Space</kbd> next`); stepHint.hidden = true;
+  const stepRing = mk('div', 'film-stepring');   // thin accent border that fades in while a beat waits
   const bigPlay = mk('button', 'film-bigplay', Icon('play', { size: 34 }) + '<span>Play the lesson</span>');
   const endEl = mk('div', 'film-end'); endEl.hidden = true;
   const keyEl = mk('div', 'film-key', `<span class="fk-tag">${Icon('target', { size: 14 })}Key idea</span><b class="fk-label"></b>`);
-  stage.append(cv2, cv3, ovl, keyEl, chapEl, capEl, stepHint, qEl, endEl, bigPlay);
+  stage.append(cv2, cv3, ovl, keyEl, chapEl, capEl, stepRing, stepHint, qEl, endEl, bigPlay);
 
   const bar = mk('div', 'film-bar');
   bar.innerHTML = `<button class="fb-btn fb-play" title="Play / pause (space)">${Icon('play', { size: 18 })}</button>
-      <span class="fb-time">0:00 / ${fmt(PACE.realLen)}</span>
+      <div class="fb-more"><span class="fb-time">0:00 / ${fmt(PACE.realLen)}</span>
       <div class="fb-track"><div class="fb-chapters">${scenes.map(s => `<i style="left:${s.start / TOTAL * 100}%;width:${s.dur / TOTAL * 100}%" data-title="${esc(s.title || '')}"></i>`).join('')}</div>
         <div class="fb-fill"></div>${qs.map((q, i) => `<b class="fb-qmark" data-q="${i}" style="left:${q.T / TOTAL * 100}%"></b>`).join('')}<div class="fb-knob"></div><div class="fb-tip" hidden></div></div>
       <button class="fb-btn fb-tog fb-step" title="Step mode: each beat waits for Space or a click, like a slideshow (s)">${Icon('arrow', { size: 15 })}<span>Step</span></button>
-      <button class="fb-btn fb-tog fb-q" title="Pause for check-in questions">${Icon('target', { size: 16 })}<span>Check-ins</span></button>
       <span class="fb-ccwrap"><button class="fb-btn fb-tog fb-cc" title="Captions (c)">CC</button>
         <div class="fb-ccmenu" hidden><div class="kicker">Captions</div>
           <div class="fc-row"><span>Size</span><div class="fc-seg fc-size">${[[0.85, 'S'], [1, 'M'], [1.2, 'L'], [1.4, 'XL']].map(([v, l]) => `<button data-v="${v}">${l}</button>`).join('')}</div></div>
@@ -245,9 +245,17 @@ function Player(host, film, L) {
           <p class="fv-tip fc-tip"></p></div></span>
       <span class="fb-vwrap"><button class="fb-btn fb-tog fb-voice" title="Voiceover (n)">${Icon('wave', { size: 16 })}<span>Voiceover</span></button><button class="fb-btn fb-vset" title="Voice settings">${Icon('menu', { size: 14 })}</button>
         <div class="fb-vmenu" hidden><div class="kicker">Voiceover</div><label>Voice<select class="fv-voice"></select></label><label>Pace <input type="range" class="fv-rate" min="0.8" max="1.3" step="0.05"><span class="fv-rv"></span></label><button class="btn fv-test">${Icon('play', { size: 13 })} Test voice</button><p class="fv-tip fv-rec"></p><p class="fv-tip">The voice picked above reads any line without a recording.</p></div></span>
-      <button class="fb-btn fb-speed" title="Playback speed">1×</button>
+      <button class="fb-btn fb-speed" title="Playback speed">1×</button></div>
+      <button class="fb-btn fb-tog fb-q" title="Pause for check-in questions">${Icon('target', { size: 16 })}<span>Check-ins</span></button>
       <button class="fb-btn fb-tog fb-tr" title="Transcript">${Icon('book', { size: 16 })}</button>
       <button class="fb-btn fb-fs" title="Full screen (f)">${Icon('expand', { size: 16 })}</button>`;
+  // everything but play, check-ins, transcript and full screen hides behind the play button until you reach for it
+  { let t = 0; const open = () => { clearTimeout(t); bar.classList.add('more-open'); },
+      close = () => { clearTimeout(t); t = setTimeout(() => { if (!bar.querySelector('.fb-ccmenu:not([hidden]), .fb-vmenu:not([hidden])') && !bar.matches(':focus-within')) bar.classList.remove('more-open'); }, 1400); };
+    bar.querySelector('.fb-play').addEventListener('pointerenter', open);
+    bar.querySelector('.fb-play').addEventListener('focus', open);
+    bar.querySelector('.fb-more').addEventListener('pointerenter', () => { if (bar.classList.contains('more-open')) open(); });
+    bar.addEventListener('pointerleave', close); bar.addEventListener('focusout', close); }
   const side = mk('aside', 'film-side');
   side.innerHTML = `<div class="fs-head"><span class="kicker">Chapters</span></div><ol class="fs-chapters">${scenes.map(s => `<li data-s="${s.i}"><span class="n">${String(s.i + 1).padStart(2, '0')}</span><span class="t">${esc(s.title || 'Scene ' + (s.i + 1))}</span><span class="d">${fmt(s.dur)}</span></li>`).join('')}</ol>
       <div class="fs-head fs-trh"><span class="kicker">Transcript</span></div><div class="fs-transcript">${caps.map((c, i) => `<p data-c="${i}"><span class="ts">${fmt(c.t)}</span><span>${c.html}</span></p>`).join('')}</div>`;
@@ -266,6 +274,9 @@ function Player(host, film, L) {
   /* state */
   let T = 0, playing = false, raf = 0, lastNow = 0, curScene = null, sceneNodes = [], capIdx = -1, ended = false, lastSave = 0;
   let speaking = false, holdUntil = 0, held = false, started = false;
+  // stepHeldIdx: the line step mode already paused after (so it pauses once per line)
+  // spokenMax: lines up to this index have been narrated in full, so nothing makes them replay unless you go back
+  let stepHeldIdx = -1, spokenMax = -1, hintTimer = 0;
   let dwellIdx = -1, dwell = 0, keyHold = 0, slowUntil = -1;
   const capAt = t => { for (let k = caps.length - 1; k >= 0; k--) if (caps[k].t <= t + 1e-6) return t < caps[k].end ? k : -1; return -1; };
 
@@ -596,7 +607,7 @@ function Player(host, film, L) {
       if (Terms) Terms.hide();
       side.querySelectorAll('.fs-transcript p').forEach(p => p.classList.toggle('on', +p.dataset.c === ci));
       const on = side.querySelector('.fs-transcript p.on'); if (on && side.classList.contains('show-tr')) on.scrollIntoView({ block: 'nearest' });
-      if (ci >= 0 && prefs.narrate && playing) speak(caps[ci].html, caps[ci].say);
+      if (ci > spokenMax && prefs.narrate && playing) speak(caps[ci].html, caps[ci].say);
     }
     capEl.classList.toggle('off', !prefs.cc || ci < 0);
     placeOverlay(s, t);   // after captions, so the safe area knows where the caption sits
@@ -619,27 +630,29 @@ function Player(host, film, L) {
     if ('speechSynthesis' in window) speechSynthesis.cancel();
     speaking = false;
   }
-  function speakBrowser(text, seq) {
+  function speakBrowser(text, seq, done) {
     if (!('speechSynthesis' in window)) { speaking = false; return; }
     const u = new SpeechSynthesisUtterance(text);
     const v = pickVoice(); if (v) { u.voice = v; u.lang = v.lang; }
     u.rate = Math.min(1.8, (prefs.rate || 1) * prefs.speed); u.pitch = 1;
-    u.onend = u.onerror = () => { if (seq === speakSeq) speaking = false; };
+    u.onend = () => done ? done() : (seq === speakSeq && (speaking = false));
+    u.onerror = () => { if (seq === speakSeq) speaking = false; };
     speechSynthesis.speak(u);
   }
   function speak(html, say) {
     stopSpeech();
-    const text = speakable(html, say), seq = speakSeq, key = clipFor(text);
+    const text = speakable(html, say), seq = speakSeq, key = clipFor(text), idx = capIdx;
+    const done = () => { if (seq === speakSeq) { speaking = false; if (idx >= 0 && caps[idx] && speakable(caps[idx].html, caps[idx].say) === text) spokenMax = Math.max(spokenMax, idx); } };
     if (!text) return;
     speaking = true; holdUntil = performance.now() + 15000;
     if (key) {
       const a = audio = new Audio(`${import.meta.env.BASE_URL}audio/vo/${key}.mp3`);
       a.playbackRate = Math.min(2, (prefs.rate || 1) * prefs.speed);
       holdUntil = performance.now() + ((VO.clips[key] || 8) / a.playbackRate + 4) * 1000;
-      a.onended = () => { if (seq === speakSeq) { speaking = false; audio = null; } };
-      a.onerror = () => { if (seq === speakSeq) { audio = null; speakBrowser(text, seq); } };   // file missing → built-in voice
-      a.play().catch(() => { if (seq === speakSeq && audio === a) { audio = null; speakBrowser(text, seq); } });
-    } else speakBrowser(text, seq);
+      a.onended = () => { if (seq === speakSeq) audio = null; done(); };
+      a.onerror = () => { if (seq === speakSeq) { audio = null; speakBrowser(text, seq, done); } };   // file missing → built-in voice
+      a.play().catch(() => { if (seq === speakSeq && audio === a) { audio = null; speakBrowser(text, seq, done); } });
+    } else speakBrowser(text, seq, done);
   }
 
   /* ---------- playback ---------- */
@@ -654,10 +667,11 @@ function Player(host, film, L) {
     if (pc && pc.hold > 0 && next >= caps[ci].end - 1e-3 && dwell < pc.hold) { next = caps[ci].end - 1e-3; dwell += realDt; }
     // narration: hold at the end of a caption until the voice finishes
     if (prefs.narrate && speaking && capIdx >= 0 && next >= caps[capIdx].end && performance.now() < holdUntil) next = caps[capIdx].end - 1e-3;
+    if (next < T) next = T;   // holds stop time; they never step it backwards (that re-triggered the previous line)
     // step mode: finish this beat's animation, then wait for the viewer
-    if (prefs.step && !(prefs.narrate && speaking) && capIdx >= 0 && T < caps[capIdx].end - 2e-3 && next >= caps[capIdx].end - 2e-3) {
+    if (prefs.step && !(prefs.narrate && speaking) && capIdx >= 0 && stepHeldIdx !== capIdx && next >= caps[capIdx].end - 2e-3) {
       const q = prefs.questions && qs.find(q => !q.state && q.T > T - 1e-6 && q.T <= caps[capIdx].end);
-      if (!q) { T = caps[capIdx].end - 2e-3; render(); hold(); return; }
+      if (!q) { stepHeldIdx = capIdx; T = Math.max(T, caps[capIdx].end - 2e-3); render(); hold(); return; }
     }
     // key moments: a short breather before a hard idea
     if (keyHold > 0) { keyHold -= realDt; if (keyHold > 0) { raf = requestAnimationFrame(tick); return; } stage.classList.remove('key-on'); slowUntil = T + 6; }
@@ -676,14 +690,19 @@ function Player(host, film, L) {
     raf = requestAnimationFrame(tick);
   }
   function hold() {
-    held = true; pause(); stepHint.hidden = false;
-    if (T >= TOTAL - 0.01) { stepHint.hidden = true; finish(); }
+    held = true; pause();
+    if (T >= TOTAL - 0.01) { unhold(); finish(); return; }
+    stage.classList.add('step-wait');   // the border fades in first; the hint only if the viewer is still waiting
+    clearTimeout(hintTimer); hintTimer = setTimeout(() => { if (held) stepHint.hidden = false; }, 3000);
+  }
+  function unhold() {
+    held = false; stepHint.hidden = true; clearTimeout(hintTimer); stage.classList.remove('step-wait');
   }
   /* step mode: move to the start of the next beat (or finish the current one first) */
   function stepNext() {
     if (!qEl.hidden) return;
-    if (held) { held = false; stepHint.hidden = true; const c = caps[capIdx]; T = Math.min(TOTAL - 1e-3, (c ? c.end : T) + 2e-3); capIdx = -2; render(); play(); return; }
-    if (playing && capIdx >= 0) { T = caps[capIdx].end - 2e-3; render(); hold(); return; }
+    if (held) { unhold(); const c = caps[capIdx]; T = Math.min(TOTAL - 1e-3, (c ? c.end : T) + 2e-3); capIdx = -2; render(); play(); return; }
+    if (playing && capIdx >= 0) { stepHeldIdx = capIdx; spokenMax = Math.max(spokenMax, capIdx); T = Math.max(T, caps[capIdx].end - 2e-3); render(); hold(); return; }
     play();
   }
   function stepBack() {
@@ -699,7 +718,7 @@ function Player(host, film, L) {
     playing = true; started = true; bigPlay.hidden = true; shell.classList.add('playing');
     $('.fb-play', bar).innerHTML = Icon('pause', { size: 18 });
     lastNow = performance.now(); if (!raf) raf = requestAnimationFrame(tick);
-    if (prefs.narrate && capIdx >= 0) speak(caps[capIdx].html, caps[capIdx].say);
+    if (prefs.narrate && capIdx > spokenMax) speak(caps[capIdx].html, caps[capIdx].say);
   }
   function pause() {
     playing = false; shell.classList.remove('playing');
@@ -708,7 +727,7 @@ function Player(host, film, L) {
     stopSpeech();
   }
   function seek(t) {
-    T = clamp(t, 0, TOTAL - 1e-3); ended = false; endEl.hidden = true; held = false; stepHint.hidden = true; started = true; bigPlay.hidden = true;
+    T = clamp(t, 0, TOTAL - 1e-3); ended = false; endEl.hidden = true; unhold(); stepHeldIdx = -1; spokenMax = -1; started = true; bigPlay.hidden = true;
     if (!qEl.hidden) closeQ();
     capIdx = -2; stopSpeech();
     keys.forEach(k => { if (k.T >= T - 1e-6) k.passed = false; }); keyHold = 0; slowUntil = -1; stage.classList.remove('key-on');
@@ -810,7 +829,7 @@ function Player(host, film, L) {
   $('.fb-voice', bar).onclick = () => { prefs.narrate = !prefs.narrate; savePrefs(); syncToggles(); if (!prefs.narrate) stopSpeech(); else if (playing && capIdx >= 0) speak(caps[capIdx].html, caps[capIdx].say); };
   $('.fb-step', bar).onclick = () => {
     prefs.step = !prefs.step; savePrefs(); syncToggles();
-    if (!prefs.step && held) { held = false; stepHint.hidden = true; play(); }
+    if (!prefs.step && held) { unhold(); play(); }
     App.toast(prefs.step ? 'Step mode on — each beat waits for Space or a click' : 'Step mode off — the film plays continuously', 2600, 'arrow');
   };
   // voice settings menu
@@ -886,8 +905,11 @@ App.addPage('watch', {
     w.innerHTML = `<div class="film-head"><div><div class="kicker rise" style="--i:0;color:${U.color}">${U.title} · Lesson ${n} · Film</div><h1 class="rise" style="--i:1">${esc(F.title || L.title)}</h1>
         <div class="film-meta rise" style="--i:2"><span>${Icon('clock', { size: 14 })}${Math.round(total / 60)} min</span><span>${Icon('timeline', { size: 14 })}${F.scenes.length} chapters</span><span>${Icon('target', { size: 14 })}${nq} check-ins</span></div></div>
         <a class="btn rise" style="--i:2" href="#/lesson/${L.id}">${Icon('book', { size: 16 })} Read instead</a></div><div class="film-host rise" style="--i:3"></div>
-        <p class="film-keys rise" style="--i:4"><kbd>Space</kbd> play/pause <kbd>←</kbd><kbd>→</kbd> 5 s <kbd>C</kbd> captions <kbd>N</kbd> voiceover <kbd>F</kbd> full screen <kbd>S</kbd> step mode · drag 3D scenes to look around</p>`;
+        <button class="film-ctlbtn rise" style="--i:4" aria-expanded="false">${Icon('menu', { size: 13 })} Controls</button>
+        <p class="film-keys" hidden><kbd>Space</kbd> play/pause <kbd>←</kbd><kbd>→</kbd> 5 s <kbd>C</kbd> captions <kbd>N</kbd> voiceover <kbd>F</kbd> full screen <kbd>S</kbd> step mode · drag 3D scenes to look around</p>`;
     el.appendChild(w);
+    { const b = $('.film-ctlbtn', w), k = $('.film-keys', w);
+      b.onclick = () => { k.hidden = !k.hidden; b.setAttribute('aria-expanded', String(!k.hidden)); b.classList.toggle('on', !k.hidden); }; }
     const player = Player($('.film-host', w), F, L);
     window.__film = player;   // handy for debugging from the console
     return () => player.destroy();
