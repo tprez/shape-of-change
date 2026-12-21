@@ -184,7 +184,7 @@ function Player(host, film, L) {
   const U = CJ.unit(L.unit) || {};
   const UC = U.hex || '#4fe3b8';
   const col = c => c === 'u' || !c ? UC : (COLORS[c] || c);
-  const prefs = Object.assign({ cc: true, questions: true, narrate: true, speed: 1, step: false, voice: '', rate: 1 }, (() => { try { return JSON.parse(localStorage.getItem(PREF_KEY) || '{}'); } catch (e) { return {}; } })());
+  const prefs = Object.assign({ cc: true, questions: true, narrate: true, speed: 1, step: false, voice: '', rate: 1, capSize: 1, capStyle: 'simple' }, (() => { try { return JSON.parse(localStorage.getItem(PREF_KEY) || '{}'); } catch (e) { return {}; } })());
   const savePrefs = () => { try { localStorage.setItem(PREF_KEY, JSON.stringify(prefs)); } catch (e) { } };
 
   /* timeline */
@@ -238,7 +238,11 @@ function Player(host, film, L) {
         <div class="fb-fill"></div>${qs.map(q => `<b class="fb-qmark" style="left:${q.T / TOTAL * 100}%"></b>`).join('')}<div class="fb-knob"></div><div class="fb-tip" hidden></div></div>
       <button class="fb-btn fb-tog fb-step" title="Step mode: each beat waits for Space or a click, like a slideshow (s)">${Icon('arrow', { size: 15 })}<span>Step</span></button>
       <button class="fb-btn fb-tog fb-q" title="Pause for check-in questions">${Icon('target', { size: 16 })}<span>Check-ins</span></button>
-      <button class="fb-btn fb-tog fb-cc" title="Captions (c)">CC</button>
+      <span class="fb-ccwrap"><button class="fb-btn fb-tog fb-cc" title="Captions (c)">CC</button>
+        <div class="fb-ccmenu" hidden><div class="kicker">Captions</div>
+          <div class="fc-row"><span>Size</span><div class="fc-seg fc-size">${[[0.85, 'S'], [1, 'M'], [1.2, 'L'], [1.4, 'XL']].map(([v, l]) => `<button data-v="${v}">${l}</button>`).join('')}</div></div>
+          <div class="fc-row"><span>Style</span><div class="fc-seg fc-style"><button data-v="simple">Simple</button><button data-v="dynamic">Dynamic</button></div></div>
+          <p class="fv-tip fc-tip"></p></div></span>
       <span class="fb-vwrap"><button class="fb-btn fb-tog fb-voice" title="Voiceover (n)">${Icon('wave', { size: 16 })}<span>Voiceover</span></button><button class="fb-btn fb-vset" title="Voice settings">${Icon('menu', { size: 14 })}</button>
         <div class="fb-vmenu" hidden><div class="kicker">Voiceover</div><label>Voice<select class="fv-voice"></select></label><label>Pace <input type="range" class="fv-rate" min="0.8" max="1.3" step="0.05"><span class="fv-rv"></span></label><button class="btn fv-test">${Icon('play', { size: 13 })} Test voice</button><p class="fv-tip fv-rec"></p><p class="fv-tip">The voice picked above reads any line without a recording.</p></div></span>
       <button class="fb-btn fb-speed" title="Playback speed">1×</button>
@@ -300,9 +304,79 @@ function Player(host, film, L) {
     side.querySelectorAll('.fs-chapters li').forEach(li => li.classList.toggle('on', +li.dataset.s === s.i));
   }
   const safe = { capTop: 0, chipR: 0, chipB: 0 };
+      /* ---------- dynamic captions: find the emptiest part of the frame and set the line there ---------- */
+    let capDirty = false;
+    const occCv = document.createElement('canvas'), GX = 64, GY = 36; occCv.width = GX; occCv.height = GY;
+    const occCtx = occCv.getContext('2d', { willReadFrequently: true });
+    function applyCapPrefs() {
+      stage.style.setProperty('--cap-scale', prefs.capSize || 1);
+      stage.classList.toggle('cap-dyn', prefs.capStyle === 'dynamic');
+      if (prefs.capStyle !== 'dynamic') { capEl.style.transform = ''; capEl.style.width = ''; capEl.style.removeProperty('--cap-fit'); }
+    }
+    function placeCaption(s, ci) {
+      applyCapPrefs();
+      if (prefs.capStyle !== 'dynamic' || ci < 0 || !capEl.firstElementChild) return;
+      const W = stage.clientWidth, H = stage.clientHeight, cw = W / GX, chh = H / GY;
+      const occ = new Uint8Array(GX * GY);
+      // ink already drawn on the canvas (curves, surfaces, shapes); faint grid lines stay below the threshold
+      const src = s.kind === '3d' ? cv3 : cv2;
+      if (s.kind !== 'title' && src.width) {
+        occCtx.clearRect(0, 0, GX, GY); occCtx.drawImage(src, 0, 0, GX, GY);
+        const d = occCtx.getImageData(0, 0, GX, GY).data;
+        for (let i = 0; i < GX * GY; i++) { const m = Math.max(d[i * 4], d[i * 4 + 1], d[i * 4 + 2]) * d[i * 4 + 3] / 255; if (m > 34) occ[i] = 1; }
+      }
+      const sr = stage.getBoundingClientRect(), tEnd = caps[ci].end - s.start;
+      const mark = (r, pad) => {
+        const x0 = Math.max(0, Math.floor((r.left - sr.left - pad) / cw)), x1 = Math.min(GX - 1, Math.floor((r.right - sr.left + pad) / cw));
+        const y0 = Math.max(0, Math.floor((r.top - sr.top - pad) / chh)), y1 = Math.min(GY - 1, Math.floor((r.bottom - sr.top + pad) / chh));
+        for (let y = y0; y <= y1; y++) for (let x = x0; x <= x1; x++) occ[y * GX + x] = 2;
+      };
+      // overlays on screen now, or arriving before this line ends
+      for (const o of sceneNodes) {
+        const showing = +(o.n.style.opacity || 0) > 0.05;
+        const soon = o.kind === 'line' ? o.it.at <= tEnd : o.kind !== 'title' && vis(o.it, tEnd) > 0.05;
+        if (showing || soon || o.kind === 'title') mark((o.kind === 'line' && o.n.closest('.fo-board')) ? o.n.closest('.fo-board').getBoundingClientRect() : o.n.getBoundingClientRect(), 10);
+      }
+      mark(chapEl.getBoundingClientRect(), 8);
+      // dilate canvas ink a little so text keeps clear of lines
+      const ink = occ.slice();
+      for (let y = 0; y < GY; y++) for (let x = 0; x < GX; x++) if (ink[y * GX + x] === 1) for (let dy = -1; dy <= 1; dy++) for (let dx = -1; dx <= 1; dx++) { const X = x + dx, Y = y + dy; if (X >= 0 && Y >= 0 && X < GX && Y < GY && !occ[Y * GX + X]) occ[Y * GX + X] = 1; }
+      const cost = (x, y, w, h) => {
+        let c = 0; const x0 = Math.max(0, Math.floor(x / cw)), x1 = Math.min(GX - 1, Math.floor((x + w) / cw)), y0 = Math.max(0, Math.floor(y / chh)), y1 = Math.min(GY - 1, Math.floor((y + h) / chh));
+        for (let Y = y0; Y <= y1; Y++) for (let X = x0; X <= x1; X++) c += occ[Y * GX + X] === 2 ? 3 : occ[Y * GX + X];
+        return c;
+      };
+      const m = W * 0.04, top = (chapEl.getBoundingClientRect().bottom - sr.top) + H * 0.03, bot = H - H * 0.05;
+      // candidate areas: [x, width, vertical anchor]
+      const C = [
+        [m, W - 2 * m, 'bottom'], [m, W * 0.5, 'bottom'], [W * 0.5 - m, W * 0.5, 'bottom'],
+        [m, W - 2 * m, 'top'], [m, W * 0.48, 'top'], [W * 0.52 - m, W * 0.48, 'top'],
+        [m, W * 0.32, 'top'], [W * 0.68 - m, W * 0.32, 'top'], [m, W * 0.32, 'bottom'], [W * 0.68 - m, W * 0.32, 'bottom'],
+        [m, W * 0.32, 'middle'], [W * 0.68 - m, W * 0.32, 'middle'],
+      ];
+      let best = null;
+      for (const fit of [1, 0.88, 0.76]) {
+        capEl.style.setProperty('--cap-fit', fit);
+        C.forEach(([x, w, v], idx) => {
+          capEl.style.width = w + 'px';
+          const h = capEl.offsetHeight; if (h > H * 0.72) return;
+          const y = v === 'bottom' ? bot - h : v === 'top' ? top : (H - h) / 2;
+          if (y < top - 1 || y + h > bot + 1) return;
+          const sc = cost(x, y, w, h) * 10 + (1 - fit) * 60 + idx * 0.6 + (h / H) * 6;
+          if (!best || sc < best.sc) best = { sc, x, y, w, fit };
+        });
+        if (best && best.sc < 12) break;   // found clear space at this size
+      }
+      if (!best) best = { x: m, y: bot - 60, w: W - 2 * m, fit: 0.7 };
+      capEl.style.setProperty('--cap-fit', best.fit); capEl.style.width = best.w + 'px';
+      capEl.style.transform = `translate(${Math.round(best.x)}px, ${Math.round(best.y)}px)`;
+      capEl.classList.remove('cap-in'); void capEl.offsetWidth; capEl.classList.add('cap-in');
+    }
+    new ResizeObserver(() => { capDirty = true; }).observe(stage);
+
   function placeOverlay(s, t) {
     const W = stage.clientWidth, H = stage.clientHeight;
-    { const sr = stage.getBoundingClientRect(), sp = capEl.firstElementChild, cr = sp && sp.textContent.trim() && prefs.cc ? sp.getBoundingClientRect() : null, ch = chapEl.getBoundingClientRect();
+    { const sr = stage.getBoundingClientRect(), sp = capEl.firstElementChild, cr = sp && sp.textContent.trim() && prefs.cc && prefs.capStyle !== 'dynamic' ? sp.getBoundingClientRect() : null, ch = chapEl.getBoundingClientRect();
       safe.capTop = cr ? Math.min(cr.top - sr.top, H * 0.86) : H * 0.9; safe.chipR = ch.right - sr.left; safe.chipB = ch.bottom - sr.top; }
     for (const o of sceneNodes) {
       if (o.kind === 'title') { o.n.style.opacity = !started && T === 0 ? 1 : clamp(Math.min(t / 0.8, (s.dur - t) / 0.6)); continue; }
@@ -518,7 +592,7 @@ function Player(host, film, L) {
     const ci = caps.findIndex(c => T >= c.t && T < c.end);
     if (ci !== capIdx) {
       capIdx = ci;
-      capEl.innerHTML = ci >= 0 ? `<span>${capHtml(ci)}</span>` : '';
+      capEl.innerHTML = ci >= 0 ? `<span>${capHtml(ci)}</span>` : ''; capDirty = true;
       if (Terms) Terms.hide();
       side.querySelectorAll('.fs-transcript p').forEach(p => p.classList.toggle('on', +p.dataset.c === ci));
       const on = side.querySelector('.fs-transcript p.on'); if (on && side.classList.contains('show-tr')) on.scrollIntoView({ block: 'nearest' });
@@ -526,6 +600,7 @@ function Player(host, film, L) {
     }
     capEl.classList.toggle('off', !prefs.cc || ci < 0);
     placeOverlay(s, t);   // after captions, so the safe area knows where the caption sits
+      if (capDirty) { capDirty = false; placeCaption(s, ci); }
     // UI
     $('.fb-time', bar).textContent = `${fmt(realAt(T))} / ${fmt(PACE.realLen)}`;
     const pct = T / TOTAL * 100;
@@ -711,6 +786,19 @@ function Player(host, film, L) {
     if (prefs.step) stepNext(); else playing ? pause() : play();
   });
   $('.fb-cc', bar).onclick = () => { prefs.cc = !prefs.cc; savePrefs(); syncToggles(); render(); };
+  // caption settings: opens on hover (and keyboard focus), closes a moment after the pointer leaves
+  { const wrap = $('.fb-ccwrap', bar), menu = $('.fb-ccmenu', bar); let hideT = 0;
+    const open = () => { clearTimeout(hideT); menu.hidden = false; }, close = () => { hideT = setTimeout(() => { menu.hidden = true; }, 260); };
+    wrap.addEventListener('mouseenter', open); wrap.addEventListener('mouseleave', close);
+    wrap.addEventListener('focusin', open); wrap.addEventListener('focusout', e => { if (!wrap.contains(e.relatedTarget)) close(); });
+    const sync = () => {
+      menu.querySelectorAll('.fc-size button').forEach(b => b.classList.toggle('on', +b.dataset.v === +prefs.capSize));
+      menu.querySelectorAll('.fc-style button').forEach(b => b.classList.toggle('on', b.dataset.v === prefs.capStyle));
+      $('.fc-tip', menu).textContent = prefs.capStyle === 'dynamic' ? 'Larger lines set in the open space around the graph and formulas, never on top of them.' : 'One line along the bottom on a dark backing.';
+    };
+    menu.querySelectorAll('.fc-size button').forEach(b => b.onclick = () => { prefs.capSize = +b.dataset.v; savePrefs(); sync(); capDirty = true; render(); });
+    menu.querySelectorAll('.fc-style button').forEach(b => b.onclick = () => { prefs.capStyle = b.dataset.v; if (!prefs.cc) { prefs.cc = true; syncToggles(); } savePrefs(); sync(); capDirty = true; render(); });
+    sync(); applyCapPrefs(); }
   $('.fb-q', bar).onclick = () => { prefs.questions = !prefs.questions; savePrefs(); syncToggles(); App.toast(prefs.questions ? 'Check-in questions on' : 'Check-in questions off — the film plays straight through', 2600, 'target'); };
   $('.fb-voice', bar).onclick = () => { prefs.narrate = !prefs.narrate; savePrefs(); syncToggles(); if (!prefs.narrate) stopSpeech(); else if (playing && capIdx >= 0) speak(caps[capIdx].html, caps[capIdx].say); };
   $('.fb-step', bar).onclick = () => {

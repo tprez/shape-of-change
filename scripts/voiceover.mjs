@@ -7,6 +7,11 @@
   never calls ElevenLabs. Re-running only generates clips whose text (or voice /
   model) changed, so credits are only spent on new or edited lines.
 
+  Free local alternative: --engine=kokoro uses the Kokoro voice model on this PC (no key, no
+  credits; setup in scripts/kokoro_tts.py). Voice from KOKORO_VOICE (default am_michael),
+  KOKORO_WORKERS parallel processes (default 2).
+    node scripts/voiceover.mjs --engine=kokoro --only=limits
+
   Usage (PowerShell):
     $env:ELEVENLABS_API_KEY = "<your key>"
     node scripts/voiceover.mjs --dry-run          # list what would be generated + character count, no API calls
@@ -22,6 +27,8 @@
   The API key is read from the environment only. It is never written to any file.
 */
 import fs from 'node:fs';
+import { spawn } from 'node:child_process';
+import readline from 'node:readline';
 import path from 'node:path';
 import { fileURLToPath, pathToFileURL } from 'node:url';
 
@@ -31,8 +38,9 @@ const MANIFEST = path.join(ROOT, 'js', 'content', 'vo-manifest.json');
 
 const args = Object.fromEntries(process.argv.slice(2).map(a => { const [k, v] = a.replace(/^--/, '').split('='); return [k, v ?? true]; }));
 const KEY = process.env.ELEVENLABS_API_KEY;
-const VOICE = process.env.ELEVENLABS_VOICE_ID || 'JBFqnCBsd6RMkjVDRZzb';
-const MODEL = process.env.ELEVENLABS_MODEL || 'eleven_multilingual_v2';
+const KOKORO = args.engine === 'kokoro';
+const VOICE = KOKORO ? 'kokoro:' + (process.env.KOKORO_VOICE || 'am_michael') : (process.env.ELEVENLABS_VOICE_ID || 'JBFqnCBsd6RMkjVDRZzb');
+const MODEL = KOKORO ? 'kokoro-v1.0' + (process.env.KOKORO_SPEED && process.env.KOKORO_SPEED !== '1' ? '@' + process.env.KOKORO_SPEED : '') : (process.env.ELEVENLABS_MODEL || 'eleven_multilingual_v2');
 const CONC = Math.max(1, +(process.env.ELEVENLABS_CONCURRENCY || 2));
 const FORMAT = 'mp3_44100_128';
 
@@ -69,14 +77,14 @@ const unique = new Map(); lines.forEach(l => { if (!unique.has(l.key)) unique.se
 const todo = [...unique.values()].filter(l => args.force || !(manifest.clips[l.key] && fs.existsSync(path.join(OUT, l.key + '.mp3'))));
 const chars = todo.reduce((a, l) => a + l.text.length, 0);
 console.log(`${Object.keys(CJ.films).length} films · ${lines.length} caption lines · ${unique.size} unique clips`);
-console.log(`${todo.length} clips to generate · ${chars.toLocaleString()} characters (roughly the credits this run will use)`);
+console.log(`${todo.length} clips to generate · ${chars.toLocaleString()} characters` + (KOKORO ? ` · Kokoro voice ${VOICE.slice(7)} (local, free)` : ' (roughly the credits this run will use)'));
 
 if (args['dry-run']) {
   todo.slice(0, 12).forEach(l => console.log(`  [${l.lessonId} ${l.si + 1}.${l.ci + 1}] ${l.text}`));
   if (todo.length > 12) console.log(`  … and ${todo.length - 12} more`);
   process.exit(0);
 }
-if (todo.length && !KEY) { console.error('\nSet ELEVENLABS_API_KEY first, e.g.  $env:ELEVENLABS_API_KEY = "<your key>"'); process.exit(1); }
+if (todo.length && !KEY && !KOKORO) { console.error('\nSet ELEVENLABS_API_KEY first, e.g.  $env:ELEVENLABS_API_KEY = "<your key>"'); process.exit(1); }
 
 /* ---- generate ---- */
 const sleep = ms => new Promise(r => setTimeout(r, ms));
@@ -106,15 +114,45 @@ async function generate(l) {
   throw new Error('gave up after repeated rate-limit responses');
 }
 
+/* ---- Kokoro: persistent local Python workers ---- */
+function kokoroWorker() {
+  const py = path.join(ROOT, '.venv', process.platform === 'win32' ? 'Scripts/python.exe' : 'bin/python');
+  const p = spawn(fs.existsSync(py) ? py : 'python', [path.join(ROOT, 'scripts', 'kokoro_tts.py')],
+    { env: { ...process.env, KOKORO_VOICE: VOICE.slice(7) }, stdio: ['pipe', 'pipe', 'inherit'] });
+  const waiting = new Map(); let ready;
+  const isReady = new Promise(r => { ready = r; });
+  readline.createInterface({ input: p.stdout }).on('line', ln => {
+    let m; try { m = JSON.parse(ln); } catch (e) { return; }
+    if (m.ready) return ready();
+    const w = waiting.get(m.key); if (!w) return; waiting.delete(m.key);
+    m.error ? w.reject(new Error(m.error)) : w.resolve(m.sec);
+  });
+  p.on('exit', code => { for (const w of waiting.values()) w.reject(new Error('Kokoro worker exited (' + code + ')')); });
+  return {
+    async run(l) {
+      await isReady;
+      const sec = await new Promise((resolve, reject) => { waiting.set(l.key, { resolve, reject }); p.stdin.write(JSON.stringify({ key: l.key, text: l.text, out: path.join(OUT, l.key + '.mp3') }) + '\n'); });
+      manifest.clips[l.key] = sec;
+    },
+    close() { p.stdin.end(); },
+  };
+}
+const KW = KOKORO ? Array.from({ length: Math.max(1, +(process.env.KOKORO_WORKERS || 2)) }, kokoroWorker) : [];
+let wi = 0;
+
 let done = 0, failed = 0, i = 0;
 async function worker() {
+  const kw = KOKORO ? KW[wi++ % KW.length] : null;
   while (i < todo.length) {
     const l = todo[i++];
-    try { await generate(l); done++; if (done % 10 === 0) writeManifest(); process.stdout.write(`\r  ${done}/${todo.length} clips`); }
+    try { await (kw ? kw.run(l) : generate(l)); done++; if (done % 10 === 0) writeManifest(); process.stdout.write(`\r  ${done}/${todo.length} clips`); }
     catch (e) { failed++; console.error(`\n  ✗ [${l.lessonId} scene ${l.si + 1} line ${l.ci + 1}] ${e.message}`); if (/refused the key/.test(e.message)) process.exit(1); }
   }
 }
-await Promise.all(Array.from({ length: Math.min(CONC, todo.length) }, worker));
+const t0 = Date.now();
+await Promise.all(Array.from({ length: Math.min(KOKORO ? KW.length : CONC, todo.length) }, worker));
+KW.forEach(w => w.close());
+if (todo.length) console.log(`\n  took ${Math.round((Date.now() - t0) / 1000)}s`);
 if (todo.length) console.log('');
 
 /* ---- prune unused clips ---- */

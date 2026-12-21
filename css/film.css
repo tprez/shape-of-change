@@ -203,3 +203,36 @@
 .fo-anchored .katex { color: inherit; }
 .fo-anchored.size-sm .katex, .fo-anchored.size-md .katex { font-size: 1.35em; }
 .fo-tex:not(.fo-anchored).size-sm, .fo-tex:not(.fo-anchored).size-md { padding: .1em .35em; border-radius: 6px; background: radial-gradient(closest-side, rgba(5,7,13,.72), rgba(5,7,13,.35) 70%, transparent); }
+
+/* ---------- caption settings (hover box on the CC button) ---------- */
+.fb-ccwrap { position: relative; display: inline-flex; }
+.fb-ccmenu { position: absolute; bottom: 42px; left: 50%; transform: translateX(-50%); z-index: 20; width: 250px; background: #0a0e1a; border: 1px solid var(--line-2); border-top: 2px solid var(--uc); border-radius: var(--r); padding: 13px 14px 11px; box-shadow: 0 24px 60px -20px #000; display: flex; flex-direction: column; gap: 11px; }
+.fb-ccmenu::after { content: ''; position: absolute; left: 0; right: 0; bottom: -14px; height: 14px; }   /* hover bridge to the button */
+.fb-ccmenu[hidden] { display: none; }
+.fb-ccmenu .kicker { color: var(--uc); }
+.fc-row { display: flex; align-items: center; justify-content: space-between; gap: 10px; }
+.fc-row > span { font: 500 10.5px var(--font-mono); letter-spacing: .1em; text-transform: uppercase; color: var(--text-3); }
+.fc-seg { display: inline-flex; border: 1px solid var(--line-2); border-radius: 5px; overflow: hidden; }
+.fc-seg button { background: none; border: 0; color: var(--text-2); font: 500 12px var(--font-body); padding: 5px 10px; cursor: pointer; }
+.fc-seg button + button { border-left: 1px solid var(--line-2); }
+.fc-seg button:hover { color: var(--text); background: rgba(255,255,255,.04); }
+.fc-seg button.on { background: color-mix(in srgb, var(--uc) 22%, transparent); color: #fff; }
+.fc-tip { margin: 0; }
+
+/* simple captions: size setting */
+.film-cap > span { font-size: calc(clamp(11.5px, 1.85cqw, 20px) * var(--cap-scale, 1)); }
+
+/* ---------- dynamic captions: larger display type set in the open space around the content ---------- */
+.film-stage.cap-dyn .film-cap { left: 0; top: 0; bottom: auto; transform: none; width: 40%; text-align: left; transition: opacity .3s; }
+.cap-dyn .film-cap > span {
+  display: block; background: none; padding: .05em 0 .1em .75em; border-radius: 0;
+  border-left: 3px solid var(--uc);
+  font-family: var(--font-head); font-weight: 500; letter-spacing: -.01em; line-height: 1.3; color: #f5f7fd;
+  font-size: max(calc(15px * var(--cap-scale, 1)), calc(clamp(15px, 2.6cqw, 30px) * var(--cap-scale, 1) * var(--cap-fit, 1)));
+  text-shadow: 0 0 2px #05070d, 0 0 6px #05070d, 0 2px 16px rgba(5,7,13,.95), 0 0 30px rgba(5,7,13,.8);
+}
+.cap-dyn .film-cap .katex { font-size: 1.04em; }
+.cap-dyn .film-cap .term { text-decoration-thickness: 2px; }
+.cap-dyn .film-cap.cap-in > span { animation: capReveal .55s cubic-bezier(.2,.7,.2,1) both; }
+@keyframes capReveal { from { clip-path: inset(0 100% 0 0); opacity: .2; transform: translateX(-6px); } to { clip-path: inset(0 0 0 0); opacity: 1; transform: none; } }
+@media (prefers-reduced-motion: reduce) { .cap-dyn .film-cap.cap-in > span { animation: none; } }
