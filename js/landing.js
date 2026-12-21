@@ -240,7 +240,9 @@ function frame(nowMs) {
   const pullR = 110, pullR2 = pullR * pullR;
   if (shock) shock.t += fdt;
   const ease = x => x < 0 ? 0 : x > 1 ? 1 : x * x * (3 - 2 * x);
-  const alphaBase = 0.75 * worldAlpha;
+  // portraits on the landing page get bigger, brighter points so the faces read clearly; everything else is unchanged
+  const portraitBoost = !!cur.portrait && mode === 'home';
+  const alphaBase = (portraitBoost ? 0.95 : 0.75) * worldAlpha;
   for (let i = 0; i < NP; i++) {
     const i3 = i * 3;
     const k = ease((mt - delay[i]) / MORPH);
@@ -261,8 +263,8 @@ function frame(nowMs) {
     Off[i2] += OffV[i2] * fdt * 10; Off[i2 + 1] += OffV[i2 + 1] * fdt * 10;
     px += Off[i2]; py += Off[i2 + 1];
     if (px < -5 || py < -5 || px > W + 5 || py > H + 5) continue;
-    const sz = Math.max(0.7, 1.6 * tmp[2] * (cur.portrait && mode === 'home' ? 0.95 : 1.05));
-    const a = Math.min(1, alphaBase * (0.55 + 0.45 * tmp[2]));
+    const sz = portraitBoost ? Math.max(1.1, 2.2 * tmp[2]) : Math.max(0.7, 1.6 * tmp[2] * 1.05);
+    const a = Math.min(1, portraitBoost ? alphaBase * (0.45 + 0.65 * tmp[2]) : alphaBase * (0.55 + 0.45 * tmp[2]));
     ctx.fillStyle = `rgba(${Col[i3] | 0},${Col[i3 + 1] | 0},${Col[i3 + 2] | 0},${a.toFixed(2)})`;
     ctx.fillRect(px - sz / 2, py - sz / 2, sz, sz);
   }
