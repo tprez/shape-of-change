@@ -223,7 +223,7 @@ App.addPage('lesson', {
     if (FILM) {
       const fp = Progress.film(L.id), mins = Math.round((App.filmLength ? App.filmLength(FILM) : FILM.scenes.reduce((a, s) => a + (s.dur || 12), 0)) / 60);
       const nq = FILM.scenes.reduce((a, s) => a + (s.questions || []).length, 0);
-      body.appendChild(mk('a', 'film-cta', `<span class="fc-play">${Icon('play', { size: 20 })}</span><span><b>${fp && fp.done ? 'Watch the lesson again' : fp ? 'Keep watching the lesson' : 'Watch the lesson'}</b><small>Animated film · ${mins} min · ${FILM.scenes.length} chapters · ${nq} check-ins</small></span>${fp ? `<span class="fc-bar" title="${Math.round(fp.best * 100)}% watched"><i style="width:${fp.best * 100}%"></i></span>` : ''}`));
+      body.appendChild(mk('a', 'film-cta', `<span class="fc-play">${Icon('play', { size: 20 })}</span><span><b>${fp && fp.done ? 'Watch the lesson again' : fp ? 'Keep watching the lesson' : 'Watch the lesson'}</b><small>Animated film · ${mins} min · ${FILM.scenes.length} moments · ${nq} check-ins</small></span>${fp ? `<span class="fc-bar" title="${Math.round(fp.best * 100)}% watched"><i style="width:${fp.best * 100}%"></i></span>` : ''}`));
       body.lastChild.href = `#/watch/${L.id}`;
     }
     if (origin) body.appendChild(renderOrigin(L, origin));

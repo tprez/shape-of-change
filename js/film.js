@@ -251,7 +251,7 @@ function Player(host, film, L) {
       <button class="fb-btn fb-speed" title="Playback speed">1×</button></div></span>
       <button class="fb-btn fb-fs" title="Full screen (f)">${Icon('expand', { size: 16 })}</button>`;
   const side = mk('aside', 'film-side');
-  side.innerHTML = `<div class="fs-head"><span class="kicker">Chapters</span></div><ol class="fs-chapters">${scenes.map(s => `<li data-s="${s.i}"><span class="n">${String(s.i + 1).padStart(2, '0')}</span><span class="t">${esc(s.title || 'Scene ' + (s.i + 1))}</span><span class="d">${fmt(s.dur)}</span></li>`).join('')}</ol>
+  side.innerHTML = `<div class="fs-head"><span class="kicker">Moments</span></div><ol class="fs-chapters">${scenes.map(s => `<li data-s="${s.i}"><span class="n">${String(s.i + 1).padStart(2, '0')}</span><span class="t">${esc(s.title || 'Scene ' + (s.i + 1))}</span><span class="d">${fmt(realAt(s.start))}</span></li>`).join('')}</ol>
       <div class="fs-head fs-trh"><span class="kicker">Transcript</span></div><div class="fs-transcript">${caps.map((c, i) => `<p data-c="${i}"><span class="ts">${fmt(c.t)}</span><span>${c.html}</span></p>`).join('')}</div>`;
   const main = mk('div', 'film-main');
   main.append(stage, bar);
@@ -901,7 +901,7 @@ App.addPage('watch', {
     const total = filmLength(F), nq = F.scenes.reduce((a, s) => a + (s.questions || []).length, 0);
     const w = mk('div', 'wrap film-page');
     w.innerHTML = `<div class="film-head"><div><div class="kicker rise" style="--i:0;color:${U.color}">${U.title} · Lesson ${n} · Film</div><h1 class="rise" style="--i:1">${esc(F.title || L.title)}</h1>
-        <div class="film-meta rise" style="--i:2"><span>${Icon('clock', { size: 14 })}${Math.round(total / 60)} min</span><span>${Icon('timeline', { size: 14 })}${F.scenes.length} chapters</span><span>${Icon('target', { size: 14 })}${nq} check-ins</span></div></div>
+        <div class="film-meta rise" style="--i:2"><span>${Icon('clock', { size: 14 })}${Math.round(total / 60)} min</span><span>${Icon('timeline', { size: 14 })}${F.scenes.length} moments</span><span>${Icon('target', { size: 14 })}${nq} check-ins</span></div></div>
         <a class="btn rise" style="--i:2" href="#/lesson/${L.id}">${Icon('book', { size: 16 })} Read instead</a></div><div class="film-host rise" style="--i:3"></div>
         <button class="film-ctlbtn rise" style="--i:4" aria-expanded="false">${Icon('menu', { size: 13 })} Controls</button>
         <p class="film-keys" hidden><kbd>Space</kbd> play/pause <kbd>←</kbd><kbd>→</kbd> 5 s <kbd>C</kbd> captions <kbd>N</kbd> voiceover <kbd>F</kbd> full screen <kbd>S</kbd> step mode · drag 3D scenes to look around</p>`;
