@@ -11,9 +11,37 @@ import { Plot3D } from './plot3d.js';
 import { Progress } from './progress.js';
 import { SpeechText } from './speech.js';
 import { Terms } from './terms.js';
+import { Portrait } from './portraits.js';
 import VO_MANIFEST from './content/vo-manifest.json';
 
 const $ = (s, r = document) => r.querySelector(s);
+/* Who a caption is about. A direct mention ("Cauchy proved…") shows the person's card every time;
+   a name used for a result ("Taylor series", "Green's theorem", "Stokes lets us…") shows it only the first time in the film. */
+const EPONYM = new Set('theorem theorems series sum sums polynomial polynomials coefficient coefficients error bound bounds multiplier multipliers condition conditions equation equations law laws notation form prime dot method rule test integral integrals prisms lets turns trades does says gives'.split(' '));
+const plain = s => s.normalize('NFD').replace(/[\u0300-\u036f]/g, '');
+let PEOPLE_RE = null;
+function peopleMatchers() {
+  if (PEOPLE_RE) return PEOPLE_RE;
+  return PEOPLE_RE = Object.entries(CJ.people || {}).map(([id, p]) => {
+    const key = id === 'lhopital' ? "L['’]Hopital" : plain(p.name.replace(/ of .*/, '')).split(' ').pop();
+    return { id, re: new RegExp(`(?:^|[^\\w])${key}(?:s\\b|['’]s?)?(?![\\w])(\\s*:?)\\s*([\\w]*)`, 'g') };
+  });
+}
+function whoInCaptions(caps) {
+  const seen = new Set();
+  caps.forEach(c => {
+    const text = plain(String(c.html).replace(/\$[^$]*\$/g, ' ').replace(/<[^>]+>/g, ' '));
+    c.who = [];
+    for (const { id, re } of peopleMatchers()) {
+      re.lastIndex = 0; let m, direct = false, any = false;
+      while ((m = re.exec(text))) { any = true; if (!m[1].includes(':') && !EPONYM.has(m[2].toLowerCase())) direct = true; }   // "Green: …" labels a theorem
+      if (any && (direct || !seen.has(id))) c.who.push(id);
+      if (any) seen.add(id);
+    }
+    c.who = c.who.slice(0, 2);
+  });
+}
+const yearStr = y => y == null ? '' : y < 0 ? `${-y} BC` : String(y);
 const mk = (tag, cls, html) => { const e = document.createElement(tag); if (cls) e.className = cls; if (html != null) e.innerHTML = html; return e; };
 const esc = s => String(s ?? '').replace(/[&<>"]/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]));
 const clamp = (v, a = 0, b = 1) => Math.max(a, Math.min(b, v));
@@ -214,6 +242,8 @@ function Player(host, film, L) {
     (s.keys || []).forEach(k => keys.push({ T: Math.max(s.start, s.start + (k.at || 0) - 0.05), label: k.label || '', passed: false }));
   });
   qs.sort((a, b) => a.T - b.T);
+  // mathematicians named in a caption get a profile card on screen while that line plays
+  whoInCaptions(caps);
 
   /* DOM */
   host.innerHTML = '';
@@ -230,7 +260,8 @@ function Player(host, film, L) {
   const bigPlay = mk('button', 'film-bigplay', Icon('play', { size: 34 }) + '<span>Play the lesson</span>');
   const endEl = mk('div', 'film-end'); endEl.hidden = true;
   const keyEl = mk('div', 'film-key', `<span class="fk-tag">${Icon('target', { size: 14 })}Key idea</span><b class="fk-label"></b>`);
-  stage.append(cv2, cv3, ovl, keyEl, chapEl, capEl, stepRing, stepHint, qEl, endEl, bigPlay);
+  const whoEl = mk('div', 'film-who');   // profile cards for the mathematicians the current line mentions
+  stage.append(cv2, cv3, ovl, keyEl, chapEl, whoEl, capEl, stepRing, stepHint, qEl, endEl, bigPlay);
 
   const bar = mk('div', 'film-bar');
   bar.innerHTML = `<button class="fb-btn fb-play" title="Play / pause (space)">${Icon('play', { size: 18 })}</button>
@@ -318,9 +349,9 @@ function Player(host, film, L) {
       stage.classList.toggle('cap-dyn', prefs.capStyle === 'dynamic');
       if (prefs.capStyle !== 'dynamic') { capEl.style.transform = ''; capEl.style.width = ''; capEl.style.removeProperty('--cap-fit'); }
     }
-    function placeCaption(s, ci) {
-      applyCapPrefs();
-      if (prefs.capStyle !== 'dynamic' || ci < 0 || !capEl.firstElementChild) return;
+    /* what is on screen: canvas ink (1) and overlay text, titles, equations, labels (2), on a coarse grid.
+       cost(x, y, w, h) scores how much a box at stage coordinates would cover. */
+    function occGrid(s, tEnd, extra) {
       const W = stage.clientWidth, H = stage.clientHeight, cw = W / GX, chh = H / GY;
       const occ = new Uint8Array(GX * GY);
       // ink already drawn on the canvas (curves, surfaces, shapes); faint grid lines stay below the threshold
@@ -330,7 +361,7 @@ function Player(host, film, L) {
         const d = occCtx.getImageData(0, 0, GX, GY).data;
         for (let i = 0; i < GX * GY; i++) { const m = Math.max(d[i * 4], d[i * 4 + 1], d[i * 4 + 2]) * d[i * 4 + 3] / 255; if (m > 34) occ[i] = 1; }
       }
-      const sr = stage.getBoundingClientRect(), tEnd = caps[ci].end - s.start;
+      const sr = stage.getBoundingClientRect();
       const mark = (r, pad) => {
         const x0 = Math.max(0, Math.floor((r.left - sr.left - pad) / cw)), x1 = Math.min(GX - 1, Math.floor((r.right - sr.left + pad) / cw));
         const y0 = Math.max(0, Math.floor((r.top - sr.top - pad) / chh)), y1 = Math.min(GY - 1, Math.floor((r.bottom - sr.top + pad) / chh));
@@ -343,6 +374,7 @@ function Player(host, film, L) {
         if (showing || soon || o.kind === 'title') mark((o.kind === 'line' && o.n.closest('.fo-board')) ? o.n.closest('.fo-board').getBoundingClientRect() : o.n.getBoundingClientRect(), 10);
       }
       mark(chapEl.getBoundingClientRect(), 8);
+      for (const el of extra) if (el) mark(el.getBoundingClientRect(), 8);
       // dilate canvas ink a little so text keeps clear of lines
       const ink = occ.slice();
       for (let y = 0; y < GY; y++) for (let x = 0; x < GX; x++) if (ink[y * GX + x] === 1) for (let dy = -1; dy <= 1; dy++) for (let dx = -1; dx <= 1; dx++) { const X = x + dx, Y = y + dy; if (X >= 0 && Y >= 0 && X < GX && Y < GY && !occ[Y * GX + X]) occ[Y * GX + X] = 1; }
@@ -351,6 +383,13 @@ function Player(host, film, L) {
         for (let Y = y0; Y <= y1; Y++) for (let X = x0; X <= x1; X++) c += occ[Y * GX + X] === 2 ? 3 : occ[Y * GX + X];
         return c;
       };
+      return { cost, W, H };
+    }
+    function placeCaption(s, ci) {
+      applyCapPrefs();
+      if (prefs.capStyle !== 'dynamic' || ci < 0 || !capEl.firstElementChild) return;
+      const W = stage.clientWidth, H = stage.clientHeight, sr = stage.getBoundingClientRect();
+      const { cost } = occGrid(s, caps[ci].end - s.start, []);
       const m = W * 0.04, top = (chapEl.getBoundingClientRect().bottom - sr.top) + H * 0.03, bot = H - H * 0.05;
       // candidate areas: [x, width, vertical anchor]
       const C = [
@@ -599,6 +638,7 @@ function Player(host, film, L) {
       capIdx = ci;
       capEl.innerHTML = ci >= 0 ? `<span>${capHtml(ci)}</span>` : ''; capDirty = true;
       if (Terms) Terms.hide();
+      showWho(ci >= 0 ? caps[ci].who : []);
       side.querySelectorAll('.fs-transcript p').forEach(p => p.classList.toggle('on', +p.dataset.c === ci));
       const on = side.querySelector('.fs-transcript p.on'); if (on && side.classList.contains('show-tr')) on.scrollIntoView({ block: 'nearest' });
       if (ci > spokenMax && prefs.narrate && playing) speak(caps[ci].html, caps[ci].say);
@@ -606,10 +646,56 @@ function Player(host, film, L) {
     capEl.classList.toggle('off', !prefs.cc || ci < 0);
     placeOverlay(s, t);   // after captions, so the safe area knows where the caption sits
       if (capDirty) { capDirty = false; placeCaption(s, ci); }
+    if (whoKey) { const now = performance.now(); if (whoDirty || now - whoCheck > 400) { placeWho(whoDirty); whoDirty = false; whoCheck = now; } }
     // UI
     $('.fb-time', bar).textContent = `${fmt(realAt(T))} / ${fmt(PACE.realLen)}`;
     const pct = T / TOTAL * 100;
     $('.fb-fill', bar).style.width = pct + '%'; $('.fb-knob', bar).style.left = pct + '%';
+  }
+
+  /* ---------- people on screen ---------- */
+  let whoKey = '';
+  function showWho(ids) {
+    const k = (ids || []).join(',');
+    if (k === whoKey) return; whoKey = k;
+    whoEl.classList.remove('on', 'placed'); whoPos = null;
+    if (!k) { whoEl.innerHTML = ''; return; }
+    whoEl.innerHTML = ids.map(id => { const p = CJ.people[id] || { name: id };
+      const yrs = [yearStr(p.born), yearStr(p.died)].filter(Boolean).join(' – ');
+      return `<button class="fw-card" data-p="${id}" aria-label="Open ${esc(p.name)}'s profile">
+        <span class="fw-av">${Portrait ? Portrait(id, { badge: false }) : ''}</span>
+        <span class="fw-id"><b>${esc(p.name)}</b><i>${yrs}</i></span>
+        <span class="fw-pop"><b class="fw-pname">${esc(p.name)}${yrs ? ` <i>${yrs}</i>` : ''}</b><span class="fw-title">${esc(p.title || '')}</span>${p.place ? `<span class="fw-place">${esc(p.place)}</span>` : ''}<span class="fw-open">Open profile ${Icon('arrow', { size: 11 })}</span></span>
+      </button>`; }).join('');
+    whoEl.querySelectorAll('.fw-card').forEach(b => b.onclick = e => { e.stopPropagation(); if (playing) pause(); App.showPerson(b.dataset.p); });
+    whoDirty = true;   // render() places it clear of everything on screen, then fades it in
+  }
+  /* find a spot for the cards that covers nothing: no curve, surface, title, equation, label or caption.
+     Full cards first; if no corner or edge is clear, a portrait-only badge (name on hover). Re-checked while
+     the line plays, and moved only if something new appears under it. */
+  let whoDirty = false, whoCheck = 0, whoPos = null;
+  function placeWho(force) {
+    const s = curScene; if (!s || !whoKey) return;
+    const tEnd = capIdx >= 0 ? caps[capIdx].end - s.start : 0;
+    const sp = capEl.firstElementChild, capSpan = prefs.cc && sp && sp.textContent.trim() ? sp : null;
+    const { cost, W, H } = occGrid(s, tEnd, [capSpan]);
+    if (!force && whoPos && cost(whoPos.x, whoPos.y, whoPos.w, whoPos.h) === 0) return;
+    const sr = stage.getBoundingClientRect(), pad = Math.max(10, W * 0.014), chipB = chapEl.getBoundingClientRect().bottom - sr.top;
+    let best = null;
+    for (const mini of [false, true]) {
+      whoEl.classList.toggle('mini', mini);
+      const w = whoEl.offsetWidth, h = whoEl.offsetHeight;
+      const spots = [[W - w - pad, pad], [W - w - pad, H - h - pad], [pad, chipB + 8], [pad, H - h - pad], [W - w - pad, (H - h) / 2], [pad, (H - h) / 2], [(W - w) / 2, pad], [(W - w) / 2, H - h - pad]];
+      spots.forEach(([x, y], k) => { const c = cost(x, y, w, h), sc = c * 10 + k * 0.5 + (mini ? 4 : 0); if (!best || sc < best.sc) best = { sc, c, x, y, w, h, mini }; });
+      if (best.c === 0 && !best.mini) break;
+    }
+    whoEl.classList.toggle('mini', best.mini);
+    whoEl.classList.toggle('al-left', best.x + best.w / 2 < W / 2);
+    whoEl.classList.toggle('up', best.y + best.h / 2 > H / 2);
+    whoEl.style.setProperty('--wx', Math.round(best.x) + 'px'); whoEl.style.setProperty('--wy', Math.round(best.y) + 'px');
+    if (force) whoEl.classList.add('placed');
+    whoPos = best;
+    requestAnimationFrame(() => whoEl.classList.add('on'));
   }
 
   /* ---------- narration ---------- */
@@ -891,7 +977,7 @@ function Player(host, film, L) {
 
   render();
   return {
-    seek, play, pause, get time() { return T; }, total: TOTAL, scenes, questions: qs,
+    seek, play, pause, get time() { return T; }, total: TOTAL, scenes, questions: qs, captions: caps,
     destroy() { pause(); stopSpeech(); document.removeEventListener('click', closeMenu); if ('speechSynthesis' in window) speechSynthesis.removeEventListener('voiceschanged', fillVoices); removeEventListener('keydown', onKey); document.removeEventListener('visibilitychange', onVis); if (document.fullscreenElement) document.exitFullscreen().catch(() => { }); Progress.filmProgress(L.id, T / TOTAL); p2.destroy && p2.destroy(); },
   };
 }
