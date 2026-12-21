@@ -234,10 +234,13 @@ function Player(host, film, L) {
 
   const bar = mk('div', 'film-bar');
   bar.innerHTML = `<button class="fb-btn fb-play" title="Play / pause (space)">${Icon('play', { size: 18 })}</button>
-      <div class="fb-more fb-more-l"><span class="fb-time">0:00 / ${fmt(PACE.realLen)}</span></div>
       <div class="fb-track"><div class="fb-chapters">${scenes.map(s => `<i style="left:${s.start / TOTAL * 100}%;width:${s.dur / TOTAL * 100}%" data-title="${esc(s.title || '')}"></i>`).join('')}</div>
         <div class="fb-fill"></div>${qs.map((q, i) => `<b class="fb-qmark" data-q="${i}" style="left:${q.T / TOTAL * 100}%"></b>`).join('')}<div class="fb-knob"></div><div class="fb-tip" hidden></div></div>
-      <div class="fb-more fb-more-r"><button class="fb-btn fb-tog fb-step" title="Step mode: each beat waits for Space or a click, like a slideshow (s)">${Icon('arrow', { size: 15 })}<span>Step</span></button>
+      <button class="fb-btn fb-tog fb-q" title="Pause for check-in questions">${Icon('target', { size: 16 })}<span>Check-ins</span></button>
+      <button class="fb-btn fb-tog fb-tr" title="Transcript">${Icon('book', { size: 16 })}</button>
+      <span class="fb-setwrap"><button class="fb-btn fb-set" title="Settings" aria-expanded="false">${Icon('gear', { size: 16 })}</button>
+        <div class="fb-setmenu" hidden><div class="fsm-head"><span class="kicker">Settings</span><span class="fb-time">0:00 / ${fmt(PACE.realLen)}</span></div>
+      <button class="fb-btn fb-tog fb-step" title="Step mode: each beat waits for Space or a click, like a slideshow (s)">${Icon('arrow', { size: 15 })}<span>Step</span></button>
       <span class="fb-ccwrap"><button class="fb-btn fb-tog fb-cc" title="Captions (c)">CC</button>
         <div class="fb-ccmenu" hidden><div class="kicker">Captions</div>
           <div class="fc-row"><span>Size</span><div class="fc-seg fc-size">${[[0.85, 'S'], [1, 'M'], [1.2, 'L'], [1.4, 'XL']].map(([v, l]) => `<button data-v="${v}">${l}</button>`).join('')}</div></div>
@@ -245,18 +248,8 @@ function Player(host, film, L) {
           <p class="fv-tip fc-tip"></p></div></span>
       <span class="fb-vwrap"><button class="fb-btn fb-tog fb-voice" title="Voiceover (n)">${Icon('wave', { size: 16 })}<span>Voiceover</span></button><button class="fb-btn fb-vset" title="Voice settings">${Icon('menu', { size: 14 })}</button>
         <div class="fb-vmenu" hidden><div class="kicker">Voiceover</div><label>Voice<select class="fv-voice"></select></label><label>Pace <input type="range" class="fv-rate" min="0.8" max="1.3" step="0.05"><span class="fv-rv"></span></label><button class="btn fv-test">${Icon('play', { size: 13 })} Test voice</button><p class="fv-tip fv-rec"></p><p class="fv-tip">The voice picked above reads any line without a recording.</p></div></span>
-      <button class="fb-btn fb-speed" title="Playback speed">1×</button></div>
-      <button class="fb-btn fb-tog fb-q" title="Pause for check-in questions">${Icon('target', { size: 16 })}<span>Check-ins</span></button>
-      <button class="fb-btn fb-tog fb-tr" title="Transcript">${Icon('book', { size: 16 })}</button>
+      <button class="fb-btn fb-speed" title="Playback speed">1×</button></div></span>
       <button class="fb-btn fb-fs" title="Full screen (f)">${Icon('expand', { size: 16 })}</button>`;
-  // everything but play, check-ins, transcript and full screen hides behind the play button until you reach for it
-  // the timeline always stays; it gives up width while the extras are out
-  { let t = 0, t2 = 0; const open = () => { clearTimeout(t); if (bar.classList.contains('more-open')) return; bar.classList.add('more-open'); clearTimeout(t2); t2 = setTimeout(() => bar.classList.add('more-done'), 420); },
-      close = () => { clearTimeout(t); t = setTimeout(() => { if (!bar.querySelector('.fb-ccmenu:not([hidden]), .fb-vmenu:not([hidden])') && !bar.matches(':focus-within')) { clearTimeout(t2); bar.classList.remove('more-open', 'more-done'); } }, 1400); };
-    bar.querySelector('.fb-play').addEventListener('pointerenter', open);
-    bar.querySelector('.fb-play').addEventListener('focus', open);
-    bar.querySelectorAll('.fb-more, .fb-track').forEach(m => m.addEventListener('pointerenter', () => { if (bar.classList.contains('more-open')) clearTimeout(t); }));
-    bar.addEventListener('pointerleave', close); bar.addEventListener('focusout', close); }
   const side = mk('aside', 'film-side');
   side.innerHTML = `<div class="fs-head"><span class="kicker">Chapters</span></div><ol class="fs-chapters">${scenes.map(s => `<li data-s="${s.i}"><span class="n">${String(s.i + 1).padStart(2, '0')}</span><span class="t">${esc(s.title || 'Scene ' + (s.i + 1))}</span><span class="d">${fmt(s.dur)}</span></li>`).join('')}</ol>
       <div class="fs-head fs-trh"><span class="kicker">Transcript</span></div><div class="fs-transcript">${caps.map((c, i) => `<p data-c="${i}"><span class="ts">${fmt(c.t)}</span><span>${c.html}</span></p>`).join('')}</div>`;
@@ -815,7 +808,7 @@ function Player(host, film, L) {
   $('.fb-cc', bar).onclick = () => { prefs.cc = !prefs.cc; savePrefs(); syncToggles(); render(); };
   // caption settings: opens on hover (and keyboard focus), closes a moment after the pointer leaves
   { const wrap = $('.fb-ccwrap', bar), menu = $('.fb-ccmenu', bar); let hideT = 0;
-    const open = () => { clearTimeout(hideT); menu.hidden = false; }, close = () => { hideT = setTimeout(() => { menu.hidden = true; }, 260); };
+    const open = () => { clearTimeout(hideT); menu.hidden = false; $('.fb-vmenu', bar).hidden = true; }, close = () => { hideT = setTimeout(() => { menu.hidden = true; }, 260); };
     wrap.addEventListener('mouseenter', open); wrap.addEventListener('mouseleave', close);
     wrap.addEventListener('focusin', open); wrap.addEventListener('focusout', e => { if (!wrap.contains(e.relatedTarget)) close(); });
     const sync = () => {
@@ -841,9 +834,12 @@ function Player(host, film, L) {
   };
   if ('speechSynthesis' in window) { fillVoices(); speechSynthesis.addEventListener('voiceschanged', fillVoices); }
   vrate.value = prefs.rate || 1; $('.fv-rv', bar).textContent = (+vrate.value).toFixed(2) + '×';
-  $('.fb-vset', bar).onclick = e => { e.stopPropagation(); vmenu.hidden = !vmenu.hidden; if (!vmenu.hidden) fillVoices(); };
+  $('.fb-vset', bar).onclick = e => { e.stopPropagation(); vmenu.hidden = !vmenu.hidden; if (!vmenu.hidden) { fillVoices(); $('.fb-ccmenu', bar).hidden = true; } };
   vmenu.addEventListener('click', e => e.stopPropagation());
-  const closeMenu = () => { vmenu.hidden = true; };
+  const setMenu = $('.fb-setmenu', bar), setBtn = $('.fb-set', bar);
+  setBtn.onclick = e => { e.stopPropagation(); setMenu.hidden = !setMenu.hidden; setBtn.classList.toggle('on', !setMenu.hidden); setBtn.setAttribute('aria-expanded', String(!setMenu.hidden)); if (setMenu.hidden) vmenu.hidden = true; };
+  setMenu.addEventListener('click', e => { e.stopPropagation(); if (!e.target.closest('.fb-vmenu, .fb-vset')) vmenu.hidden = true; });
+  const closeMenu = () => { vmenu.hidden = true; setMenu.hidden = true; setBtn.classList.remove('on'); setBtn.setAttribute('aria-expanded', 'false'); };
   document.addEventListener('click', closeMenu);
   { const n = caps.filter(c => clipFor(speakable(c.html, c.say))).length;
     $('.fv-rec', bar).textContent = n ? `Recorded voiceover: ${n} of ${caps.length} lines.` : 'No recorded voiceover for this film yet.'; }
@@ -872,6 +868,7 @@ function Player(host, film, L) {
 
   function onKey(e) {
     if (e.target.closest && e.target.closest('input, textarea')) return;
+    if (e.key === 'Escape' && !setMenu.hidden) { closeMenu(); $('.fb-ccmenu', bar).hidden = true; return; }
     if (e.key === ' ' || e.key === 'k') { e.preventDefault(); if (prefs.step) stepNext(); else playing ? pause() : play(); }
     else if (e.key === 'ArrowRight') { e.preventDefault(); if (prefs.step) stepNext(); else seek(T + 5); }
     else if (e.key === 'ArrowLeft') { e.preventDefault(); if (prefs.step) stepBack(); else seek(T - 5); }
