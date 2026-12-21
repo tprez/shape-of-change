@@ -319,3 +319,8 @@
 .fb-setmenu .fb-cc::after { font: 500 12.5px var(--font-body, system-ui); letter-spacing: 0; text-transform: none; margin-left: 10px; color: inherit; }
 .fb-setmenu .fb-speed::before { font: 500 12.5px var(--font-body, system-ui); letter-spacing: 0; text-transform: none; color: var(--text-3); }
 .fb-setmenu .fb-speed { font-family: var(--font-mono); }
+
+.fb-setmenu .fsm-track { padding: 4px 6px 8px; margin-bottom: 4px; border-bottom: 1px solid var(--line); }
+.fb-setmenu .fsm-track .fc-seg button { padding: 4px 9px; }
+.fb-setmenu { width: 236px; }
+.fb-setmenu .fsm-track { flex-wrap: wrap; row-gap: 6px; }

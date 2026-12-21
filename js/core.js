@@ -14,6 +14,15 @@ export const CJ = {
   addOrigin(id, o) { this.origins[id] = o; },
   films: {},
   addFilm(id, f) { this.films[id] = f; },
+  /* alternate narration tracks: same film, different captions/voiceover. scenes[i][j] replaces caption j of scene i */
+  filmTracks: {},
+  addFilmTrack(id, t) { (this.filmTracks[id] = this.filmTracks[id] || []).push(t); },
+  filmWithTrack(id, trackId) {
+    const F = this.films[id], T = trackId && (this.filmTracks[id] || []).find(t => t.id === trackId);
+    if (!F || !T) return F;
+    return { ...F, track: T.id, scenes: F.scenes.map((s, i) => !s.captions ? s : { ...s,
+      captions: s.captions.map((c, j) => { const alt = T.scenes[i] && T.scenes[i][j]; return alt ? [c[0], ...(Array.isArray(alt) ? alt : [alt])] : c; }) }) };
+  },
   lessonTests: {},
   /* every test has variants A, B, …: the first registered is A. lessonTests[id] / tests[unit] stay variant A. */
   testVariants: {},
