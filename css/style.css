@@ -519,3 +519,17 @@ input[type=range]:active::-webkit-slider-thumb { transform: scale(1.25); }
 .test-variants .fc-seg a.on { background: color-mix(in srgb, var(--uc) 22%, transparent); color: #fff; }
 .test-variants .fc-seg small { font-size: 10px; color: var(--text-3); font-weight: 400; }
 .tv-note { font-size: 13px; color: var(--text-3); }
+
+/* ---------- site-wide scrollbars: thin, dark, accent on hover (replaces the browser default) ---------- */
+html { scrollbar-gutter: stable; }
+::-webkit-scrollbar { width: 10px; height: 10px; }
+::-webkit-scrollbar-track { background: #06080f; }
+::-webkit-scrollbar-corner { background: #06080f; }
+::-webkit-scrollbar-thumb { background: #283149; border-radius: 10px; border: 3px solid #06080f; background-clip: padding-box; min-height: 40px; }
+::-webkit-scrollbar-thumb:hover { background: #4fe3b8; border-width: 2px; }
+::-webkit-scrollbar-thumb:active { background: #7aa2ff; }
+::-webkit-scrollbar-button { display: none; height: 0; width: 0; }
+/* inner panels: no dark track, just the thumb */
+* ::-webkit-scrollbar-track, * ::-webkit-scrollbar-corner { background: transparent; }
+* ::-webkit-scrollbar-thumb { border-color: transparent; }
+@supports not selector(::-webkit-scrollbar) { html { scrollbar-width: thin; scrollbar-color: #283149 #06080f; } * { scrollbar-width: thin; scrollbar-color: #283149 transparent; } }

@@ -242,7 +242,6 @@
 .fq-card {
   width: min(560px, 88cqw); max-height: calc(100% - 4px); padding: 2.1cqw 2.5cqw 1.6cqw;
   font-size: clamp(12px, 1.6cqw, 16px);
-  scrollbar-width: thin; scrollbar-color: color-mix(in srgb, var(--uc) 45%, transparent) transparent;
   border-radius: 10px; background: linear-gradient(180deg, #0c1120, #090c17);
 }
 .fq-card::-webkit-scrollbar { width: 6px; }
