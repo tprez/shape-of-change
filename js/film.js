@@ -235,7 +235,7 @@ function Player(host, film, L) {
   bar.innerHTML = `<button class="fb-btn fb-play" title="Play / pause (space)">${Icon('play', { size: 18 })}</button>
       <span class="fb-time">0:00 / ${fmt(PACE.realLen)}</span>
       <div class="fb-track"><div class="fb-chapters">${scenes.map(s => `<i style="left:${s.start / TOTAL * 100}%;width:${s.dur / TOTAL * 100}%" data-title="${esc(s.title || '')}"></i>`).join('')}</div>
-        <div class="fb-fill"></div>${qs.map(q => `<b class="fb-qmark" style="left:${q.T / TOTAL * 100}%"></b>`).join('')}<div class="fb-knob"></div><div class="fb-tip" hidden></div></div>
+        <div class="fb-fill"></div>${qs.map((q, i) => `<b class="fb-qmark" data-q="${i}" style="left:${q.T / TOTAL * 100}%"></b>`).join('')}<div class="fb-knob"></div><div class="fb-tip" hidden></div></div>
       <button class="fb-btn fb-tog fb-step" title="Step mode: each beat waits for Space or a click, like a slideshow (s)">${Icon('arrow', { size: 15 })}<span>Step</span></button>
       <button class="fb-btn fb-tog fb-q" title="Pause for check-in questions">${Icon('target', { size: 16 })}<span>Check-ins</span></button>
       <span class="fb-ccwrap"><button class="fb-btn fb-tog fb-cc" title="Captions (c)">CC</button>
@@ -716,6 +716,8 @@ function Player(host, film, L) {
   }
 
   /* ---------- check-in questions ---------- */
+  // check-in marks on the timeline show how each one went
+  function syncMarks() { bar.querySelectorAll('.fb-qmark').forEach(m => { const st = qs[+m.dataset.q].state; m.className = 'fb-qmark' + (st ? ' ' + st : ''); }); }
   function ask(q) {
     pause();
     const n = qs.indexOf(q) + 1;
@@ -730,7 +732,7 @@ function Player(host, film, L) {
     { const ch = $('.fq-choices', qEl); if (ch && q.choices.every(c => String(c).replace(/<[^>]+>|\$|\\[a-z]+/gi, '').length <= 26)) ch.classList.add('two'); }
     const fb = $('.fq-fb', qEl), go = $('.fq-go', qEl);
     const done = (ok, picked) => {
-      q.state = ok ? 'right' : 'wrong';
+      q.state = ok ? 'right' : 'wrong'; syncMarks();
       fb.hidden = false; fb.className = 'fq-fb ' + (ok ? 'ok' : 'bad');
       const ans = q.type === 'mc' ? q.choices[q.answer] : `$${q.answerTex || q.answer}$`;
       fb.innerHTML = `<b>${ok ? 'Right.' : 'Not quite.'}</b> ${ok ? '' : `The answer is ${ans}. `}${q.explain || ''}`;
@@ -750,9 +752,9 @@ function Player(host, film, L) {
       };
       chk.onclick = check; inp.onkeydown = e => { if (e.key === 'Enter') check(); e.stopPropagation(); };
     }
-    $('.fq-skip', qEl).onclick = () => { q.state = 'skipped'; closeQ(); play(); };
+    $('.fq-skip', qEl).onclick = () => { q.state = 'skipped'; syncMarks(); closeQ(); play(); };
     go.onclick = () => { closeQ(); play(); };
-    $('.fq-rewind', qEl).onclick = () => { const s = scenes[q.scene]; closeQ(); q.state = null; seek(s.start); play(); };
+    $('.fq-rewind', qEl).onclick = () => { const s = scenes[q.scene]; closeQ(); q.state = null; syncMarks(); seek(s.start); play(); };
   }
   function closeQ() { qEl.hidden = true; qEl.innerHTML = ''; }
 
@@ -765,7 +767,7 @@ function Player(host, film, L) {
         ${asked ? `<p>You got <b>${right} of ${asked}</b> check-ins right.</p>` : `<p>Ready to try it yourself?</p>`}
         <div class="fe-actions"><a class="btn primary" href="#/lesson/${L.id}">Read the lesson ${Icon('arrow', { size: 16 })}</a>${CJ.lessonTests[L.id] ? `<a class="btn" href="#/test/lesson/${L.id}">Take the lesson test</a>` : ''}<button class="btn fe-replay">${Icon('refresh', { size: 15 })} Replay</button>${next && CJ.films[next.id] ? `<a class="btn" href="#/watch/${next.id}">Next film: ${esc(next.title)}</a>` : ''}</div>`;
     endEl.hidden = false;
-    $('.fe-replay', endEl).onclick = () => { qs.forEach(q => q.state = null); seek(0); play(); };
+    $('.fe-replay', endEl).onclick = () => { qs.forEach(q => q.state = null); syncMarks(); seek(0); play(); };
   }
 
   /* ---------- controls ---------- */

@@ -270,3 +270,9 @@
 .fq-fb { margin-top: .8em; padding: .5em 0 .1em .9em; line-height: 1.6; font-size: .95em; }
 .fq-actions { margin-top: .9em; }
 .fq-num input { font-size: 1em; }
+
+/* check-in marks: amber = still to come, green = answered right, red = missed, grey = skipped */
+.fb-qmark { transition: background .4s, box-shadow .4s, height .3s, top .3s; border-radius: 1px; }
+.fb-qmark.right { background: var(--good); box-shadow: 0 0 6px var(--good); height: 8px; top: 6px; }
+.fb-qmark.wrong { background: var(--red); }
+.fb-qmark.skipped { background: var(--text-3); opacity: .7; }
