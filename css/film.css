@@ -236,3 +236,38 @@
 .cap-dyn .film-cap.cap-in > span { animation: capReveal .55s cubic-bezier(.2,.7,.2,1) both; }
 @keyframes capReveal { from { clip-path: inset(0 100% 0 0); opacity: .2; transform: translateX(-6px); } to { clip-path: inset(0 0 0 0); opacity: 1; transform: none; } }
 @media (prefers-reduced-motion: reduce) { .cap-dyn .film-cap.cap-in > span { animation: none; } }
+
+/* ---------- check-in card: compact, sized to the player, accent glow on hover ---------- */
+.film-q { padding: 3.2cqw; }
+.fq-card {
+  width: min(560px, 88cqw); max-height: calc(100% - 4px); padding: 2.1cqw 2.5cqw 1.6cqw;
+  font-size: clamp(12px, 1.6cqw, 16px);
+  scrollbar-width: thin; scrollbar-color: color-mix(in srgb, var(--uc) 45%, transparent) transparent;
+  border-radius: 10px; background: linear-gradient(180deg, #0c1120, #090c17);
+}
+.fq-card::-webkit-scrollbar { width: 6px; }
+.fq-card::-webkit-scrollbar-track { background: transparent; }
+.fq-card::-webkit-scrollbar-thumb { background: color-mix(in srgb, var(--uc) 40%, transparent); border-radius: 6px; }
+.fq-card .kicker { font-size: .7em; }
+.fq-q { font-size: 1.12em; line-height: 1.6; margin: .55em 0 .8em; }
+.fq-q .katex-display { margin: .4em 0; }
+.fq-choices { display: grid; grid-template-columns: 1fr; gap: 6px; }
+.fq-choices.two { grid-template-columns: 1fr 1fr; }
+.fq-choice, .fq-choice:first-child {
+  position: relative; gap: 12px; padding: .55em .9em; line-height: 1.45; font-size: 1em;
+  border: 1px solid var(--line); border-radius: 7px; background: rgba(255,255,255,.015);
+  transition: border-color .35s ease, background .35s ease, box-shadow .35s ease, color .35s ease;
+}
+.fq-choice:hover:not(:disabled), .fq-choice:focus-visible {
+  padding-left: .9em; color: #fff; outline: none;
+  border-color: color-mix(in srgb, var(--uc) 70%, transparent);
+  background: color-mix(in srgb, var(--uc) 10%, transparent);
+  box-shadow: 0 0 0 1px color-mix(in srgb, var(--uc) 25%, transparent), 0 0 18px -2px color-mix(in srgb, var(--uc) 45%, transparent), inset 0 0 22px -8px color-mix(in srgb, var(--uc) 55%, transparent);
+}
+.fq-choice:hover:not(:disabled) .lt { color: var(--uc); }
+.fq-choice .lt { transition: color .35s ease; }
+.fq-choice.right { border-color: color-mix(in srgb, var(--good) 60%, transparent); background: color-mix(in srgb, var(--good) 10%, transparent); }
+.fq-choice.wrong { border-color: color-mix(in srgb, var(--red) 55%, transparent); background: color-mix(in srgb, var(--red) 8%, transparent); }
+.fq-fb { margin-top: .8em; padding: .5em 0 .1em .9em; line-height: 1.6; font-size: .95em; }
+.fq-actions { margin-top: .9em; }
+.fq-num input { font-size: 1em; }

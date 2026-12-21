@@ -210,7 +210,7 @@ function testHistory() {
   };
   const row = (r, i) => { const p = Math.round(r.h.score / r.h.total * 100), c = p >= 85 ? 'var(--lime)' : p >= 60 ? 'var(--amber)' : 'var(--red)';
     return `<a class="prog-th-row${i >= 8 ? ' more' : ''}" href="${r.href}" style="--tc:${r.U.color}">
-      <div class="prog-th-name"><b>${esc(r.name)}</b><small>Attempt ${r.n} · ${fmtDate(r.h.date)}${r.h.mins ? ` · ${r.h.mins} min` : ''}</small></div>
+      <div class="prog-th-name"><b>${esc(r.name)}</b><small>Attempt ${r.n}${r.h.variant ? ` · Version ${r.h.variant}` : ''} · ${fmtDate(r.h.date)}${r.h.mins ? ` · ${r.h.mins} min` : ''}</small></div>
       <div class="prog-th-score"><span style="color:${c}">${p}%</span><small>${r.h.score}/${r.h.total}</small><i><s style="width:${p}%;background:${c}"></s></i></div>
       <div class="prog-th-missed">${missedHtml(r)}</div></a>`; };
   return `<section class="prog-th ${R}" style="--i:8">

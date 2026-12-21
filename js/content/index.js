@@ -22,6 +22,16 @@ import './ltest-calc2a.js';
 import './ltest-calc2b.js';
 import './ltest-calc3a.js';
 import './ltest-calc3b.js';
+// second versions (B) of every test: registering the same id again adds a variant
+import './test-calc1.v2.js';
+import './test-calc2.v2.js';
+import './test-calc3.v2.js';
+import './ltest-calc1a.v2.js';
+import './ltest-calc1b.v2.js';
+import './ltest-calc2a.v2.js';
+import './ltest-calc2b.v2.js';
+import './ltest-calc3a.v2.js';
+import './ltest-calc3b.v2.js';
 import './film-limits.js';
 import './film-01.js';
 import './film-02.js';

@@ -550,8 +550,16 @@ App.addPage('test', {
     const isLesson = params[0] === 'lesson';
     const L = isLesson ? CJ.lesson(params[1]) : null;
     const U = isLesson ? (L && CJ.unit(L.unit)) : CJ.unit(params[0]);
-    const T = isLesson ? (L && CJ.lessonTests[L.id]) : CJ.tests[params[0]];
     const key = isLesson ? 'lesson:' + (L && L.id) : U && U.id;
+    // variants: #/test/<unit>/<v> or #/test/lesson/<id>/<v>; with none given, serve the one taken least (not the one taken last)
+    const VARS = CJ.variantsOf(key), vParam = (isLesson ? params[2] : params[1]) || '';
+    const hist = ((Progress.state.tests[key] || {}).history || []);
+    const lastV = hist.length ? hist[hist.length - 1].variant || 'A' : null;
+    const countV = v => hist.filter(h => (h.variant || 'A') === v).length;
+    let T = VARS.find(t => t.variant === vParam.toUpperCase())
+      || VARS.slice().sort((a, b) => countV(a.variant) - countV(b.variant) || (a.variant === lastV) - (b.variant === lastV))[0]
+      || (isLesson ? (L && CJ.lessonTests[L.id]) : CJ.tests[params[0]]);
+    const baseHref = isLesson ? `#/test/lesson/${L && L.id}` : `#/test/${U && U.id}`;
     if (!U || !T) { el.innerHTML = `<div class="wrap"><h2>Test not found</h2><p class="muted">${isLesson ? 'This lesson\'s test isn\'t available yet.' : ''}</p><a href="#/map">Back to the course</a></div>`; return; }
     el.style.setProperty('--uc', U.color);
     const prevT = Progress.state.tests[key];
@@ -565,7 +573,8 @@ App.addPage('test', {
     w.innerHTML = `<div class="test-hero"><div class="kicker rise" style="--i:0;color:${U.color}">${isLesson ? `${U.title} · Lesson ${lessonNo} · ${esc(L.title)}` : `${U.title} · ${U.theme}`}</div><h1 class="rise" style="--i:1">${esc(T.title || (isLesson ? L.title + ' — Lesson Test' : U.title + ' Unit Test'))}</h1><div class="prose rise" style="--i:2"><p>${T.intro || ''}</p></div>
         <div class="rise chip-row test-topics" style="--i:3;margin-top:8px">${Object.keys(byLesson).map(id => `<span class="chip" style="cursor:default">${esc(groupName(id))} · ${byLesson[id]}</span>`).join('')}${T.minutes ? `<span class="chip" style="cursor:default">${Icon('clock', { size: 13 })} ~${T.minutes} min</span>` : ''}</div>
         <div class="callout tip rise" style="--i:4"><div class="ct">${Icon('tip', { size: 14 })} How it works</div><div>Answer everything, then submit. Problems marked <b>On paper</b> ask you to sketch or explain on paper — after submitting, reveal the answer key and grade yourself honestly. Guided solutions unlock after you submit. ${prevT ? `Your best so far: <b>${Math.round(prevT.best * 100)}%</b>.` : ''}</div></div>
-        <button class="btn primary rise" style="--i:5" id="tstart">Start the test ${Icon('arrow', { size: 18 })}</button></div><div id="tbody"></div>`;
+        ${VARS.length > 1 ? `<div class="test-variants rise" style="--i:5"><span class="tv-label">Version</span><div class="fc-seg">${VARS.map(t => `<a href="${baseHref}/${t.variant.toLowerCase()}" class="${t === T ? 'on' : ''}">${t.variant}${countV(t.variant) ? `<small>${countV(t.variant)}×</small>` : ''}</a>`).join('')}</div><span class="tv-note">${lastV ? `Last time you took version ${lastV}.` : ''} Same topics and difficulty, different problems.</span></div>` : ''}
+        <button class="btn primary rise" style="--i:6" id="tstart">Start the test ${Icon('arrow', { size: 18 })}</button></div><div id="tbody"></div>`;
     App.fitChips(w.querySelector('.test-topics'));
     let timer = null;
     $('#tstart', w).onclick = () => {
@@ -601,10 +610,10 @@ App.addPage('test', {
         res.innerHTML = `<div class="kicker">Your result · ${Math.round((Date.now() - t0) / 60000)} min</div><div class="big" style="color:${U.color}">${Math.round(score / total * 100)}%</div><div class="muted">${score} of ${total} correct${pending ? ` · <b style="color:var(--amber)">${pending} on-paper problem${pending > 1 ? 's' : ''} still to self-grade</b> (scroll down, reveal, and mark)` : ''}</div>
             <div class="tr-breakdown">${Object.entries(per).map(([k, v]) => `<div><a href="${groupHref(k)}">${esc(groupName(k))}</a><b style="color:${v[0] === v[1] ? 'var(--lime)' : v[0] ? 'var(--amber)' : 'var(--red)'}">${v[0]}/${v[1]}</b></div>`).join('')}</div>
             ${pending ? '' : reviewPlan(missed, p => isLesson ? L.id : p.lesson, { retake: true })}
-            <div style="margin-top:16px;display:flex;gap:10px;flex-wrap:wrap">${isLesson ? `<a class="btn" href="#/lesson/${L.id}">Back to the lesson</a>${nextLessonBtn()}` : `<a class="btn" href="#/map">Back to the course</a>`}<button class="btn primary" id="retake">Retake test</button></div>`;
-        $('#retake', res).onclick = () => route();
+            <div style="margin-top:16px;display:flex;gap:10px;flex-wrap:wrap">${isLesson ? `<a class="btn" href="#/lesson/${L.id}">Back to the lesson</a>${nextLessonBtn()}` : `<a class="btn" href="#/map">Back to the course</a>`}<button class="btn primary" id="retake">${VARS.length > 1 ? `Try version ${(VARS.find(t => t !== T) || T).variant}` : 'Retake test'}</button></div>`;
+        $('#retake', res).onclick = () => { const other = VARS.find(t => t !== T); if (other) location.hash = `${baseHref}/${other.variant.toLowerCase()}`; else route(); };
         res.querySelectorAll('.rp-qn').forEach(b => b.onclick = () => { const it = items[+b.dataset.q]; if (it) { it.el.scrollIntoView({ behavior: 'smooth', block: 'center' }); it.el.classList.add('flash'); setTimeout(() => it.el.classList.remove('flash'), 2000); } });
-        if (!pending && !saved) { saved = true; Progress.testResult(key, score, total, per, { mins: Math.max(1, Math.round((Date.now() - t0) / 60000)), missed: missed.map(({ p, i }) => ({ i, lesson: isLesson ? L.id : p.lesson, topic: p.topic || null })) }); App.toast(`Test saved: ${Math.round(score / total * 100)}%`, 3200, 'cap'); }
+        if (!pending && !saved) { saved = true; Progress.testResult(key, score, total, per, { variant: T.variant || 'A', mins: Math.max(1, Math.round((Date.now() - t0) / 60000)), missed: missed.map(({ p, i }) => ({ i, lesson: isLesson ? L.id : p.lesson, topic: p.topic || null })) }); App.toast(`Test saved: ${Math.round(score / total * 100)}%`, 3200, 'cap'); }
       };
       selfIdx.forEach(i => { const P = items[i]; P.el.addEventListener('click', e => { const b = e.target.closest('.ctl-btn'); if (!b) return; if (b.textContent.includes('got it')) { selfMarks[i] = true; draw(); } if (b.textContent.includes('Not quite')) { selfMarks[i] = false; draw(); } }); });
       draw();

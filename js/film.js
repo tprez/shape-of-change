@@ -726,6 +726,8 @@ function Player(host, film, L) {
         <div class="fq-fb" hidden></div>
         <div class="fq-actions"><button class="fq-link fq-rewind">${Icon('refresh', { size: 14 })} Replay this part</button><span></span><button class="fq-link fq-skip">Skip question</button><button class="btn primary fq-go" hidden>Continue ${Icon('play', { size: 14 })}</button></div></div>`;
     qEl.hidden = false; App.renderMath(qEl);
+    // short choices sit two per row so the card stays compact
+    { const ch = $('.fq-choices', qEl); if (ch && q.choices.every(c => String(c).replace(/<[^>]+>|\$|\\[a-z]+/gi, '').length <= 26)) ch.classList.add('two'); }
     const fb = $('.fq-fb', qEl), go = $('.fq-go', qEl);
     const done = (ok, picked) => {
       q.state = ok ? 'right' : 'wrong';

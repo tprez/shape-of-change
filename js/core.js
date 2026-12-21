@@ -15,9 +15,13 @@ export const CJ = {
   films: {},
   addFilm(id, f) { this.films[id] = f; },
   lessonTests: {},
-  addLessonTest(id, t) { this.lessonTests[id] = t; },
+  /* every test has variants A, B, …: the first registered is A. lessonTests[id] / tests[unit] stay variant A. */
+  testVariants: {},
+  addVariant(key, t) { (this.testVariants[key] = this.testVariants[key] || []).push(t); t.variant = String.fromCharCode(64 + this.testVariants[key].length); },
+  variantsOf(key) { return this.testVariants[key] || []; },
+  addLessonTest(id, t) { if (!this.lessonTests[id]) this.lessonTests[id] = t; this.addVariant('lesson:' + id, t); },
   tests: {},
-  addTest(unitId, t) { this.tests[unitId] = t; },
+  addTest(unitId, t) { if (!this.tests[unitId]) this.tests[unitId] = t; this.addVariant(unitId, t); },
   /* Relative difficulty across the whole course, 1 (gentlest) to 10 (hardest).
      A lesson can override it with its own `difficulty` field. */
   difficulty: {
