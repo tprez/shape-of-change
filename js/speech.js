@@ -98,7 +98,8 @@ function texSay(tex) {
     }
     return out;
   }
-  return seq(undefined).replace(/\bd([xyztuvrsAVS])\b/g, 'd $1').replace(/\s+/g, ' ').replace(/\s,/g, ',').replace(/,\s*,/g, ',').trim();
+  return seq(undefined).replace(/\bd([xyztuvrsAVS])\b/g, 'd $1')
+    .replace(/(^|[^\w'])[aA](?![\w'])/g, '$1ay')   // the variable a is the letter "ay"; a TTS reads a bare "a" as the article "uh".replace(/\s+/g, ' ').replace(/\s,/g, ',').replace(/,\s*,/g, ',').trim();
 }
 
 /* FNV-1a 32-bit, as 8 hex chars: stable file names for recorded clips */
