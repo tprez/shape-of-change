@@ -28,7 +28,11 @@ const RESPELL = [
 const NUMW = ['zero', 'one', 'two', 'three', 'four', 'five', 'six', 'seven', 'eight', 'nine'];
 const DENW = { 2: ['half', 'halves'], 3: ['third', 'thirds'], 4: ['quarter', 'quarters'], 5: ['fifth', 'fifths'], 6: ['sixth', 'sixths'], 8: ['eighth', 'eighths'] };
 const fracWords = (a, b) => DENW[b] ? `${NUMW[a]} ${DENW[b][a === 1 ? 0 : 1]}` : `${a} over ${b}`;
+/* a year (after "in", "by", "around"...) is read in pairs: 1734 as "17 34", 1905 as "19 oh 5" */
+const YEAR = /\b([Ii]n|[Bb]y|[Ss]ince|around|challenge of|'s) (1\d)(\d\d)\b(?![.,]?\d)/g;
+const yearWords = (m, w, a, b) => `${w} ${a} ${b === '00' ? 'hundred' : b[0] === '0' ? 'oh ' + b[1] : b}`;
 function respell(s) {
+  s = s.replace(YEAR, yearWords);
   for (const [re, w] of RESPELL) s = s.replace(re, w);
   return s.replace(/:\s+/g, '. ');   // a colon gets a real pause: the voice runs straight through ":" otherwise
 }
@@ -38,7 +42,7 @@ const SYMS = { infty: 'infinity', to: 'approaches', rightarrow: 'goes to', Right
 const SILENT = new Set(['left', 'right', 'displaystyle', 'textstyle', 'quad', 'qquad', 'big', 'Big', 'bigg', 'Bigg', 'limits', 'mathrm', 'mathbf', 'boldsymbol', 'mathit', 'operatorname', 'vec', 'hat', 'bar', 'overline', 'text', 'textbf']);
 function texSay(tex) {
   let i = 0;
-  const src = tex.replace(/\\[,;:! ]/g, ' ').replace(/\\\\/g, ', ');
+  const src = tex.replace(/\\[,;:! ]/g, ' ').replace(/\\\\/g, ', ').replace(/(\d)\s*\^\s*(?:\{\s*\\circ\s*\}|\\circ)/g, '$1\\text{degrees}');   // 48.2 degrees
   const peek = () => src[i];
   function group() {                       // read one argument: {…} or a single token
     while (src[i] === ' ') i++;
