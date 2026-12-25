@@ -229,7 +229,6 @@ VIZ.partialSums = host => {
     const sums = []; let S = 0;
     for (let n = 1; n <= M; n++) { S += s.a(n); sums.push(S); }
     const top = Math.max(1.2, ...sums.map(Math.abs), isFinite(s.L) ? s.L * 1.15 : 0);
-    g.setView.call({ ...g }, 0, 0, 0, 0); // no-op guard
     g.vx0 = -M * 0.04; g.vx1 = M + 1 + M * 0.04; g.vy0 = Math.min(-0.15 * top, ...sums) - 0.1; g.vy1 = top * 1.1;
     g.clear(); g.grid({ labels: true });
     const bw = Math.max(0.2, 0.7);
